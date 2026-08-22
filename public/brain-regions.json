@@ -1,0 +1,92 @@
+{
+  "regions": [
+    {
+      "id": "frontal-lobe",
+      "name": "Frontal Lobe",
+      "meshName": "Frontal_Lobe",
+      "color": "#d4b0a8",
+      "function": "Executive function, decision making, voluntary movement, personality, and speech production (Broca's area).",
+      "description": "The largest of the four lobes, located at the front of the brain. It is responsible for higher cognitive functions including planning, working memory, and impulse control. The precentral gyrus contains the primary motor cortex."
+    },
+    {
+      "id": "parietal-lobe",
+      "name": "Parietal Lobe",
+      "meshName": "Parietal_Lobe",
+      "color": "#cfa8a0",
+      "function": "Somatosensory processing, spatial awareness, proprioception, and navigation.",
+      "description": "Located behind the frontal lobe and above the temporal lobe. The postcentral gyrus contains the primary somatosensory cortex, which processes touch, pressure, temperature, and pain. It integrates sensory information to form a single perception."
+    },
+    {
+      "id": "temporal-lobe",
+      "name": "Temporal Lobe",
+      "meshName": "Temporal_Lobe",
+      "color": "#d0a89e",
+      "function": "Auditory processing, language comprehension (Wernicke's area), memory formation, and emotion.",
+      "description": "Located on the sides of the brain, beneath the lateral sulcus. It houses the primary auditory cortex and is critical for memory consolidation via the hippocampus. Wernicke's area in the left temporal lobe is essential for language comprehension."
+    },
+    {
+      "id": "occipital-lobe",
+      "name": "Occipital Lobe",
+      "meshName": "Occipital_Lobe",
+      "color": "#c8a098",
+      "function": "Visual processing, object recognition, and color perception.",
+      "description": "The smallest of the four lobes, located at the back of the brain. It contains the primary visual cortex (V1) and is responsible for processing visual stimuli including shape, color, and motion. Damage can cause cortical blindness."
+    },
+    {
+      "id": "cerebellum",
+      "name": "Cerebellum",
+      "meshName": "Cerebellum",
+      "color": "#b89890",
+      "function": "Motor coordination, balance, posture, motor learning, and some cognitive functions.",
+      "description": "Located at the posterior base of the brain, beneath the occipital lobes. Despite containing over 50% of the brain's neurons, it constitutes only about 10% of brain volume. It fine-tunes voluntary movements and plays a role in procedural learning."
+    },
+    {
+      "id": "brainstem",
+      "name": "Brainstem",
+      "meshName": "Brainstem",
+      "color": "#c8a8a0",
+      "function": "Vital autonomic functions: breathing, heart rate, blood pressure, sleep-wake cycles, and cranial nerve control.",
+      "description": "The stalk-like structure connecting the brain to the spinal cord. It consists of the midbrain, pons, and medulla oblongata. Nearly all sensory and motor signals pass through it, and it controls fundamental life-sustaining functions."
+    },
+    {
+      "id": "midbrain",
+      "name": "Midbrain",
+      "meshName": "Midbrain",
+      "color": "#c8a8a0",
+      "function": "Visual and auditory reflexes, motor control, arousal, and reward regulation.",
+      "description": "The most superior portion of the brainstem, located between the thalamus and pons. It contains the superior and inferior colliculi for visual and auditory reflexes respectively, and the substantia nigra which is critical for movement and affected in Parkinson's disease."
+    },
+    {
+      "id": "pons",
+      "name": "Pons",
+      "meshName": "Pons",
+      "color": "#c8a098",
+      "function": "Relay station between cerebrum and cerebellum, breathing regulation, and sleep facilitation.",
+      "description": "A bulging structure on the anterior brainstem, between the midbrain and medulla. It serves as a bridge for neural signals and plays an important role in respiration and sleep, particularly in initiating REM sleep."
+    },
+    {
+      "id": "medulla",
+      "name": "Medulla Oblongata",
+      "meshName": "Medulla",
+      "color": "#c8a098",
+      "function": "Autonomic functions: heart rate, breathing, blood pressure, swallowing, and vomiting reflex.",
+      "description": "The lowest part of the brainstem, continuous with the spinal cord. It contains vital cardiovascular and respiratory centers. Damage to the medulla is often fatal due to its control of these essential autonomic functions."
+    },
+    {
+      "id": "corpus-callosum",
+      "name": "Corpus Callosum",
+      "meshName": "Corpus_Callosum",
+      "color": "#e8d0c8",
+      "function": "Connects left and right cerebral hemispheres, enabling interhemispheric communication.",
+      "description": "A thick band of approximately 200 million axonal fibers forming the largest white matter structure in the brain. It allows the two hemispheres to share motor, sensory, and cognitive information. Split-brain studies reveal its critical role in unified consciousness."
+    },
+    {
+      "id": "ventricles",
+      "name": "Lateral Ventricles",
+      "meshName": "Ventricles",
+      "color": "#a0b8c8",
+      "function": "Produce and circulate cerebrospinal fluid (CSF), cushion the brain, and remove metabolic waste.",
+      "description": "A connected system of cavities within the brain filled with cerebrospinal fluid. The two lateral ventricles are C-shaped structures deep within each hemisphere. CSF produced here provides buoyancy, protection, and chemical stability to the brain."
+    }
+  ]
+}
