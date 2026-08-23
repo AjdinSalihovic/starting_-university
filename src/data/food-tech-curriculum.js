@@ -1,0 +1,628 @@
+// ═══════════════════════════════════════════════════════════════════════════════
+// Food Technology — 4-Year Bachelor Program
+// Inspired by University of Tuzla, Faculty of Food Technology
+// 240 ECTS — Bologna Process
+// ═══════════════════════════════════════════════════════════════════════════════
+
+export const FOOD_TECH_CURRICULUM = {
+  1: {
+    title: "Foundational Sciences",
+    subtitle: "Year 1 — Chemistry, Biology & Mathematics",
+    description: "Build the scientific foundations of food technology — general and organic chemistry, biology, mathematics, and physics that underpin food science.",
+    credits: 60,
+    survivalTips: [
+      "Chemistry is the backbone of food science — master it early",
+      "Biology gives you the foundation for microbiology and nutrition",
+      "Mathematics is essential for food engineering calculations later",
+      "Lab skills are critical — practice techniques thoroughly",
+      "Start building vocabulary in food science terminology"
+    ],
+    subjects: [
+      {
+        id: "gen-chem-ft",
+        name: "General Chemistry",
+        nameLatin: "Chimia Generalis",
+        semester: 1,
+        credits: 6,
+        color: "#4caf7c",
+        difficulty: 3,
+        weeklyStudyHours: 7,
+        description: "Atomic structure, chemical bonding, stoichiometry, solutions, acids and bases, and chemical equilibrium — fundamental chemistry for food science.",
+        whyItMatters: "Understanding chemical reactions is essential for food processing, preservation, and quality control.",
+        examFormat: "Written exam (70%) + Lab reports (30%)",
+        hours: { lecture: 3, practice: 2, lab: 2 },
+        topics: ["Atomic structure and periodic table", "Chemical bonding", "Stoichiometry", "Solutions and concentrations", "Acids, bases, and pH", "Chemical equilibrium", "Thermochemistry", "Gas laws"],
+        keyConcepts: ["pH is critical in food preservation and processing", "Buffer systems maintain food quality", "Stoichiometry calculates ingredient ratios", "Thermodynamics governs cooking and storage"],
+        highYieldFacts: ["pH < 4.6 prevents C. botulinum growth", "Buffer capacity depends on concentration of acid/base", "Water activity (aw) is more important than moisture content for spoilage"],
+        mnemonics: [
+          { term: "pH Scale", mnemonic: "PAW — pH Acid Water (<7), pH Neutral Water (=7), pH Base Water (>7)" },
+          { term: "Stoichiometry", mnemonic: "GEL — Given, Equation, Limiting reagent" }
+        ],
+        practicalSkills: ["Perform titrations accurately", "Prepare standard solutions", "Measure and adjust pH", "Calculate stoichiometric quantities"],
+        learningOutcomes: ["Apply chemical principles to food systems", "Perform quantitative chemical analysis", "Understand acid-base chemistry in food"],
+        studyTips: ["Practice stoichiometry problems daily", "Relate every concept to food applications", "Use molecular models for 3D visualization"],
+        commonMistakes: ["Confusing molarity and molality", "Not considering significant figures in calculations"],
+        examTips: "Stoichiometry and pH calculations are always tested. Know buffer chemistry for food preservation."
+      },
+      {
+        id: "gen-biology-ft",
+        name: "General Biology",
+        nameLatin: "Biologia Generalis",
+        semester: 1,
+        credits: 5,
+        color: "#4caf7c",
+        difficulty: 2,
+        weeklyStudyHours: 6,
+        description: "Cell structure, genetics, evolution, and ecology — the biological foundations for understanding food organisms and microbial systems.",
+        whyItMatters: "Biology underpins food microbiology, nutrition, fermentation, and biotechnology in food production.",
+        examFormat: "Written exam (60%) + Lab practical (40%)",
+        hours: { lecture: 3, practice: 1, lab: 2 },
+        topics: ["Cell structure and function", "DNA and genetics", "Protein synthesis", "Evolution and biodiversity", "Ecology and ecosystems", "Microorganisms basics", "Enzymes", "Cellular metabolism"],
+        keyConcepts: ["Microorganisms are both beneficial (fermentation) and harmful (spoilage) in food", "Enzymes drive biochemical reactions in food processing", "Genetics enables food biotechnology"],
+        highYieldFacts: ["Bacteria reproduce every 20 min under optimal conditions", "Enzymes have optimal temperature and pH ranges", "Fermentation uses microorganisms to preserve and transform food"],
+        mnemonics: [
+          { term: "Cell Organelles", mnemonic: "The MITOCHONDRIA is the powerhouse of the cell" },
+          { term: "DNA Replication", mnemonic: "HELICase Helicase opens, POLYmerase polymerase copies" }
+        ],
+        practicalSkills: ["Microscope operation", "Cell identification", "Basic microbiological techniques"],
+        learningOutcomes: ["Understand cell biology relevant to food science", "Explain genetic principles in food biotechnology", "Identify microorganisms important in food"],
+        studyTips: ["Focus on microorganisms and enzymes — most relevant to food tech", "Draw cell structures from memory", "Relate biology to food applications"],
+        commonMistakes: ["Confusing plant and animal cell structures", "Not understanding enzyme kinetics"],
+        examTips: "Microbiology and enzyme sections are most relevant. Focus on applications to food science."
+      },
+      {
+        id: "math-ft",
+        name: "Mathematics for Food Technology",
+        nameLatin: "Mathematica pro Technologia Alimentorum",
+        semester: 1,
+        credits: 5,
+        color: "#8a6cc8",
+        difficulty: 3,
+        weeklyStudyHours: 7,
+        description: "Calculus, statistics, and algebra applied to food engineering, quality control, and nutritional calculations.",
+        whyItMatters: "Math is essential for food process calculations, statistical quality control, and formulation optimization.",
+        examFormat: "Written exam (80%) + Problem sets (20%)",
+        hours: { lecture: 4, practice: 2, lab: 0 },
+        topics: ["Differential calculus", "Integral calculus", "Statistics and probability", "Linear algebra basics", "Optimization", "Numerical methods"],
+        keyConcepts: ["Calculus models food processing rates", "Statistics ensures quality control", "Optimization improves food formulations"],
+        highYieldFacts: ["Normal distribution underlies quality control charts", "Derivatives model heat transfer rates in food processing", "Integration calculates total nutrient content"],
+        mnemonics: [
+          { term: "Statistics", mnemonic: "Ms DM — Mean, Standard deviation, Mode, Median" }
+        ],
+        practicalSkills: ["Statistical analysis of food quality data", "Optimization of food formulations", "Process calculations"],
+        learningOutcomes: ["Apply calculus to food engineering problems", "Use statistics for quality control", "Optimize food formulations mathematically"],
+        studyTips: ["Practice problems daily", "Relate math to food processing scenarios", "Use Excel/R for statistical analysis"],
+        commonMistakes: ["Unit conversion errors in engineering calculations", "Misapplying statistical tests"],
+        examTips: "Statistical quality control and optimization problems are frequently tested."
+      },
+      {
+        id: "physics-ft",
+        name: "Physics for Food Technology",
+        nameLatin: "Physica pro Technologia Alimentorum",
+        semester: 2,
+        credits: 5,
+        color: "#e8a840",
+        difficulty: 3,
+        weeklyStudyHours: 6,
+        description: "Mechanics, thermodynamics, heat transfer, and fluid mechanics — physical principles of food processing and preservation.",
+        whyItMatters: "Understanding heat transfer, fluid flow, and thermodynamics is essential for food processing, cooking, and preservation.",
+        examFormat: "Written exam (70%) + Lab reports (30%)",
+        hours: { lecture: 3, practice: 1, lab: 2 },
+        topics: ["Mechanics and motion", "Thermodynamics", "Heat transfer mechanisms", "Fluid mechanics basics", "Wave phenomena", "Acoustics"],
+        keyConcepts: ["Heat transfer is central to food processing", "Fluid dynamics governs liquid food processing", "Thermodynamics explains energy in cooking"],
+        highYieldFacts: ["Three modes of heat transfer: conduction, convection, radiation", "Pasteurization and sterilization rely on thermal processing", "Viscosity affects pumping and mixing of food"],
+        mnemonics: [
+          { term: "Heat Transfer", mnemonic: "CCR — Conduction, Convection, Radiation" }
+        ],
+        practicalSkills: ["Measure heat transfer rates", "Calculate thermal processing times", "Analyze fluid flow in food systems"],
+        learningOutcomes: ["Apply physics principles to food processing", "Calculate heat transfer in food systems", "Understand fluid mechanics for liquid foods"],
+        studyTips: ["Focus on heat transfer and thermodynamics — most relevant", "Connect physics to food processing applications", "Practice calculation problems"],
+        commonMistakes: ["Confusing heat and temperature", "Not understanding thermal equilibrium"],
+        examTips: "Heat transfer calculations and thermodynamics are always tested."
+      },
+      {
+        id: "org-chem-ft",
+        name: "Organic Chemistry",
+        nameLatin: "Chimia Organica",
+        semester: 2,
+        credits: 6,
+        color: "#4caf7c",
+        difficulty: 4,
+        weeklyStudyHours: 8,
+        description: "Carbon chemistry — functional groups, reaction mechanisms, and spectroscopy relevant to food molecules, flavors, and preservatives.",
+        whyItMatters: "Organic chemistry explains food flavors, aromas, preservatives, and the chemistry of cooking.",
+        examFormat: "Written exam (70%) + Problem sets (30%)",
+        hours: { lecture: 3, practice: 2, lab: 2 },
+        topics: ["Functional groups", "Hydrocarbons", "Alcohols, aldehydes, ketones", "Carboxylic acids and esters", "Amino acids and proteins", "Carbohydrates", "Lipids", "Spectroscopy basics"],
+        keyConcepts: ["Maillard reaction creates flavor and color in cooking", "Lipid oxidation causes rancidity", "Carbohydrate chemistry explains starch behavior", "Ester formation creates fruit flavors"],
+        highYieldFacts: ["Maillard reaction: amino acids + reducing sugars → flavor compounds", "Lipid oxidation is accelerated by heat, light, and oxygen", "Starch gelatinization occurs at 60-80°C"],
+        mnemonics: [
+          { term: "Functional Groups", mnemonic: "HALF — Hydroxyl, Amino, Lipid, Formyl (aldehyde)" },
+          { term: "Maillard Reaction", mnemonic: "AMG — Amino + Maillard = Golden brown flavor" }
+        ],
+        practicalSkills: ["Identify functional groups in food molecules", "Perform organic reactions", "Use spectroscopy for food analysis"],
+        learningOutcomes: ["Identify organic compounds in food", "Explain chemical reactions in cooking", "Apply spectroscopy to food analysis"],
+        studyTips: ["Draw reaction mechanisms repeatedly", "Relate every reaction to food applications", "Practice spectroscopy interpretation"],
+        commonMistakes: ["Confusing oxidation and reduction reactions", "Not understanding stereochemistry in food molecules"],
+        examTips: "Maillard reaction and lipid oxidation are high-yield topics. Know functional groups in food molecules."
+      },
+      {
+        id: "food-intro",
+        name: "Introduction to Food Technology",
+        nameLatin: "Introductio ad Technologiam Alimentorum",
+        semester: 2,
+        credits: 5,
+        color: "#4caf7c",
+        difficulty: 2,
+        weeklyStudyHours: 5,
+        description: "Overview of food systems, food processing, preservation methods, and the food industry — from farm to fork.",
+        whyItMatters: "This course gives you the big picture of food technology and connects all your science courses to real food applications.",
+        examFormat: "Written exam (50%) + Project (50%)",
+        hours: { lecture: 3, practice: 1, lab: 2 },
+        topics: ["Food categories and classification", "Food processing overview", "Preservation methods", "Food supply chain", "Food safety basics", "Food industry trends", "Sustainability in food", "Global food challenges"],
+        keyConcepts: ["HACCP is the global standard for food safety", "Preservation extends shelf life by controlling微生物 and chemical reactions", "Farm-to-fork approach ensures food safety throughout the chain"],
+        highYieldFacts: ["HACCP has 7 principles", "Food preservation methods: thermal, chemical, physical, biological", "Food waste is a major global challenge"],
+        mnemonics: [
+          { term: "HACCP Principles", mnemonic: "HACCP CC — Hazard analysis, Critical control, Corrective, Check, Control, Procedure" }
+        ],
+        practicalSkills: ["Identify food preservation methods", "Apply HACCP principles", "Analyze food supply chains"],
+        learningOutcomes: ["Describe food technology fundamentals", "Identify food preservation methods", "Understand food safety systems"],
+        studyTips: ["This is your overview course — connect everything back to it", "Visit food processing facilities if possible", "Start a food science journal"],
+        commonMistakes: ["Not understanding the breadth of food technology", "Confusing different preservation methods"],
+        examTips: "HACCP principles and preservation methods are always tested. This course frames your entire degree."
+      }
+    ]
+  },
+
+  2: {
+    title: "Core Food Sciences",
+    subtitle: "Year 2 — Microbiology, Nutrition & Food Analysis",
+    description: "Dive into the core food sciences — microbiology, nutrition, food chemistry, and analytical methods that form the scientific basis of food technology.",
+    credits: 60,
+    survivalTips: [
+      "Microbiology is essential for food safety — study it seriously",
+      "Food chemistry builds on organic chemistry from Year 1",
+      "Analytical methods are practical skills you'll use throughout your career",
+      "Nutrition knowledge is valuable for product development",
+      "Lab work becomes more complex — prepare thoroughly"
+    ],
+    subjects: [
+      {
+        id: "food-microbiology",
+        name: "Food Microbiology",
+        nameLatin: "Microbiologia Alimentorum",
+        semester: 1,
+        credits: 6,
+        color: "#d06080",
+        difficulty: 4,
+        weeklyStudyHours: 8,
+        description: "Microorganisms in food — spoilage bacteria, foodborne pathogens, fermentation organisms, and microbial quality control.",
+        whyItMatters: "Foodborne illness affects millions annually. Understanding microbiology is essential for food safety and fermentation.",
+        examFormat: "Written exam (60%) + Lab practical (40%)",
+        hours: { lecture: 3, practice: 1, lab: 3 },
+        topics: ["Food spoilage microorganisms", "Foodborne pathogens (Salmonella, E. coli, Listeria)", "Fermentation microbiology", "Microbial growth kinetics", "Methods for microbial enumeration", "Hurdle technology", "Biofilm in food processing", "Bacteriophages"],
+        keyConcepts: ["Water activity and pH control microbial growth", "Fermentation uses beneficial microorganisms", "Hurdle technology combines multiple preservation methods", "Biofilms are persistent contamination sources"],
+        highYieldFacts: ["C. botulinum requires aw > 0.94 and pH > 4.6", "Salmonella dies above 72°C", "Fermentation produces lactic acid, ethanol, or acetic acid"],
+        mnemonics: [
+          { term: "Big 5 Foodborne Pathogens", mnemonic: "SELSH — Salmonella, E. coli, Listeria, Staphylococcus, Hepatitis A" }
+        ],
+        practicalSkills: ["Microbial enumeration techniques", "Aseptic sampling", "Fermentation management", "Microbial identification"],
+        learningOutcomes: ["Identify food spoilage and pathogenic microorganisms", "Apply fermentation principles in food production", "Implement microbial quality control measures"],
+        studyTips: ["Focus on pathogen characteristics and control methods", "Practice aseptic technique rigorously", "Connect microbiology to food safety regulations"],
+        commonMistakes: ["Confusing different pathogen requirements", "Not understanding thermal death time concepts"],
+        examTips: "Pathogen identification and control methods are always tested. Know the Big 5 foodborne pathogens."
+      },
+      {
+        id: "food-chemistry",
+        name: "Food Chemistry",
+        nameLatin: "Chimia Alimentorum",
+        semester: 1,
+        credits: 6,
+        color: "#4caf7c",
+        difficulty: 4,
+        weeklyStudyHours: 8,
+        description: "Chemical composition of food — carbohydrates, lipids, proteins, water, vitamins, minerals, and their behavior during processing.",
+        whyItMatters: "Food chemistry explains how food behaves during processing, storage, and cooking — it's the science behind every food product.",
+        examFormat: "Written exam (60%) + Lab reports (40%)",
+        hours: { lecture: 3, practice: 1, lab: 3 },
+        topics: ["Water and food properties", "Carbohydrate chemistry", "Lipid chemistry", "Protein chemistry", "Enzymes in food", "Maillard reaction", "Lipid oxidation", "Flavor chemistry", "Food pigments and color"],
+        keyConcepts: ["Water activity controls food stability", "Maillard reaction creates flavor and color", "Lipid oxidation causes rancidity", "Protein denaturation affects texture"],
+        highYieldFacts: ["Water activity (aw) < 0.6 prevents microbial growth", "Maillard reaction occurs between amino acids and reducing sugars", "Lipid oxidation is a free radical chain reaction"],
+        mnemonics: [
+          { term: "Maillard Reaction", mnemonic: "AMG — Amino acids + Maillard = Golden brown + Good flavor" },
+          { term: "Lipid Oxidation", mnemonic: "IPR — Initiation, Propagation, Radical chain" }
+        ],
+        practicalSkills: ["Analyze food composition", "Measure water activity", "Perform Maillard reaction experiments", "Detect lipid oxidation"],
+        learningOutcomes: ["Explain chemical properties of food components", "Analyze chemical changes during food processing", "Apply food chemistry to product development"],
+        studyTips: ["Master water activity concepts — it's the most tested topic", "Draw Maillard reaction pathways", "Connect chemistry to real food products"],
+        commonMistakes: ["Confusing water activity with moisture content", "Not understanding lipid oxidation mechanisms"],
+        examTips: "Water activity, Maillard reaction, and lipid oxidation are the top 3 tested topics. Know them cold."
+      },
+      {
+        id: "nutrition-science",
+        name: "Nutrition Science",
+        nameLatin: "Scientia Nutritionis",
+        semester: 2,
+        credits: 5,
+        color: "#d06080",
+        difficulty: 3,
+        weeklyStudyHours: 6,
+        description: "Human nutrition — macronutrients, micronutrients, metabolic pathways, nutritional requirements, and dietary guidelines.",
+        whyItMatters: "Understanding nutrition is essential for developing healthy food products and meeting consumer demands for nutritious foods.",
+        examFormat: "Written exam (60%) + Case studies (40%)",
+        hours: { lecture: 3, practice: 2, lab: 0 },
+        topics: ["Macronutrients — carbs, proteins, fats", "Micronutrients — vitamins and minerals", "Energy metabolism", "Digestion and absorption", "Dietary requirements across life stages", "Malnutrition and deficiency diseases", "Dietary guidelines", "Food fortification"],
+        keyConcepts: ["Energy balance determines weight management", "Vitamin deficiencies cause specific diseases", "Food fortification addresses public health nutrition issues", "Dietary guidelines inform product development"],
+        highYieldFacts: ["Protein provides 4 kcal/g, Fat 9 kcal/g, Carbs 4 kcal/g", "Vitamin C deficiency causes scurvy", "Iron deficiency is the most common nutritional deficiency worldwide"],
+        mnemonics: [
+          { term: "Vitamin Deficiencies", mnemonic: "ADEK — Fat soluble vitamins. BSCL — Water soluble: B1-Beriberi, S-Scorbut(C), C-Crebs, L-Lack of B12" }
+        ],
+        practicalSkills: ["Calculate nutritional content of foods", "Design balanced meal plans", "Interpret nutritional labels"],
+        learningOutcomes: ["Explain nutrient functions and requirements", "Analyze nutritional content of foods", "Apply nutrition knowledge to food product development"],
+        studyTips: ["Create vitamin/mineral deficiency charts", "Practice nutritional calculations", "Relate nutrition to food product development"],
+        commonMistakes: ["Confusing water-soluble and fat-soluble vitamins", "Not understanding energy density vs nutrient density"],
+        examTips: "Nutrient functions and deficiency diseases are always tested. Know the energy values of macronutrients."
+      },
+      {
+        id: "food-analysis",
+        name: "Food Analysis",
+        nameLatin: "Analyse Alimentorum",
+        semester: 2,
+        credits: 5,
+        color: "#e8a840",
+        difficulty: 4,
+        weeklyStudyHours: 7,
+        description: "Analytical methods for food composition — proximate analysis, chromatography, spectrophotometry, and sensory evaluation.",
+        whyItMatters: "Food analysis ensures quality, safety, and regulatory compliance — every food lab needs these skills.",
+        examFormat: "Written exam (40%) + Lab practical (60%)",
+        hours: { lecture: 2, practice: 1, lab: 4 },
+        topics: ["Proximate analysis (moisture, ash, fat, protein, carbs)", "Kjeldahl method for protein", "Soxhlet extraction for fat", "Chromatography (HPLC, GC)", "Spectrophotometry", "Sensory evaluation methods", "Quality control in food labs", "ISO standards"],
+        keyConcepts: ["Proximate analysis determines basic food composition", "Chromatography separates and quantifies food components", "Sensory evaluation complements instrumental analysis", "Quality control requires validated methods"],
+        highYieldFacts: ["Kjeldahl method measures nitrogen → protein (N × 6.25)", "Soxhlet extraction uses solvent to dissolve fat", "HPLC separates compounds based on polarity"],
+        mnemonics: [
+          { term: "Proximate Analysis", mnemonic: "MOASH — Moisture, Organic matter, Ash, Sugar, Habitat (fiber)" }
+        ],
+        practicalSkills: ["Perform proximate analysis", "Operate HPLC and GC", "Conduct sensory panels", "Validate analytical methods"],
+        learningOutcomes: ["Apply analytical methods to food analysis", "Interpret chromatographic data", "Conduct sensory evaluation"],
+        studyTips: ["Practice lab techniques until proficient", "Master calculation methods for each analysis", "Understand method validation principles"],
+        commonMistakes: ["Calculation errors in proximate analysis", "Not understanding method detection limits"],
+        examTips: "Practical lab skills are heavily tested. Know Kjeldahl and Soxhlet methods cold."
+      },
+      {
+        id: "biochem-food",
+        name: "Biochemistry for Food Technology",
+        nameLatin: "Biochemia pro Technologia Alimentorum",
+        semester: 2,
+        credits: 5,
+        color: "#8a6cc8",
+        difficulty: 4,
+        weeklyStudyHours: 7,
+        description: "Metabolic pathways, enzyme kinetics, and molecular biology applied to food processing, fermentation, and biotechnology.",
+        whyItMatters: "Biochemistry explains the molecular basis of food processing, fermentation, and the development of functional foods.",
+        examFormat: "Written exam (70%) + Problem sets (30%)",
+        hours: { lecture: 3, practice: 2, lab: 0 },
+        topics: ["Carbohydrate metabolism", "Lipid metabolism", "Protein metabolism", "Enzyme kinetics", "Vitamin and mineral biochemistry", "Molecular biology basics", "Biotechnology in food", "Functional foods"],
+        keyConcepts: ["Enzyme kinetics control food processing rates", "Metabolic pathways are used in fermentation", "Biotechnology enables functional food development"],
+        highYieldFacts: ["Michaelis-Menten kinetics: V = Vmax[S]/(Km + [S])", "Glycolysis converts glucose to pyruvate", "Fermentation is anaerobic metabolism"],
+        mnemonics: [
+          { term: "Michaelis-Menten", mnemonic: "Vmax/2 occurs at Km — half the maximum velocity" }
+        ],
+        practicalSkills: ["Measure enzyme activity", "Analyze metabolic pathways", "Apply biochemistry to food processing"],
+        learningOutcomes: ["Explain biochemical processes in food", "Apply enzyme kinetics to food processing", "Understand biotechnology applications in food"],
+        studyTips: ["Draw metabolic pathways from memory", "Focus on fermentation biochemistry", "Practice enzyme kinetics calculations"],
+        commonMistakes: ["Confusing similar metabolic pathways", "Not understanding enzyme inhibition"],
+        examTips: "Enzyme kinetics and fermentation biochemistry are the most tested topics."
+      }
+    ]
+  },
+
+  3: {
+    title: "Advanced Food Science",
+    subtitle: "Year 3 — Processing, Engineering & Safety",
+    description: "Master food processing, engineering, safety systems, and product development — the practical core of food technology.",
+    credits: 60,
+    survivalTips: [
+      "Food engineering applies math and physics to real processing problems",
+      "HACCP and food safety are career-essential — learn them thoroughly",
+      "Food processing lab work is hands-on and complex",
+      "Product development is creative — start building ideas",
+      "Industrial placement opportunities open up this year"
+    ],
+    subjects: [
+      {
+        id: "food-engineering",
+        name: "Food Engineering",
+        nameLatin: "Ingeniaria Alimentorum",
+        semester: 1,
+        credits: 6,
+        color: "#e8a840",
+        difficulty: 5,
+        weeklyStudyHours: 9,
+        description: "Engineering principles applied to food — heat transfer, mass transfer, fluid mechanics, and unit operations in food processing.",
+        whyItMatters: "Food engineering is the bridge between food science and industrial production — it's how you design and optimize food processes.",
+        examFormat: "Written exam (70%) + Problem sets (30%)",
+        hours: { lecture: 4, practice: 2, lab: 1 },
+        topics: ["Heat transfer in food", "Mass transfer", "Fluid mechanics", "Evaporation", "Dehydration", "Thermal processing", "Refrigeration and freezing", "Membrane processing", "Extrusion"],
+        keyConcepts: ["Heat transfer coefficients determine processing times", "Mass transfer governs drying and extraction", "Unit operations are building blocks of food processing", "Energy efficiency is critical in food manufacturing"],
+        highYieldFacts: ["F = k × A × ΔT (Fourier's law for heat transfer)", "Pasteurization: 72°C for 15 seconds (HTST)", "Sterilization: 121°C for 3 minutes (F₀ = 3 min)"],
+        mnemonics: [
+          { term: "Heat Transfer", mnemonic: "CCR — Conduction, Convection, Radiation (same as physics!)" },
+          { term: "Unit Operations", mnemonic: "HEFREM — Heat, Evaporation, Filtration, Refrigeration, Extraction, Mixing" }
+        ],
+        practicalSkills: ["Calculate heat transfer rates", "Design thermal processes", "Size food processing equipment", "Optimize energy usage"],
+        learningOutcomes: ["Apply engineering principles to food processing", "Design thermal processes for food safety", "Calculate mass and heat transfer in food systems"],
+        studyTips: ["Master heat transfer calculations", "Practice thermal process calculations", "Connect engineering to real food factories"],
+        commonMistakes: ["Confusing different heat transfer mechanisms", "Not accounting for food geometry in calculations"],
+        examTips: "Thermal process calculations are always tested. Know F₀ and D-value concepts."
+      },
+      {
+        id: "food-safety",
+        name: "Food Safety & Hygiene",
+        nameLatin: "Salus et Hygieina Alimentorum",
+        semester: 1,
+        credits: 5,
+        color: "#d06080",
+        difficulty: 3,
+        weeklyStudyHours: 6,
+        description: "Food safety management systems — HACCP, ISO 22000, GMP, food hygiene, and regulatory frameworks.",
+        whyItMatters: "Food safety is non-negotiable. Every food professional must understand HACCP and regulatory compliance.",
+        examFormat: "Written exam (50%) + Case study (50%)",
+        hours: { lecture: 3, practice: 2, lab: 0 },
+        topics: ["HACCP principles and implementation", "ISO 22000 food safety management", "Good Manufacturing Practices (GMP)", "Prerequisite programs", "Food safety regulations", "Allergen management", "Recall procedures", "Traceability systems"],
+        keyConcepts: ["HACCP is preventive, not reactive", "Every food facility must have a food safety plan", "Allergen management is a legal requirement", "Traceability enables rapid recalls"],
+        highYieldFacts: ["HACCP has 7 principles and 12 steps", "ISO 22000 combines HACCP with management systems", "Big 8 allergens must be declared on labels"],
+        mnemonics: [
+          { term: "HACCP 7 Principles", mnemonic: "HACCP CC — Hazard analysis, Critical limits, Corrective action, Check, Control, Procedure, Documentation" },
+          { term: "Big 8 Allergens", mnemonic: "MELT FISH — Milk, Eggs, Lupins, Tree nuts, Fish, Crustacean shellfish, Soybeans, Wheat/Peanuts" }
+        ],
+        practicalSkills: ["Develop HACCP plans", "Conduct food safety audits", "Implement GMPs", "Manage allergen control"],
+        learningOutcomes: ["Develop and implement HACCP plans", "Apply food safety regulations", "Manage food safety in manufacturing"],
+        studyTips: ["Memorize HACCP principles and steps", "Practice developing HACCP plans for different foods", "Study real food safety incidents"],
+        commonMistakes: ["Confusing HACCP principles with prerequisite programs", "Not understanding critical control points vs control points"],
+        examTips: "HACCP implementation scenarios are the most tested. Know the 7 principles and 12 steps."
+      },
+      {
+        id: "food-processing",
+        name: "Food Processing & Preservation",
+        nameLatin: "Processio et Conservatio Alimentorum",
+        semester: 2,
+        credits: 6,
+        color: "#4caf7c",
+        difficulty: 4,
+        weeklyStudyHours: 8,
+        description: "Thermal and non-thermal processing, canning, freezing, drying, fermentation, and advanced preservation technologies.",
+        whyItMatters: "Food processing is the heart of food technology — it's how raw materials become safe, shelf-stable products.",
+        examFormat: "Written exam (50%) + Lab practical (50%)",
+        hours: { lecture: 3, practice: 1, lab: 3 },
+        topics: ["Thermal processing (pasteurization, sterilization)", "Canning technology", "Freezing and cold storage", "Dehydration and drying", "Fermented foods", "High-pressure processing", "Pulsed electric fields", "Irradiation", "Modified atmosphere packaging"],
+        keyConcepts: ["Thermal processing kills pathogens while preserving quality", "Non-thermal methods preserve fresh-like characteristics", "Fermentation is ancient technology with modern applications", "Packaging is the last line of defense for food safety"],
+        highYieldFacts: ["D-value: time to reduce microbial population by 90%", "Z-value: temperature change for 10-fold change in D-value", "F₀ = 3 min at 121°C for commercial sterility"],
+        mnemonics: [
+          { term: "Thermal Processing", mnemonic: "DPZ — D-value, Processing time, Z-value" },
+          { term: "Preservation Methods", mnemonic: "TCFF — Thermal, Chemical, Freezing, Fermentation" }
+        ],
+        practicalSkills: ["Perform thermal processing calculations", "Operate food processing equipment", "Develop processing schedules", "Evaluate product quality after processing"],
+        learningOutcomes: ["Apply thermal processing principles", "Select appropriate preservation methods", "Evaluate processing effects on food quality"],
+        studyTips: ["Master D-value and F₀ calculations", "Visit food processing plants", "Compare thermal vs non-thermal methods"],
+        commonMistakes: ["Confusing D-value and Z-value", "Not considering quality degradation during processing"],
+        examTips: "Thermal process calculations are always tested. Know D-value, Z-value, and F₀ concepts."
+      },
+      {
+        id: "product-development",
+        name: "Food Product Development",
+        nameLatin: "Developatio Productorum Alimentorum",
+        semester: 2,
+        credits: 5,
+        color: "#8a6cc8",
+        difficulty: 3,
+        weeklyStudyHours: 6,
+        description: "From concept to market — idea generation, formulation, prototyping, sensory testing, packaging, and marketing of new food products.",
+        whyItMatters: "Product development is where creativity meets science — it's how new food products reach consumers.",
+        examFormat: "Project (60%) + Presentation (40%)",
+        hours: { lecture: 2, practice: 2, lab: 2 },
+        topics: ["Idea generation and screening", "Concept development", "Product formulation", "Prototype development", "Sensory evaluation", "Consumer testing", "Packaging design", "Cost analysis", "Market research", "Regulatory compliance"],
+        keyConcepts: ["Stage-gate process manages product development", "Sensory evaluation validates product acceptability", "Consumer insights drive successful products", "Cost-benefit analysis determines viability"],
+        highYieldFacts: ["80% of new food products fail within 2 years", "Sensory panels use trained or untrained assessors", "Shelf life testing is essential before launch"],
+        mnemonics: [
+          { term: "Product Development", mnemonic: "SCPFMC — Screen, Concept, Prototype, Feasibility, Market, Commercialize" }
+        ],
+        practicalSkills: ["Develop new food products", "Conduct sensory evaluation panels", "Create product specifications", "Present product concepts"],
+        learningOutcomes: ["Manage the product development process", "Formulate and prototype food products", "Evaluate product acceptability through sensory testing"],
+        studyTips: ["Work on real product development projects", "Visit food companies for inspiration", "Practice sensory evaluation techniques"],
+        commonMistakes: ["Skipping consumer testing", "Not considering regulatory requirements early"],
+        examTips: "Project-based assessment is common. Be prepared to develop a complete product concept."
+      },
+      {
+        id: "food-quality",
+        name: "Food Quality Management",
+        nameLatin: "Gestio Qualitatis Alimentorum",
+        semester: 2,
+        credits: 5,
+        color: "#e8a840",
+        difficulty: 3,
+        weeklyStudyHours: 6,
+        description: "Quality management systems — ISO 9001, total quality management, statistical process control, and food quality assurance.",
+        whyItMatters: "Quality management ensures consistent, safe food products — it's the backbone of every food manufacturing operation.",
+        examFormat: "Written exam (50%) + Case study (50%)",
+        hours: { lecture: 3, practice: 2, lab: 0 },
+        topics: ["ISO 9001 quality management", "Total Quality Management (TQM)", "Statistical Process Control (SPC)", "Quality assurance vs quality control", "Internal audits", "Continuous improvement", "Six Sigma basics", "Document control"],
+        keyConcepts: ["Quality is everyone's responsibility", "SPC uses control charts to monitor processes", "Continuous improvement is a never-ending cycle", "Documentation is the foundation of quality systems"],
+        highYieldFacts: ["ISO 9001 is the international quality management standard", "Control charts have upper and lower control limits", "PDCA cycle: Plan-Do-Check-Act"],
+        mnemonics: [
+          { term: "PDCA Cycle", mnemonic: "PDCA — Plan, Do, Check, Act (Deming Cycle)" }
+        ],
+        practicalSkills: ["Create control charts", "Conduct internal audits", "Develop quality manuals", "Implement SPC"],
+        learningOutcomes: ["Apply quality management principles", "Use statistical tools for quality control", "Implement quality management systems"],
+        studyTips: ["Practice creating control charts", "Study real quality management systems", "Understand ISO 9001 requirements"],
+        commonMistakes: ["Confusing quality assurance with quality control", "Not understanding statistical significance in SPC"],
+        examTips: "Control charts and ISO 9001 are frequently tested. Know the PDCA cycle."
+      }
+    ]
+  },
+
+  4: {
+    title: "Professional Practice & Specialization",
+    subtitle: "Year 4 — Innovation, Research & Industry",
+    description: "Complete your degree with advanced topics, industry placement, research, and thesis — preparing for professional practice in food technology.",
+    credits: 60,
+    survivalTips: [
+      "Start your thesis research topic selection early",
+      "Industry placement is invaluable — network actively",
+      "Food biotechnology and functional foods are cutting-edge fields",
+      "Sustainability is the future of food technology",
+      "Build your professional portfolio throughout the year"
+    ],
+    subjects: [
+      {
+        id: "food-biotechnology",
+        name: "Food Biotechnology",
+        nameLatin: "Biotechnologia Alimentorum",
+        semester: 1,
+        credits: 5,
+        color: "#8a6cc8",
+        difficulty: 4,
+        weeklyStudyHours: 7,
+        description: "Biotechnology applications in food — genetic engineering, enzyme technology, fermentation technology, and bioinformatics.",
+        whyItMatters: "Food biotechnology is transforming the industry — from GMOs to enzyme optimization to personalized nutrition.",
+        examFormat: "Written exam (60%) + Research project (40%)",
+        hours: { lecture: 3, practice: 1, lab: 2 },
+        topics: ["Genetic engineering in food", "Enzyme technology", "Fermentation technology", "Bioinformatics", "Protein engineering", "Metabolic engineering", "Bioethics", "Regulatory aspects of GMOs"],
+        keyConcepts: ["Enzyme technology improves food processing efficiency", "Fermentation technology produces functional foods", "GMOs are controversial but scientifically significant", "Bioinformatics accelerates food research"],
+        highYieldFacts: ["Rennet chymosin is now produced by genetically modified microorganisms", "Enzyme immobilization enables continuous processing", "CRISPR can modify crop genomes without foreign DNA"],
+        mnemonics: [
+          { term: "Food Biotech Applications", mnemonic: "EFEG — Enzymes, Fermentation, GMOs, Ethical considerations" }
+        ],
+        practicalSkills: ["Perform genetic engineering techniques", "Optimize fermentation processes", "Use bioinformatics tools", "Evaluate biotech food products"],
+        learningOutcomes: ["Apply biotechnology to food production", "Evaluate GMO safety and regulation", "Use enzyme technology in food processing"],
+        studyTips: ["Focus on practical applications", "Understand regulatory frameworks for GMOs", "Explore bioinformatics databases"],
+        commonMistakes: ["Confusing different genetic engineering techniques", "Not understanding bioethics considerations"],
+        examTips: "Enzyme technology and fermentation are most tested. Know the regulatory framework for GMOs."
+      },
+      {
+        id: "functional-foods",
+        name: "Functional Foods & Nutraceuticals",
+        nameLatin: "Alimenta Functionalia et Nutraceutica",
+        semester: 1,
+        credits: 5,
+        color: "#d06080",
+        difficulty: 4,
+        weeklyStudyHours: 7,
+        description: "Health-promoting foods — probiotics, prebiotics, antioxidants, omega-3, bioactive peptides, and dietary supplements.",
+        whyItMatters: "Functional foods are the fastest-growing segment of the food industry — consumers want food that promotes health.",
+        examFormat: "Written exam (50%) + Research project (50%)",
+        hours: { lecture: 3, practice: 1, lab: 2 },
+        topics: ["Probiotics and prebiotics", "Antioxidants in food", "Omega-3 fatty acids", "Bioactive peptides", "Dietary fiber", "Phytochemicals", "Health claims regulation", "Product development for functional foods"],
+        keyConcepts: ["Probiotics are live microorganisms with health benefits", "Antioxidants prevent oxidative stress", "Health claims must be scientifically substantiated", "Bioavailability determines functional food efficacy"],
+        highYieldFacts: ["Probiotics must contain ≥10⁶ CFU/g at time of consumption", "EU requires scientific evidence for health claims", "Polyphenols are the largest group of dietary antioxidants"],
+        mnemonics: [
+          { term: "Functional Food Categories", mnemonic: "PPAOD — Probiotics, Prebiotics, Antioxidants, Omega-3, Dietary fiber" }
+        ],
+        practicalSkills: ["Develop functional food products", "Analyze bioactive compounds", "Evaluate health claims", "Conduct probiotic enumeration"],
+        learningOutcomes: ["Identify bioactive compounds in food", "Develop functional food products", "Evaluate health claims scientifically"],
+        studyTips: ["Focus on evidence-based health claims", "Understand regulatory requirements", "Explore emerging functional food trends"],
+        commonMistakes: ["Confusing probiotics and prebiotics", "Not understanding health claim regulations"],
+        examTips: "Probiotics vs prebiotics and health claim regulations are frequently tested."
+      },
+      {
+        id: "food-packaging",
+        name: "Food Packaging Technology",
+        nameLatin: "Technologia Paquetea Alimentorum",
+        semester: 2,
+        credits: 5,
+        color: "#4caf7c",
+        difficulty: 3,
+        weeklyStudyHours: 6,
+        description: "Packaging materials, active packaging, intelligent packaging, sustainable packaging, and packaging regulations.",
+        whyItMatters: "Packaging protects food, extends shelf life, and communicates with consumers — it's critical for food safety and sustainability.",
+        examFormat: "Written exam (50%) + Project (50%)",
+        hours: { lecture: 3, practice: 1, lab: 2 },
+        topics: ["Packaging materials (plastic, glass, metal, paper)", "Active packaging", "Intelligent packaging", "Modified atmosphere packaging", "Sustainable packaging", "Nanotechnology in packaging", "Migration and safety", "Packaging regulations"],
+        keyConcepts: ["Active packaging interacts with food to extend shelf life", "Intelligent packaging monitors food quality", "Sustainability drives packaging innovation", "Migration testing ensures packaging safety"],
+        highYieldFacts: ["MAP can extend fresh produce shelf life by 2-3x", "Edible films are emerging as sustainable packaging", "Nanocomposites improve barrier properties"],
+        mnemonics: [
+          { term: "Packaging Types", mnemonic: "AIMS — Active, Intelligent, MAP, Sustainable" }
+        ],
+        practicalSkills: ["Evaluate packaging materials", "Design packaging solutions", "Conduct migration testing", "Assess packaging sustainability"],
+        learningOutcomes: ["Select appropriate packaging for food products", "Evaluate packaging sustainability", "Apply packaging regulations"],
+        studyTips: ["Focus on MAP and active packaging", "Understand migration testing", "Explore sustainable packaging innovations"],
+        commonMistakes: ["Not considering food-packaging interactions", "Ignoring regulatory requirements for packaging materials"],
+        examTips: "MAP and active packaging are the most tested topics. Know migration testing principles."
+      },
+      {
+        id: "food-law",
+        name: "Food Law & Regulation",
+        nameLatin: "Lex et Regulatio Alimentorum",
+        semester: 2,
+        credits: 5,
+        color: "#4a90d9",
+        difficulty: 3,
+        weeklyStudyHours: 5,
+        description: "Food legislation, labeling requirements, Codex Alimentarius, EU food law, and international trade regulations.",
+        whyItMatters: "Food law governs everything from ingredients to labels to trade — compliance is essential for every food business.",
+        examFormat: "Written exam (60%) + Case study (40%)",
+        hours: { lecture: 3, practice: 2, lab: 0 },
+        topics: ["Codex Alimentarius", "EU food law (Regulation 178/2002)", "Food labeling requirements", "Nutrition claims", "Health claims", "Organic certification", "Import/export regulations", "Food fraud"],
+        keyConcepts: ["Codex Alimentarius sets international food standards", "Food labeling must be accurate and not misleading", "Regulation 178/2002 is the foundation of EU food law", "Food fraud undermines consumer trust"],
+        highYieldFacts: ["EU Regulation 178/2002 establishes food safety principles", "Nutrition claims are regulated by EU Regulation 1924/2006", "Organic certification requires compliance with specific standards"],
+        mnemonics: [
+          { term: "Food Law Principles", mnemonic: "PSP — Precautionary principle, Science-based, Prevention" }
+        ],
+        practicalSkills: ["Interpret food legislation", "Develop compliant labels", "Conduct regulatory compliance checks", "Handle food fraud cases"],
+        learningOutcomes: ["Apply food legislation to product development", "Develop compliant food labels", "Navigate international food trade regulations"],
+        studyTips: ["Study actual food labels for compliance", "Understand Codex Alimentarius standards", "Follow food law updates"],
+        commonMistakes: ["Confusing different regulatory frameworks", "Not understanding claims regulation"],
+        examTips: "Labeling requirements and claims regulation are always tested. Know the Codex Alimentarius."
+      },
+      {
+        id: "bachelor-thesis-ft",
+        name: "Bachelor Thesis — Food Technology",
+        nameLatin: "Thesis Baccaularis — Technologia Alimentorum",
+        semester: 1,
+        credits: 10,
+        color: "#e8a840",
+        difficulty: 5,
+        weeklyStudyHours: 12,
+        description: "Independent research project — literature review, experimental design, data collection, analysis, and thesis writing.",
+        whyItMatters: "The thesis demonstrates your ability to conduct independent research — it's the capstone of your degree.",
+        examFormat: "Thesis defense (100%)",
+        hours: { lecture: 0, practice: 2, lab: 8 },
+        topics: ["Research methodology", "Literature review", "Experimental design", "Data collection and analysis", "Thesis writing", "Academic referencing", "Presentation skills", "Research ethics"],
+        keyConcepts: ["A good thesis starts with a clear research question", "Methodology must be reproducible", "Data analysis supports your conclusions", "Writing style must be clear and concise"],
+        highYieldFacts: ["Most theses take 6-9 months to complete", "Literature review should cover 50-100 sources", "Statistical analysis validates your experimental results"],
+        mnemonics: [
+          { term: "Thesis Structure", mnemonic: "IMRaD — Introduction, Methods, Results, and Discussion" }
+        ],
+        practicalSkills: ["Design and conduct experiments", "Analyze scientific data", "Write scientific papers", "Present research findings"],
+        learningOutcomes: ["Conduct independent research", "Write a scientific thesis", "Defend research findings"],
+        studyTips: ["Choose a topic you're passionate about", "Meet with your supervisor regularly", "Start writing early", "Practice your defense presentation"],
+        commonMistakes: ["Choosing a topic that's too broad", "Poor time management", "Inadequate literature review"],
+        examTips: "The defense tests your understanding of your research. Be prepared for methodological questions."
+      },
+      {
+        id: "industry-placement",
+        name: "Industry Placement",
+        nameLatin: "Practicum in Industria",
+        semester: 2,
+        credits: 10,
+        color: "#4caf7c",
+        difficulty: 3,
+        weeklyStudyHours: 15,
+        description: "Professional work placement in a food company — apply your knowledge in real industry settings.",
+        whyItMatters: "Industry placement gives you real-world experience and professional connections — it's essential for career readiness.",
+        examFormat: "Placement report (60%) + Supervisor evaluation (40%)",
+        hours: { lecture: 0, practice: 0, lab: 0 },
+        topics: ["Food manufacturing operations", "Quality assurance in practice", "Food safety management", "Product development in industry", "Supply chain management", "Professional communication", "Workplace ethics", "Career planning"],
+        keyConcepts: ["Theory meets practice in the food factory", "Quality systems are implemented daily", "Teamwork is essential in food manufacturing", "Professional networking builds career opportunities"],
+        highYieldFacts: ["Most food technology graduates find jobs through placement connections", "Industry experience is valued more than grades by many employers", "Placement reports should reflect on learning outcomes"],
+        mnemonics: [
+          { term: "Placement Success", mnemonic: "PRO — Professional, Reliable, Observant" }
+        ],
+        practicalSkills: ["Apply food technology in industry", "Work in food manufacturing teams", "Solve real production problems", "Build professional networks"],
+        learningOutcomes: ["Apply academic knowledge in industry settings", "Demonstrate professional competency", "Reflect on career development"],
+        studyTips: ["Be proactive during your placement", "Document everything for your report", "Network with professionals", "Ask questions and learn from experienced staff"],
+        commonMistakes: ["Being passive during placement", "Not documenting experiences", "Missing networking opportunities"],
+        examTips: "Your placement report should demonstrate learning outcomes. Be specific about what you learned."
+      }
+    ]
+  }
+};
