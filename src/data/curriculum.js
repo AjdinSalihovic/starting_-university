@@ -20,6 +20,15 @@ import { LAW_EDUCATIONAL_GUIDE } from './law-education.js';
 import { BIOENG_CURRICULUM } from './bioeng-curriculum.js';
 import { BIOENG_SUBJECT_RESOURCES } from './bioeng-resources.js';
 import { BIOENG_EDUCATIONAL_GUIDE } from './bioeng-education.js';
+import { EE_CURRICULUM } from './ee-curriculum.js';
+import { EE_SUBJECT_RESOURCES } from './ee-resources.js';
+import { EE_EDUCATIONAL_GUIDE } from './ee-education.js';
+import { PHARMACY_CURRICULUM } from './pharmacy-curriculum.js';
+import { PHARMACY_SUBJECT_RESOURCES } from './pharmacy-resources.js';
+import { PHARMACY_EDUCATIONAL_GUIDE } from './pharmacy-education.js';
+import { DENTISTRY_CURRICULUM } from './dentistry-curriculum.js';
+import { DENTISTRY_SUBJECT_RESOURCES } from './dentistry-resources.js';
+import { DENTISTRY_EDUCATION as DENTISTRY_EDUCATIONAL_GUIDE } from './dentistry-education.js';
 
 // Unified curriculum object (backwards compatible)
 export const CURRICULUM = {
@@ -32,7 +41,7 @@ export const CURRICULUM = {
 };
 
 // Reference data exports
-export { DISEASE_INDEX, GLOSSARY, STUDY_METHODOLOGY, ONLINE_RESOURCES, SUBJECT_RESOURCES, LEARNING_PLATFORMS, QUICK_LINKS, EDUCATIONAL_GUIDE, getEducationalGuide, IT_CURRICULUM, IT_SUBJECT_RESOURCES, IT_EDUCATIONAL_GUIDE, LAW_CURRICULUM, LAW_SUBJECT_RESOURCES, LAW_EDUCATIONAL_GUIDE, BIOENG_CURRICULUM, BIOENG_SUBJECT_RESOURCES, BIOENG_EDUCATIONAL_GUIDE };
+export { DISEASE_INDEX, GLOSSARY, STUDY_METHODOLOGY, ONLINE_RESOURCES, SUBJECT_RESOURCES, LEARNING_PLATFORMS, QUICK_LINKS, EDUCATIONAL_GUIDE, getEducationalGuide, IT_CURRICULUM, IT_SUBJECT_RESOURCES, IT_EDUCATIONAL_GUIDE, LAW_CURRICULUM, LAW_SUBJECT_RESOURCES, LAW_EDUCATIONAL_GUIDE, BIOENG_CURRICULUM, BIOENG_SUBJECT_RESOURCES, BIOENG_EDUCATIONAL_GUIDE, EE_CURRICULUM, EE_SUBJECT_RESOURCES, EE_EDUCATIONAL_GUIDE, PHARMACY_CURRICULUM, PHARMACY_SUBJECT_RESOURCES, PHARMACY_EDUCATIONAL_GUIDE, DENTISTRY_CURRICULUM, DENTISTRY_SUBJECT_RESOURCES, DENTISTRY_EDUCATIONAL_GUIDE };
 
 // Helper: get all subjects across all years
 export function getAllSubjects() {
@@ -136,4 +145,34 @@ export function getBioengEducationalGuide(subjectId) {
 
 export function getBioengSubjectResources(subjectId) {
   return BIOENG_SUBJECT_RESOURCES[subjectId] || null;
+}
+
+// ─── Electrical Engineering Faculty Helpers ──────────────────────────────────
+
+export function getEEEducationalGuide(subjectId) {
+  return EE_EDUCATIONAL_GUIDE[subjectId] || null;
+}
+
+export function getEESubjectResources(subjectId) {
+  return EE_SUBJECT_RESOURCES[subjectId] || null;
+}
+
+// ─── Pharmacy Faculty Helpers ───────────────────────────────────────────────
+
+export function getPharmacyEducationalGuide(subjectId) {
+  return PHARMACY_EDUCATIONAL_GUIDE[subjectId] || null;
+}
+
+export function getPharmacySubjectResources(subjectId) {
+  return PHARMACY_SUBJECT_RESOURCES[subjectId] || null;
+}
+
+// ─── Dentistry Faculty Helpers ──────────────────────────────────────────────
+
+export function getDentistryEducationalGuide(subjectId) {
+  return DENTISTRY_EDUCATIONAL_GUIDE[subjectId] || null;
+}
+
+export function getDentistrySubjectResources(subjectId) {
+  return DENTISTRY_SUBJECT_RESOURCES[subjectId] || null;
 }

@@ -2,7 +2,7 @@
 // Starting University — Multi-Faculty Curriculum Platform
 // ═══════════════════════════════════════════════════════════════════════════════
 
-import { CURRICULUM, DISEASE_INDEX, GLOSSARY, STUDY_METHODOLOGY, ONLINE_RESOURCES, SUBJECT_RESOURCES, LEARNING_PLATFORMS, QUICK_LINKS, EDUCATIONAL_GUIDE, getEducationalGuide, searchData, IT_CURRICULUM, IT_SUBJECT_RESOURCES, IT_EDUCATIONAL_GUIDE, getITEducationalGuide, getITSubjectResources, LAW_CURRICULUM, LAW_SUBJECT_RESOURCES, LAW_EDUCATIONAL_GUIDE, getLawEducationalGuide, getLawSubjectResources, BIOENG_CURRICULUM, BIOENG_SUBJECT_RESOURCES, BIOENG_EDUCATIONAL_GUIDE, getBioengEducationalGuide, getBioengSubjectResources } from './data/curriculum.js';
+import { CURRICULUM, DISEASE_INDEX, GLOSSARY, STUDY_METHODOLOGY, ONLINE_RESOURCES, SUBJECT_RESOURCES, LEARNING_PLATFORMS, QUICK_LINKS, EDUCATIONAL_GUIDE, getEducationalGuide, searchData, IT_CURRICULUM, IT_SUBJECT_RESOURCES, IT_EDUCATIONAL_GUIDE, getITEducationalGuide, getITSubjectResources, LAW_CURRICULUM, LAW_SUBJECT_RESOURCES, LAW_EDUCATIONAL_GUIDE, getLawEducationalGuide, getLawSubjectResources, BIOENG_CURRICULUM, BIOENG_SUBJECT_RESOURCES, BIOENG_EDUCATIONAL_GUIDE, getBioengEducationalGuide, getBioengSubjectResources, EE_CURRICULUM, EE_SUBJECT_RESOURCES, EE_EDUCATIONAL_GUIDE, getEEEducationalGuide, getEESubjectResources, PHARMACY_CURRICULUM, PHARMACY_SUBJECT_RESOURCES, PHARMACY_EDUCATIONAL_GUIDE, getPharmacyEducationalGuide, getPharmacySubjectResources, DENTISTRY_CURRICULUM, DENTISTRY_SUBJECT_RESOURCES, DENTISTRY_EDUCATIONAL_GUIDE, getDentistryEducationalGuide, getDentistrySubjectResources } from './data/curriculum.js';
 import { RESOURCE_URLS, BOOK_URLS } from './data/resources.js';
 import { t, getLang, setLang, toggleLang } from './data/translations.js';
 
@@ -41,11 +41,15 @@ const FACULTIES = [
     description: 'Faculty of Dentistry — 5-year integrated master program (300 ECTS) in dental medicine, oral surgery, and orthodontics.',
     years: 5,
     ects: 300,
-    subjectCount: 38,
+    subjectCount: 25,
     color: '#e8d840',
     group: 'medical',
-    curriculum: null,
-    ready: false,
+    curriculum: DENTISTRY_CURRICULUM,
+    subjectResources: DENTISTRY_SUBJECT_RESOURCES,
+    educationalGuide: DENTISTRY_EDUCATIONAL_GUIDE,
+    getEduGuide: getDentistryEducationalGuide,
+    getResources: getDentistrySubjectResources,
+    ready: true,
   },
   {
     id: 'pharmacy',
@@ -56,11 +60,15 @@ const FACULTIES = [
     description: 'Faculty of Pharmacy — 5-year integrated master program (300 ECTS) in pharmaceutical sciences, drug development, and clinical pharmacy.',
     years: 5,
     ects: 300,
-    subjectCount: 36,
+    subjectCount: 27,
     color: '#4caf7c',
     group: 'medical',
-    curriculum: null,
-    ready: false,
+    curriculum: PHARMACY_CURRICULUM,
+    subjectResources: PHARMACY_SUBJECT_RESOURCES,
+    educationalGuide: PHARMACY_EDUCATIONAL_GUIDE,
+    getEduGuide: getPharmacyEducationalGuide,
+    getResources: getPharmacySubjectResources,
+    ready: true,
   },
   {
     id: 'food-technology',
@@ -122,11 +130,15 @@ const FACULTIES = [
     description: 'Faculty of Electrical Engineering — 4-year undergraduate program (240 ECTS) in electrical, electronics, and computer engineering.',
     years: 4,
     ects: 240,
-    subjectCount: 31,
+    subjectCount: 25,
     color: '#e8a840',
     group: 'engineering',
-    curriculum: null,
-    ready: false,
+    curriculum: EE_CURRICULUM,
+    subjectResources: EE_SUBJECT_RESOURCES,
+    educationalGuide: EE_EDUCATIONAL_GUIDE,
+    getEduGuide: getEEEducationalGuide,
+    getResources: getEESubjectResources,
+    ready: true,
   },
   {
     id: 'mechanical-engineering',
@@ -316,7 +328,7 @@ function init() {
     renderFaculties();
     hideLoading();
     applyTranslations();
-    $('#footer-year').textContent = new Date().getFullYear();
+    const fy = $('#footer-year'); if (fy) fy.textContent = new Date().getFullYear();
 
     const hash = window.location.hash.replace(/^#\//, '');
     if (hash) {
@@ -396,13 +408,20 @@ function renderFaculties() {
     section.className = 'faculty-group';
 
     section.innerHTML = `
-      <div class="faculty-group-header" style="--group-color: ${group.color}">
+      <div class="faculty-group-header" style="--group-color: ${group.color}" role="button" tabindex="0">
+        <span class="faculty-group-toggle">+</span>
         <span class="faculty-group-icon">${group.icon}</span>
         <h2 class="faculty-group-title">${group.name}</h2>
         <span class="faculty-group-count">${readyCount}/${groupFaculties.length} Available</span>
       </div>
       <div class="faculty-group-grid"></div>
     `;
+    section.classList.add('collapsed');
+
+    // Toggle collapse on header click
+    const header = section.querySelector('.faculty-group-header');
+    header.addEventListener('click', () => section.classList.toggle('collapsed'));
+    header.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); section.classList.toggle('collapsed'); } });
 
     const groupGrid = section.querySelector('.faculty-group-grid');
 
