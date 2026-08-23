@@ -9,9 +9,10 @@ import { t, getLang, setLang, toggleLang } from './data/translations.js';
 // ─── Faculty Registry ───────────────────────────────────────────────────────
 
 const FACULTIES = [
+  // ═══ READY ═══════════════════════════════════════════════════════════
   {
     id: 'medicina',
-    name: 'Medicina',
+    name: 'Medicine',
     icon: '⚕️',
     university: 'University of Tuzla',
     country: 'Bosnia & Herzegovina',
@@ -20,7 +21,7 @@ const FACULTIES = [
     ects: 360,
     subjectCount: 43,
     color: '#d06080',
-    curriculum: CURRICULUM, // direct reference to existing data
+    curriculum: CURRICULUM,
     ready: true,
   },
   {
@@ -29,10 +30,10 @@ const FACULTIES = [
     icon: '💻',
     university: 'International Burch University',
     country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Engineering — 4-year Bachelor of Software Engineering program (240 ECTS). Covers programming, algorithms, AI/ML, cloud computing, and full-stack development.',
+    description: 'Faculty of Engineering — 4-year Bachelor of Software Engineering (240 ECTS). Programming, algorithms, AI/ML, cloud computing, and full-stack development.',
     years: 4,
     ects: 240,
-    subjectCount: 31,
+    subjectCount: 32,
     color: '#40b0a0',
     curriculum: IT_CURRICULUM,
     subjectResources: IT_SUBJECT_RESOURCES,
@@ -41,73 +42,215 @@ const FACULTIES = [
     getResources: getITSubjectResources,
     ready: true,
   },
+
+  // ═══ COMING SOON ═════════════════════════════════════════════════════
   {
-    id: 'pravo',
-    name: 'Pravo',
+    id: 'law',
+    name: 'Law',
     icon: '⚖️',
     university: 'University of Tuzla',
     country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Law — 4-year undergraduate program in legal sciences.',
+    description: 'Faculty of Law — 4-year undergraduate program (240 ECTS) in legal sciences. Constitutional, civil, criminal, and international law.',
     years: 4,
     ects: 240,
-    subjectCount: 0,
+    subjectCount: 32,
     color: '#4a90d9',
     curriculum: null,
     ready: false,
   },
   {
-    id: 'ekonomija',
-    name: 'Ekonomija',
+    id: 'economics',
+    name: 'Economics',
     icon: '📊',
-    university: 'University of Tuzla',
+    university: 'International Burch University',
     country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Economics — 4-year undergraduate program in business and economics.',
+    description: 'Faculty of Economics and Social Sciences — 4-year program (240 ECTS). Business administration, economics, finance, and international relations.',
     years: 4,
     ects: 240,
-    subjectCount: 0,
-    color: '#4a90d9',
-    curriculum: null,
-    ready: false,
-  },
-  {
-    id: 'elektrotehnika',
-    name: 'Elektrotehnika',
-    icon: '⚡',
-    university: 'University of Tuzla',
-    country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Electrical Engineering — 4-year undergraduate program in electrical and computer engineering.',
-    years: 4,
-    ects: 240,
-    subjectCount: 0,
-    color: '#e8a840',
-    curriculum: null,
-    ready: false,
-  },
-  {
-    id: 'masinstvo',
-    name: 'Mašinstvo',
-    icon: '⚙️',
-    university: 'University of Tuzla',
-    country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Mechanical Engineering — 4-year undergraduate program in mechanical engineering.',
-    years: 4,
-    ects: 240,
-    subjectCount: 0,
+    subjectCount: 30,
     color: '#d08040',
     curriculum: null,
     ready: false,
   },
   {
-    id: 'filozofski',
-    name: 'Filozofski',
+    id: 'electrical-engineering',
+    name: 'Electrical Engineering',
+    icon: '⚡',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Electrical Engineering — 4-year undergraduate program (240 ECTS) in electrical, electronics, and computer engineering.',
+    years: 4,
+    ects: 240,
+    subjectCount: 31,
+    color: '#e8a840',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'mechanical-engineering',
+    name: 'Mechanical Engineering',
+    icon: '⚙️',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Mechanical Engineering — 4-year undergraduate program (240 ECTS) in mechanical design, manufacturing, thermodynamics, and robotics.',
+    years: 4,
+    ects: 240,
+    subjectCount: 30,
+    color: '#d08040',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'architecture',
+    name: 'Architecture & Civil Engineering',
+    icon: '🏗️',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Architecture and Civil Engineering — 4-year program (240 ECTS) in architecture, structural engineering, and urban planning.',
+    years: 4,
+    ects: 240,
+    subjectCount: 30,
+    color: '#d08040',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'philosophy',
+    name: 'Philosophy',
     icon: '📚',
     university: 'University of Tuzla',
     country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Philosophy — Programs in humanities, social sciences, and education.',
+    description: 'Faculty of Philosophy — 4-year programs in philosophy, psychology, sociology, history, and pedagogy.',
     years: 4,
     ects: 240,
-    subjectCount: 0,
+    subjectCount: 28,
     color: '#8a6cc8',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'food-technology',
+    name: 'Food Technology',
+    icon: '🧬',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Food Technology — 4-year program (240 ECTS) in food science, nutrition, food safety, and biotechnology.',
+    years: 4,
+    ects: 240,
+    subjectCount: 28,
+    color: '#4caf7c',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'sports-science',
+    name: 'Sports Science',
+    icon: '🏃',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Sports and Physical Education — 4-year program (240 ECTS) in sports science, kinesitherapy, and physical education.',
+    years: 4,
+    ects: 240,
+    subjectCount: 26,
+    color: '#d06080',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'mining',
+    name: 'Mining Engineering',
+    icon: '⛏️',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Mining, Geology and Civil Engineering — 4-year program (240 ECTS) in mining engineering, geology, and petroleum engineering.',
+    years: 4,
+    ects: 240,
+    subjectCount: 28,
+    color: '#d08040',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'graphic-design',
+    name: 'Graphic Design',
+    icon: '🎨',
+    university: 'International Burch University',
+    country: 'Bosnia & Herzegovina',
+    description: 'Department of Graphic Design — 4-year program (240 ECTS) in visual communication, UI/UX design, branding, and multimedia.',
+    years: 4,
+    ects: 240,
+    subjectCount: 28,
+    color: '#d06080',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'education',
+    name: 'Education & Humanities',
+    icon: '🎓',
+    university: 'International Burch University',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Education and Humanities — 4-year programs (240 ECTS) in English language, literature, translation studies, and pedagogy.',
+    years: 4,
+    ects: 240,
+    subjectCount: 26,
+    color: '#8a6cc8',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'natural-sciences',
+    name: 'Natural Sciences',
+    icon: '🔬',
+    university: 'International Burch University',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Engineering and Natural Sciences — 4-year programs (240 ECTS) in molecular biology, environmental science, and industrial engineering.',
+    years: 4,
+    ects: 240,
+    subjectCount: 28,
+    color: '#40b0a0',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'dentistry',
+    name: 'Dentistry',
+    icon: '🦷',
+    university: 'University of Sarajevo',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Dentistry — 5-year integrated master program (300 ECTS) in dental medicine, oral surgery, and orthodontics.',
+    years: 5,
+    ects: 300,
+    subjectCount: 38,
+    color: '#e8d840',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'pharmacy',
+    name: 'Pharmacy',
+    icon: '💊',
+    university: 'University of Sarajevo',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Pharmacy — 5-year integrated master program (300 ECTS) in pharmaceutical sciences, drug development, and clinical pharmacy.',
+    years: 5,
+    ects: 300,
+    subjectCount: 36,
+    color: '#4caf7c',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'forestry',
+    name: 'Forestry',
+    icon: '🌲',
+    university: 'University of Sarajevo',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Forestry — 4-year undergraduate program (240 ECTS) in forestry, wood technology, and environmental management.',
+    years: 4,
+    ects: 240,
+    subjectCount: 26,
+    color: '#4caf7c',
     curriculum: null,
     ready: false,
   },
@@ -251,6 +394,9 @@ function showLandingPage() {
   $('#landing-page').classList.add('active');
   $('#app').classList.remove('active');
   document.body.classList.add('landing-mode');
+  // Clear year tabs so they don't linger in the DOM
+  const tabs = $('#year-tabs');
+  if (tabs) tabs.innerHTML = '';
   updateLogoSubtitle();
   const f = $('#footer-faculty');
   if (f) f.textContent = 'Starting University';
@@ -283,10 +429,7 @@ function goHome() {
 }
 
 function updateLogoSubtitle() {
-  const sub = $('#logo-subtitle');
-  if (sub) {
-    sub.textContent = currentFaculty ? `${currentFaculty.name} — ${currentFaculty.university}` : 'Choose your path';
-  }
+  // Logo is now an image — no text subtitle needed
 }
 
 // ─── URL Routing ───────────────────────────────────────────────────────────
@@ -299,6 +442,18 @@ function handleRoute() {
   }
 
   const parts = raw.split('/').filter(Boolean);
+
+  // Standalone library route (no faculty)
+  if (parts[0] === 'library') {
+    currentFaculty = null;
+    $('#landing-page').classList.remove('active');
+    $('#app').classList.add('active');
+    document.body.classList.remove('landing-mode');
+    updateLogoSubtitle();
+    showView('library');
+    window.scrollTo({ top: 0 });
+    return;
+  }
 
   // Check if first part is a faculty ID
   const faculty = FACULTIES.find(f => f.id === parts[0]);
@@ -397,6 +552,38 @@ function getCurriculum() {
 function getMaxYear() {
   const c = getCurriculum();
   return Math.max(...Object.keys(c).map(Number));
+}
+
+// Get ALL subjects from ALL ready faculties (for landing page library)
+function getAllFacultySubjects() {
+  const all = [];
+  for (const faculty of FACULTIES) {
+    if (!faculty.ready || !faculty.curriculum) continue;
+    for (let y = 1; y <= Math.max(...Object.keys(faculty.curriculum).map(Number)); y++) {
+      for (const sub of faculty.curriculum[y].subjects) {
+        all.push({ ...sub, year: y, facultyId: faculty.id, facultyName: faculty.name, facultyColor: faculty.color });
+      }
+    }
+  }
+  return all;
+}
+
+// Get ALL resources from ALL ready faculties
+function getAllFacultyResources() {
+  const all = [];
+  for (const faculty of FACULTIES) {
+    if (!faculty.ready) continue;
+    const resources = faculty.subjectResources || SUBJECT_RESOURCES;
+    const guideFn = faculty.getEduGuide || getEducationalGuide;
+    for (const [subId, res] of Object.entries(resources)) {
+      all.push({ subjectId: subId, resources: res, guide: guideFn(subId), facultyId: faculty.id, facultyName: faculty.name, facultyColor: faculty.color });
+    }
+  }
+  return all;
+}
+
+function isLandingPage() {
+  return currentView === 'landing';
 }
 
 function getSubjectResources(subjectId) {
@@ -937,7 +1124,7 @@ function showView(view) {
 
 function openLibrary() {
   showView('library');
-  if (currentFaculty) window.location.hash = currentFaculty.id + '/library';
+  window.location.hash = currentFaculty ? currentFaculty.id + '/library' : 'library';
   window.scrollTo({ top: 0 });
 }
 
@@ -961,11 +1148,10 @@ function renderLibrary() {
   const el = $('#library-content');
   if (!el) return;
 
-  // Get all subject names for filter
-  const allSubjects = [];
-  for (let y = 1; y <= getMaxYear(); y++) {
-    for (const s of getCurriculum()[y].subjects) allSubjects.push({ id: s.id, name: s.name, year: y, color: s.color });
-  }
+  // Get all subject names for filter — use all faculties if on landing page
+  const allSubjects = isLandingPage()
+    ? getAllFacultySubjects().map(s => ({ id: s.id, name: s.name, year: s.year, color: s.facultyColor, faculty: s.facultyName }))
+    : (() => { const a = []; for (let y = 1; y <= getMaxYear(); y++) { for (const s of getCurriculum()[y].subjects) a.push({ id: s.id, name: s.name, year: y, color: s.color }); } return a; })();
 
   el.innerHTML = `
     <div class="lib-tabs">
@@ -1081,6 +1267,25 @@ function renderLibraryBody() {
   if (!body) return;
   const q = librarySearch.toLowerCase();
 
+  // Helper: iterate over all subjects from all ready faculties (landing) or current faculty only
+  function forEachSubjectResource(callback) {
+    if (isLandingPage()) {
+      const allRes = getAllFacultyResources();
+      for (const entry of allRes) {
+        const sub = getAllFacultySubjects().find(s => s.id === entry.subjectId);
+        if (!sub) continue;
+        callback(entry.resources, sub.name, sub.id, sub.year, sub.facultyColor, sub.facultyName);
+      }
+    } else {
+      for (let y = 1; y <= getMaxYear(); y++) {
+        for (const sub of getCurriculum()[y].subjects) {
+          const res = getSubjectResources(sub.id);
+          if (res) callback(res, sub.name, sub.id, y, sub.color);
+        }
+      }
+    }
+  }
+
   // ── PLATFORMS ──
   if (libraryTab === 'platforms') {
     let items = LEARNING_PLATFORMS.map(p => ({ ...p, searchText: p.name + ' ' + p.description }));
@@ -1100,16 +1305,13 @@ function renderLibraryBody() {
   // ── COURSES ──
   else if (libraryTab === 'courses') {
     let items = [];
-    for (let y = 1; y <= getMaxYear(); y++) {
-      for (const sub of getCurriculum()[y].subjects) {
-        const res = getSubjectResources(sub.id);
-        if (res && res.freeCourses) {
-          for (const c of res.freeCourses) {
-            items.push({ ...c, subject: sub.name, subjectId: sub.id, year: y, color: sub.color, searchText: c.name + ' ' + c.description + ' ' + c.platform + ' ' + sub.name });
-          }
+    forEachSubjectResource((res, name, id, year, color, facName) => {
+      if (res.freeCourses) {
+        for (const c of res.freeCourses) {
+          items.push({ ...c, subject: name, subjectId: id, year, color, searchText: c.name + ' ' + c.description + ' ' + c.platform + ' ' + name + (facName ? ' ' + facName : '') });
         }
       }
-    }
+    });
     items = items.filter(appliesFilters);
     body.innerHTML = `<div class="lib-grid">${items.map(c => `
       <a href="${c.url}" target="_blank" class="lib-card">
@@ -1123,16 +1325,13 @@ function renderLibraryBody() {
   // ── BOOKS ──
   else if (libraryTab === 'books') {
     let items = [];
-    for (let y = 1; y <= getMaxYear(); y++) {
-      for (const sub of getCurriculum()[y].subjects) {
-        const res = getSubjectResources(sub.id);
-        if (res && res.books) {
-          for (const b of res.books) {
-            items.push({ ...b, subject: sub.name, subjectId: sub.id, year: y, color: sub.color, searchText: b.title + ' ' + b.author + ' ' + b.description + ' ' + sub.name });
-          }
+    forEachSubjectResource((res, name, id, year, color) => {
+      if (res.books) {
+        for (const b of res.books) {
+          items.push({ ...b, subject: name, subjectId: id, year, color, searchText: b.title + ' ' + b.author + ' ' + b.description + ' ' + name });
         }
       }
-    }
+    });
     items = items.filter(appliesFilters);
     body.innerHTML = `<div class="lib-table-wrap"><table class="lib-table"><thead><tr><th>Book</th><th>Author</th><th>Edition</th><th>Subject</th><th>Access</th></tr></thead><tbody>${items.map(b => `
       <tr>
@@ -1147,18 +1346,14 @@ function renderLibraryBody() {
   // ── YOUTUBE ──
   else if (libraryTab === 'youtube') {
     let items = [];
-    for (let y = 1; y <= getMaxYear(); y++) {
-      for (const sub of getCurriculum()[y].subjects) {
-        const res = getSubjectResources(sub.id);
-        if (res && res.youtube) {
-          for (const ch of res.youtube) {
-            items.push({ ...ch, subject: sub.name, subjectId: sub.id, year: y, color: sub.color, searchText: ch.name + ' ' + ch.description + ' ' + sub.name });
-          }
+    forEachSubjectResource((res, name, id, year, color) => {
+      if (res.youtube) {
+        for (const ch of res.youtube) {
+          items.push({ ...ch, subject: name, subjectId: id, year, color, searchText: ch.name + ' ' + ch.description + ' ' + name });
         }
       }
-    }
+    });
     items = items.filter(appliesFilters);
-    // Deduplicate by URL
     const seen = new Set();
     items = items.filter(i => { if (seen.has(i.url)) return false; seen.add(i.url); return true; });
     body.innerHTML = `<div class="lib-grid">${items.map(ch => `
@@ -1172,16 +1367,13 @@ function renderLibraryBody() {
   // ── WEBSITES ──
   else if (libraryTab === 'websites') {
     let items = [];
-    for (let y = 1; y <= getMaxYear(); y++) {
-      for (const sub of getCurriculum()[y].subjects) {
-        const res = getSubjectResources(sub.id);
-        if (res && res.websites) {
-          for (const w of res.websites) {
-            items.push({ ...w, subject: sub.name, subjectId: sub.id, year: y, color: sub.color, searchText: w.name + ' ' + w.description + ' ' + sub.name });
-          }
+    forEachSubjectResource((res, name, id, year, color) => {
+      if (res.websites) {
+        for (const w of res.websites) {
+          items.push({ ...w, subject: name, subjectId: id, year, color, searchText: w.name + ' ' + w.description + ' ' + name });
         }
       }
-    }
+    });
     items = items.filter(appliesFilters);
     const seen = new Set();
     items = items.filter(i => { if (seen.has(i.url)) return false; seen.add(i.url); return true; });
@@ -1196,10 +1388,19 @@ function renderLibraryBody() {
   // ── LEARN (What to Study) ──
   else if (libraryTab === 'learn') {
     let items = [];
-    for (let y = 1; y <= getMaxYear(); y++) {
-      for (const sub of getCurriculum()[y].subjects) {
-        const guide = getEduGuide(sub.id);
-        if (guide) items.push({ ...guide, subject: sub.name, subjectId: sub.id, year: y, color: sub.color, searchText: sub.name + ' ' + (guide.overview || '') + ' ' + (guide.keyConcepts || []).join(' ') });
+    if (isLandingPage()) {
+      for (const entry of getAllFacultyResources()) {
+        if (entry.guide) {
+          const sub = getAllFacultySubjects().find(s => s.id === entry.subjectId);
+          if (sub) items.push({ ...entry.guide, subject: sub.name, subjectId: sub.id, year: sub.year, color: sub.facultyColor, searchText: sub.name + ' ' + (entry.guide.overview || '') + ' ' + (entry.guide.keyConcepts || []).join(' ') });
+        }
+      }
+    } else {
+      for (let y = 1; y <= getMaxYear(); y++) {
+        for (const sub of getCurriculum()[y].subjects) {
+          const guide = getEduGuide(sub.id);
+          if (guide) items.push({ ...guide, subject: sub.name, subjectId: sub.id, year: y, color: sub.color, searchText: sub.name + ' ' + (guide.overview || '') + ' ' + (guide.keyConcepts || []).join(' ') });
+        }
       }
     }
     items = items.filter(appliesFilters);
