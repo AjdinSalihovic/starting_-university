@@ -1,315 +1,1306 @@
 // ═══════════════════════════════════════════════════════════════════════════════
-// Medicina — University of Tuzla Faculty of Medicine
-// Interactive Medical Curriculum Platform
+// Starting University — Multi-Faculty Curriculum Platform
 // ═══════════════════════════════════════════════════════════════════════════════
 
-import { CURRICULUM } from './data/curriculum.js';
+import { CURRICULUM, DISEASE_INDEX, GLOSSARY, STUDY_METHODOLOGY, ONLINE_RESOURCES, SUBJECT_RESOURCES, LEARNING_PLATFORMS, QUICK_LINKS, EDUCATIONAL_GUIDE, getEducationalGuide, searchData, IT_CURRICULUM, IT_SUBJECT_RESOURCES, IT_EDUCATIONAL_GUIDE, getITEducationalGuide, getITSubjectResources } from './data/curriculum.js';
+import { RESOURCE_URLS, BOOK_URLS } from './data/resources.js';
+import { t, getLang, setLang, toggleLang } from './data/translations.js';
+
+// ─── Faculty Registry ───────────────────────────────────────────────────────
+
+const FACULTIES = [
+  {
+    id: 'medicina',
+    name: 'Medicina',
+    icon: '⚕️',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Medicine — 6-year integrated master program covering preclinical and clinical medical sciences.',
+    years: 6,
+    ects: 360,
+    subjectCount: 43,
+    color: '#d06080',
+    curriculum: CURRICULUM, // direct reference to existing data
+    ready: true,
+  },
+  {
+    id: 'it',
+    name: 'Information Technology',
+    icon: '💻',
+    university: 'International Burch University',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Engineering — 4-year Bachelor of Software Engineering program (240 ECTS). Covers programming, algorithms, AI/ML, cloud computing, and full-stack development.',
+    years: 4,
+    ects: 240,
+    subjectCount: 31,
+    color: '#40b0a0',
+    curriculum: IT_CURRICULUM,
+    subjectResources: IT_SUBJECT_RESOURCES,
+    educationalGuide: IT_EDUCATIONAL_GUIDE,
+    getEduGuide: getITEducationalGuide,
+    getResources: getITSubjectResources,
+    ready: true,
+  },
+  {
+    id: 'pravo',
+    name: 'Pravo',
+    icon: '⚖️',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Law — 4-year undergraduate program in legal sciences.',
+    years: 4,
+    ects: 240,
+    subjectCount: 0,
+    color: '#4a90d9',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'ekonomija',
+    name: 'Ekonomija',
+    icon: '📊',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Economics — 4-year undergraduate program in business and economics.',
+    years: 4,
+    ects: 240,
+    subjectCount: 0,
+    color: '#4a90d9',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'elektrotehnika',
+    name: 'Elektrotehnika',
+    icon: '⚡',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Electrical Engineering — 4-year undergraduate program in electrical and computer engineering.',
+    years: 4,
+    ects: 240,
+    subjectCount: 0,
+    color: '#e8a840',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'masinstvo',
+    name: 'Mašinstvo',
+    icon: '⚙️',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Mechanical Engineering — 4-year undergraduate program in mechanical engineering.',
+    years: 4,
+    ects: 240,
+    subjectCount: 0,
+    color: '#d08040',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'filozofski',
+    name: 'Filozofski',
+    icon: '📚',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Philosophy — Programs in humanities, social sciences, and education.',
+    years: 4,
+    ects: 240,
+    subjectCount: 0,
+    color: '#8a6cc8',
+    curriculum: null,
+    ready: false,
+  },
+];
 
 // ─── State ──────────────────────────────────────────────────────────────────
 
+let currentFaculty = null; // the active FACULTIES entry
 let currentYear = 1;
-let currentView = 'overview'; // 'overview' | 'detail'
+let currentView = 'landing';
 let currentSubject = null;
+let progress = loadProgress();
+let activeRefTab = 'diseases';
 
-// ─── DOM References ─────────────────────────────────────────────────────────
+// ─── DOM ────────────────────────────────────────────────────────────────────
 
-const $yearTabs = document.getElementById('year-tabs');
-const $yearHero = document.getElementById('year-hero');
-const $subjectsGrid = document.getElementById('subjects-grid');
-const $subjectDetail = document.getElementById('subject-detail');
-const $yearOverview = document.getElementById('year-overview');
-const $detailHeader = document.getElementById('detail-header');
-const $detailBody = document.getElementById('detail-body');
-const $detailSidebar = document.getElementById('detail-sidebar');
-const $detailYearNum = document.getElementById('detail-year-num');
-const $detailBack = document.getElementById('detail-back');
-const $brainBack = document.getElementById('brain-back');
-const $searchInput = document.getElementById('global-search');
-const $searchResults = document.getElementById('search-results');
-const $loading = document.getElementById('loading-overlay');
-const $footerYear = document.getElementById('footer-year');
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
 
 // ─── Initialize ─────────────────────────────────────────────────────────────
 
 function init() {
+  try {
+    setupSearch();
+    setupNavigation();
+    // setupLanguage(); // Commented out — English only
+    renderFaculties();
+    hideLoading();
+    applyTranslations();
+    $('#footer-year').textContent = new Date().getFullYear();
+
+    const hash = window.location.hash.replace(/^#\//, '');
+    if (hash) {
+      requestAnimationFrame(() => handleRoute());
+    } else {
+      showLandingPage();
+    }
+
+    window.addEventListener('hashchange', handleRoute);
+  } catch (e) {
+    console.error('INIT ERROR:', e);
+    document.getElementById('app').innerHTML = '<pre style="padding:2rem;color:red;white-space:pre-wrap;">' + e.message + '\n' + e.stack + '</pre>';
+  }
+}
+
+function setupLanguage() {
+  const btnEn = $('#lang-en');
+  const btnBs = $('#lang-bs');
+  if (btnEn && btnBs) {
+    // Set initial state
+    const lang = getLang();
+    btnEn.classList.toggle('active', lang === 'en');
+    btnBs.classList.toggle('active', lang === 'bs');
+
+    btnEn.addEventListener('click', () => {
+      setLang('en');
+      btnEn.classList.add('active');
+      btnBs.classList.remove('active');
+      refreshCurrentView();
+    });
+    btnBs.addEventListener('click', () => {
+      setLang('bs');
+      btnBs.classList.add('active');
+      btnEn.classList.remove('active');
+      refreshCurrentView();
+    });
+  }
+}
+
+function refreshCurrentView() {
+  applyTranslations();
+  if (currentView === 'overview') renderYear(currentYear);
+  else if (currentView === 'detail' && currentSubject) openSubject(currentSubject, true);
+  else if (currentView === 'library') renderLibrary();
+}
+
+function applyTranslations() {
+  // Update static text
+  const searchEl = $('#global-search');
+  if (searchEl) searchEl.placeholder = t('searchPlaceholder');
+  const libBtn = $('#nav-library');
+  if (libBtn) libBtn.textContent = t('library');
+
+  // Update all elements with data-i18n attribute
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const translated = t(key);
+    if (translated) el.textContent = translated;
+  });
+}
+
+// ─── Landing Page ─────────────────────────────────────────────────────────
+
+function renderFaculties() {
+  const grid = $('#faculties-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  for (const faculty of FACULTIES) {
+    const card = document.createElement('div');
+    card.className = 'faculty-card' + (faculty.ready ? '' : ' coming-soon');
+    card.style.setProperty('--fac-color', faculty.color);
+
+    if (faculty.ready) {
+      card.innerHTML = `
+        <div class="faculty-icon">${faculty.icon}</div>
+        <div class="faculty-name">${faculty.name}</div>
+        <div class="faculty-university">Inspired by ${faculty.university}</div>
+        <div class="faculty-country">${faculty.country}</div>
+        <div class="faculty-desc">${faculty.description}</div>
+        <div class="faculty-stats">
+          <span>${faculty.years} Years</span>
+          <span>${faculty.ects} ECTS</span>
+          <span>${faculty.subjectCount} Subjects</span>
+        </div>
+        <div class="faculty-cta">Explore Curriculum →</div>
+      `;
+      card.addEventListener('click', () => enterFaculty(faculty.id));
+    } else {
+      card.innerHTML = `
+        <div class="faculty-icon">${faculty.icon}</div>
+        <div class="faculty-name">${faculty.name}</div>
+        <div class="faculty-university">Inspired by ${faculty.university}</div>
+        <div class="faculty-country">${faculty.country}</div>
+        <div class="faculty-desc">${faculty.description}</div>
+        <div class="faculty-stats">
+          <span>${faculty.years} Years</span>
+          <span>${faculty.ects} ECTS</span>
+        </div>
+        <div class="faculty-coming-soon">Coming Soon</div>
+      `;
+    }
+
+    grid.appendChild(card);
+  }
+}
+
+function showLandingPage() {
+  currentView = 'landing';
+  currentFaculty = null;
+  $('#landing-page').classList.add('active');
+  $('#app').classList.remove('active');
+  document.body.classList.add('landing-mode');
+  updateLogoSubtitle();
+  const f = $('#footer-faculty');
+  if (f) f.textContent = 'Starting University';
+  window.scrollTo({ top: 0 });
+}
+
+function enterFaculty(facultyId) {
+  const faculty = FACULTIES.find(f => f.id === facultyId);
+  if (!faculty || !faculty.ready) return;
+
+  currentFaculty = faculty;
+  currentView = 'overview';
+  currentYear = 1;
+  $('#landing-page').classList.remove('active');
+  $('#app').classList.add('active');
+  document.body.classList.remove('landing-mode');
+  updateLogoSubtitle();
+  const f = $('#footer-faculty');
+  if (f) f.textContent = faculty.name + ' — ' + faculty.university;
   renderYearTabs();
   renderYear(1);
-  setupSearch();
-  setupNavigation();
+  showView('overview');
+  window.location.hash = facultyId;
+  window.scrollTo({ top: 0 });
+}
 
-  // Hide loading
+function goHome() {
+  showLandingPage();
+  window.location.hash = '';
+}
+
+function updateLogoSubtitle() {
+  const sub = $('#logo-subtitle');
+  if (sub) {
+    sub.textContent = currentFaculty ? `${currentFaculty.name} — ${currentFaculty.university}` : 'Choose your path';
+  }
+}
+
+// ─── URL Routing ───────────────────────────────────────────────────────────
+
+function handleRoute() {
+  const raw = window.location.hash.replace(/^#/, '').replace(/^\//, '');
+  if (!raw) {
+    showLandingPage();
+    return;
+  }
+
+  const parts = raw.split('/').filter(Boolean);
+
+  // Check if first part is a faculty ID
+  const faculty = FACULTIES.find(f => f.id === parts[0]);
+  if (faculty && faculty.ready) {
+    currentFaculty = faculty;
+    currentYear = 1;
+    $('#landing-page').classList.remove('active');
+    $('#app').classList.add('active');
+    document.body.classList.remove('landing-mode');
+    updateLogoSubtitle();
+    const f = $('#footer-faculty');
+    if (f) f.textContent = faculty.name + ' — ' + faculty.university;
+
+    // Check for sub-routes within the faculty
+    if (parts[1] === 'subject' && parts[2]) {
+      for (let y = 1; y <= getMaxYear(); y++) {
+        const sub = faculty.curriculum[y].subjects.find(s => s.id === parts[2]);
+        if (sub) {
+          currentYear = y;
+          renderYearTabs();
+          showView('detail');
+          openSubject(sub, true);
+          window.scrollTo({ top: 0 });
+          return;
+        }
+      }
+    } else if (parts[1] === 'year' && parts[2]) {
+      const y = parseInt(parts[2]);
+      if (y >= 1 && y <= 6) {
+        currentYear = y;
+        renderYearTabs();
+        renderYear(y);
+        showView('overview');
+        window.scrollTo({ top: 0 });
+        return;
+      }
+    } else if (parts[1] === 'library') {
+      showView('library');
+      window.scrollTo({ top: 0 });
+      return;
+    } else {
+      // Default: show year 1 overview
+      renderYearTabs();
+      renderYear(1);
+      showView('overview');
+      window.scrollTo({ top: 0 });
+      return;
+    }
+  } else {
+    // Unknown route or faculty not ready — show landing
+    showLandingPage();
+  }
+}
+
+function hideLoading() {
   requestAnimationFrame(() => {
-    $loading.classList.add('hidden');
-    setTimeout(() => $loading.style.display = 'none', 300);
+    const el = $('#loading-overlay');
+    el.classList.add('hidden');
+    setTimeout(() => el.style.display = 'none', 300);
   });
-
-  $footerYear.textContent = new Date().getFullYear();
 }
 
 // ─── Year Tabs ──────────────────────────────────────────────────────────────
 
 function renderYearTabs() {
-  $yearTabs.innerHTML = '';
-  for (let y = 1; y <= 6; y++) {
-    const data = CURRICULUM[y];
+  const container = $('#year-tabs');
+  container.innerHTML = '';
+  for (let y = 1; y <= getMaxYear(); y++) {
+    const data = getCurriculum()[y];
     const btn = document.createElement('button');
     btn.className = 'year-tab' + (y === currentYear ? ' active' : '');
-    btn.textContent = `Year ${y}`;
-    btn.title = data.title;
+    btn.textContent = `${t('yearTab')} ${y}`;
+    btn.title = data.subtitle;
     btn.addEventListener('click', () => switchYear(y));
-    $yearTabs.appendChild(btn);
+    container.appendChild(btn);
   }
 }
 
 function switchYear(year) {
   currentYear = year;
-  showView('overview');
-  renderYear(year);
   renderYearTabs();
+  renderYear(year);
+  showView('overview');
+  if (currentFaculty) window.location.hash = currentFaculty.id + '/year/' + year;
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function navigateToYear(year) {
+  switchYear(year);
+}
+
+function getCurriculum() {
+  return currentFaculty ? currentFaculty.curriculum : CURRICULUM;
+}
+
+function getMaxYear() {
+  const c = getCurriculum();
+  return Math.max(...Object.keys(c).map(Number));
+}
+
+function getSubjectResources(subjectId) {
+  if (currentFaculty && currentFaculty.getResources) return currentFaculty.getResources(subjectId);
+  if (currentFaculty && currentFaculty.subjectResources) return currentFaculty.subjectResources[subjectId] || null;
+  return SUBJECT_RESOURCES[subjectId] || null;
+}
+
+function getEduGuide(subjectId) {
+  if (currentFaculty && currentFaculty.getEduGuide) return currentFaculty.getEduGuide(subjectId);
+  return getEducationalGuide(subjectId);
 }
 
 // ─── Year Overview ──────────────────────────────────────────────────────────
 
 function renderYear(year) {
-  const data = CURRICULUM[year];
+  const data = getCurriculum()[year];
   if (!data) return;
 
   // Hero
-  $yearHero.innerHTML = `
+  const completedCount = data.subjects.filter(s => isSubjectComplete(s.id)).length;
+  $('#year-hero').innerHTML = `
     <div class="year-number">${year}</div>
     <h2>${data.title}</h2>
     <div class="year-subtitle">${data.subtitle}</div>
     <div class="year-desc">${data.description}</div>
-    <div class="year-credits">${data.credits} ECTS Credits • ${data.subjects.length} Subjects</div>
+    <div class="year-credits">${data.credits} ECTS • ${data.subjects.length} ${t('subjects')} • ${completedCount}/${data.subjects.length} ${t('studied')}</div>
+    ${data.survivalTips ? `<div class="survival-tips"><strong>${t('survivalTips')}</strong><ul>${data.survivalTips.map(s => `<li>${s}</li>`).join('')}</ul></div>` : ''}
   `;
 
   // Subject cards
-  $subjectsGrid.innerHTML = '';
+  const grid = $('#subjects-grid');
+  grid.innerHTML = '';
   data.subjects.forEach(subject => {
     const card = document.createElement('div');
     card.className = 'subject-card';
     card.style.setProperty('--card-color', subject.color || 'var(--accent)');
-
-    const sem = subject.semester === 1 ? 'Semester 1' : 'Semester 2';
+    const isComplete = isSubjectComplete(subject.id);
+    const sem = subject.semester === 1 ? `${t('semester')} 1` : `${t('semester')} 2`;
     const totalHours = subject.hours.lecture + subject.hours.practice + (subject.hours.lab || 0);
 
     card.innerHTML = `
       <div class="card-header">
         <span class="card-semester">${sem}</span>
-        <span class="card-credits">${subject.credits} ECTS</span>
+        <div class="card-right-badges">
+          ${renderDifficultyBadge(subject.difficulty)}
+          <span class="card-credits">${subject.credits} ECTS</span>
+        </div>
       </div>
       <div class="card-name">${subject.name}</div>
       <div class="card-name-latin">${subject.nameLatin}</div>
       <div class="card-desc">${subject.description}</div>
+      <div class="card-meta-row">
+        <span>📖 ${totalHours}h</span>
+        <span>📝 ${(subject.topics || []).length} ${t('topics')}</span>
+        <span>${subject.examFormat.split('+')[0].trim()}</span>
+      </div>
       <div class="card-footer">
-        <span>📖 ${totalHours}h total</span>
-        <span>📝 ${subject.topics.length} topics</span>
-        <span>📋 ${subject.examFormat.split('+')[0].trim()}</span>
+        <span class="card-study-hours">📚 ~${subject.weeklyStudyHours || '?'}${t('hWeek')}</span>
+        <label class="progress-check" onclick="event.stopPropagation()">
+          <input type="checkbox" ${isComplete ? 'checked' : ''} data-subject-id="${subject.id}" />
+          <span>${isComplete ? t('studiedLabel') : t('markStudied')}</span>
+        </label>
       </div>
     `;
 
-    card.addEventListener('click', () => openSubject(subject));
-    $subjectsGrid.appendChild(card);
+    card.addEventListener('click', (e) => {
+      if (!e.target.closest('.progress-check')) openSubject(subject);
+    });
+
+    // Progress checkbox handler
+    card.querySelector('input[type="checkbox"]').addEventListener('change', (e) => {
+      e.stopPropagation();
+      toggleSubjectProgress(subject.id);
+      renderYear(year);
+    });
+
+    grid.appendChild(card);
   });
+}
+
+function renderDifficultyBadge(difficulty) {
+  if (!difficulty) return '';
+  const labels = ['', t('diff1'), t('diff2'), t('diff3'), t('diff4'), t('diff5')];
+  const classes = ['', 'diff-1', 'diff-2', 'diff-3', 'diff-4', 'diff-5'];
+  return `<span class="difficulty-badge ${classes[difficulty]}">${labels[difficulty]}</span>`;
 }
 
 // ─── Subject Detail ─────────────────────────────────────────────────────────
 
-function openSubject(subject) {
+function openSubject(subject, fromRoute = false) {
   currentSubject = subject;
   showView('detail');
-
-  $detailYearNum.textContent = currentYear;
-  const data = CURRICULUM[currentYear];
+  if (!fromRoute && currentFaculty) window.location.hash = currentFaculty.id + '/subject/' + subject.id;
+  $('#detail-year-num').textContent = currentYear;
 
   // Header
-  $detailHeader.style.setProperty('--detail-color', subject.color || 'var(--accent)');
+  const hdr = $('#detail-header');
+  hdr.style.setProperty('--detail-color', subject.color || 'var(--accent)');
   const totalHours = subject.hours.lecture + subject.hours.practice + (subject.hours.lab || 0);
 
-  $detailHeader.innerHTML = `
-    <h2>${subject.name}</h2>
-    <div class="detail-latin">${subject.nameLatin}</div>
+  hdr.innerHTML = `
+    <div class="detail-title-row">
+      <div>
+        <h2>${subject.name}</h2>
+        <div class="detail-latin">${subject.nameLatin}</div>
+      </div>
+      <div class="detail-badges">
+        ${renderDifficultyBadge(subject.difficulty)}
+        <span class="detail-ects">${subject.credits} ECTS</span>
+        <label class="progress-check detail-progress">
+          <input type="checkbox" ${isSubjectComplete(subject.id) ? 'checked' : ''} data-subject-id="${subject.id}" />
+          <span>${isSubjectComplete(subject.id) ? t('studiedCheck') : t('markStudiedCheck')}</span>
+        </label>
+      </div>
+    </div>
     <div class="detail-desc">${subject.description}</div>
+    ${subject.whyItMatters ? `<div class="why-matters">💡 <strong>${t('whyItMatters')}</strong> ${subject.whyItMatters}</div>` : ''}
     <div class="detail-meta">
       <div class="meta-chip"><strong>${subject.credits}</strong> ECTS</div>
-      <div class="meta-chip"><strong>${totalHours}</strong> hours total</div>
-      <div class="meta-chip">Semester <strong>${subject.semester}</strong></div>
+      <div class="meta-chip"><strong>${totalHours}</strong> ${t('hoursTotal')}</div>
+      <div class="meta-chip">${t('semesterLabel')} <strong>${subject.semester}</strong></div>
       <div class="meta-chip">Year <strong>${currentYear}</strong></div>
+      ${subject.weeklyStudyHours ? `<div class="meta-chip">~<strong>${subject.weeklyStudyHours}</strong>${t('weekStudyDetail')}</div>` : ''}
     </div>
   `;
 
-  // Main body — topics + outcomes
-  $detailBody.innerHTML = `
-    <div class="detail-main">
+  // Progress checkbox
+  hdr.querySelector('input[type="checkbox"]').addEventListener('change', (e) => {
+    toggleSubjectProgress(subject.id);
+    openSubject(subject);
+  });
+
+  // Main body
+  const main = $('#detail-body');
+  main.innerHTML = '';
+
+  // Topics
+  if (subject.topics && subject.topics.length) {
+    main.innerHTML += `
       <div class="detail-section">
-        <h3><span class="section-icon">📚</span> Topics Covered (${subject.topics.length})</h3>
+        <h3><span class="section-icon">📚</span> ${t('topicsTitle')} (${subject.topics.length})</h3>
         <ul class="topic-list">
-          ${subject.topics.map(t => `<li>${t}</li>`).join('')}
+          ${subject.topics.map(topic => {
+            const detail = subject.topicDetails && subject.topicDetails[topic];
+            const youtubeUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(topic + ' medical tutorial')}`;
+            return `<li class="topic-item${detail ? ' has-detail' : ''}">
+              <a href="${youtubeUrl}" target="_blank" class="topic-link">${topic}</a>
+              ${detail ? `<div class="topic-detail">${detail}</div>` : ''}
+            </li>`;
+          }).join('')}
         </ul>
       </div>
+    `;
+  }
+
+  // Diseases
+  if (subject.diseases && subject.diseases.length) {
+    main.innerHTML += `
       <div class="detail-section">
-        <h3><span class="section-icon">🎯</span> Learning Outcomes</h3>
+        <h3><span class="section-icon">🏥</span> ${t('diseasesTitle')} (${subject.diseases.length})</h3>
+        <ul class="disease-list">
+          ${subject.diseases.map(d => `<li>${d}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  // High-Yield Facts
+  if (subject.highYieldFacts && subject.highYieldFacts.length) {
+    main.innerHTML += `
+      <div class="detail-section high-yield">
+        <h3><span class="section-icon">⚡</span> ${t('highYieldTitle')}</h3>
+        <ul class="facts-list">
+          ${subject.highYieldFacts.map(f => `<li>${f}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  // Mnemonics
+  if (subject.mnemonics && subject.mnemonics.length) {
+    main.innerHTML += `
+      <div class="detail-section mnemonics">
+        <h3><span class="section-icon">🧠</span> ${t('mnemonicsTitle')}</h3>
+        <div class="mnemonic-cards">
+          ${subject.mnemonics.map(m => `
+            <div class="mnemonic-card">
+              <div class="mnemonic-term">${m.term}</div>
+              <div class="mnemonic-text">${m.mnemonic}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // Learning Outcomes
+  if (subject.learningOutcomes && subject.learningOutcomes.length) {
+    main.innerHTML += `
+      <div class="detail-section">
+        <h3><span class="section-icon">🎯</span> ${t('outcomesTitle')}</h3>
         <ul class="outcomes-list">
           ${subject.learningOutcomes.map(o => `<li>${o}</li>`).join('')}
         </ul>
       </div>
-    </div>
-  `;
+    `;
+  }
 
-  // Sidebar — hours, textbooks, exam
-  $detailSidebar.innerHTML = `
+  // Clinical Correlation
+  if (subject.clinicalCorrelation) {
+    main.innerHTML += `
+      <div class="detail-section clinical-corr">
+        <h3><span class="section-icon">🩺</span> ${t('clinicalTitle')}</h3>
+        <p>${subject.clinicalCorrelation}</p>
+      </div>
+    `;
+  }
+
+  // Educational Guide (What to Learn)
+  const guide = getEduGuide(subject.id);
+  if (guide) {
+    let guideHTML = `<div class="detail-section edu-guide"><h3><span class="section-icon">📋</span> ${t('whatToLearn')}</h3>`;
+
+    if (guide.overview) {
+      guideHTML += `<div class="edu-overview">${guide.overview}</div>`;
+    }
+
+    if (guide.priorities && guide.priorities.length) {
+      guideHTML += `<h4>🎯 ${t('learningPriorities')}</h4><ul class="edu-priorities">`;
+      for (const p of guide.priorities) {
+        const levelClass = p.level === 'Critical' ? 'level-critical' : p.level === 'High' ? 'level-high' : 'level-medium';
+        guideHTML += `<li class="${levelClass}"><strong>${p.topic}</strong> <span class="edu-level">${p.level}</span><div class="edu-why">${p.why}</div></li>`;
+      }
+      guideHTML += '</ul>';
+    }
+
+    if (guide.keyConcepts && guide.keyConcepts.length) {
+      guideHTML += `<h4>🔑 ${t('keyConcepts')}</h4><ul class="edu-concepts">`;
+      for (const c of guide.keyConcepts) {
+        guideHTML += `<li>${c}</li>`;
+      }
+      guideHTML += '</ul>';
+    }
+
+    if (guide.examFocus) {
+      guideHTML += `<div class="edu-exam"><strong>📝 ${t('examFocus')}</strong> ${guide.examFocus}</div>`;
+    }
+
+    if (guide.commonMistakes && guide.commonMistakes.length) {
+      guideHTML += `<h4>⚠️ ${t('commonMistakes')}</h4><ul class="edu-mistakes">`;
+      for (const m of guide.commonMistakes) {
+        guideHTML += `<li>${m}</li>`;
+      }
+      guideHTML += '</ul>';
+    }
+
+    if (guide.studyApproach) {
+      guideHTML += `<div class="edu-approach"><strong>📖 ${t('studyApproach')}</strong> ${guide.studyApproach}</div>`;
+    }
+
+    guideHTML += '</div>';
+    main.innerHTML += guideHTML;
+  }
+
+  // Study Tips
+  if (subject.studyTips && subject.studyTips.length) {
+    main.innerHTML += `
+      <div class="detail-section study-tips">
+        <h3><span class="section-icon">💡</span> ${t('studyTipsTitle')}</h3>
+        <ul class="tips-list">
+          ${subject.studyTips.map(st => `<li>${st}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  // Sidebar
+  const side = $('#detail-sidebar');
+  side.innerHTML = '';
+
+  // Hours
+  side.innerHTML += `
     <div class="sidebar-card">
-      <h4>⏱ Weekly Hours Breakdown</h4>
+      <h4>⏱ ${t('weeklyHours')}</h4>
       <div class="hours-grid">
-        <div class="hours-item">
-          <span class="h-num">${subject.hours.lecture}</span>
-          <span class="h-label">Lecture</span>
-        </div>
-        <div class="hours-item">
-          <span class="h-num">${subject.hours.practice}</span>
-          <span class="h-label">Practice</span>
-        </div>
-        <div class="hours-item">
-          <span class="h-num">${subject.hours.lab || 0}</span>
-          <span class="h-label">Lab</span>
-        </div>
+        <div class="hours-item"><span class="h-num">${subject.hours.lecture}</span><span class="h-label">Lecture</span></div>
+        <div class="hours-item"><span class="h-num">${subject.hours.practice}</span><span class="h-label">Practice</span></div>
+        <div class="hours-item"><span class="h-num">${subject.hours.lab || 0}</span><span class="h-label">Lab</span></div>
       </div>
     </div>
-    <div class="sidebar-card">
-      <h4>📝 Examination</h4>
-      <div class="exam-badge">${subject.examFormat}</div>
-    </div>
-    <div class="sidebar-card">
-      <h4>📚 Key Textbooks</h4>
-      <ul class="textbook-list">
-        ${subject.keyTextbooks.map(tb => `<li>${tb}</li>`).join('')}
-      </ul>
-    </div>
-    ${subject.professor ? `
-    <div class="sidebar-card">
-      <h4>👨‍🏫 Professor</h4>
-      <p>${subject.professor}</p>
-    </div>
-    ` : ''}
   `;
 
+  // Exam — with link to past papers
+  side.innerHTML += `
+    <div class="sidebar-card">
+      <h4>📝 ${t('examination')}</h4>
+      <div class="exam-badge">${subject.examFormat}</div>
+      <a href="https://www.google.com/search?q=${encodeURIComponent(subject.name + ' past exam questions University of Tuzla')}&hl=en" target="_blank" class="exam-search-link">🔍 ${t('searchPastExams')}</a>
+    </div>
+  `;
+
+  // Textbooks — with Sci-Hub links
+  if (subject.keyTextbooks && subject.keyTextbooks.length) {
+    const res = getSubjectResources(subject.id);
+    const sciHubBooks = res && res.books ? res.books : [];
+    side.innerHTML += `
+      <div class="sidebar-card">
+        <h4>📚 ${t('keyTextbooks')}</h4>
+        <ul class="textbook-list">
+          ${subject.keyTextbooks.map(tb => {
+            const matchedBook = sciHubBooks.find(b => tb.toLowerCase().includes(b.title.toLowerCase().split(' ')[0]));
+            const finalUrl = BOOK_URLS[tb] || (matchedBook ? matchedBook.sciHub : `https://sci-hub.su/${encodeURIComponent(tb)}`);
+            const sciHubUrl = `https://sci-hub.su/${encodeURIComponent(tb)}`;
+            return `<li><a href="${finalUrl}" target="_blank" class="textbook-link">${tb}</a> <a href="${sciHubUrl}" target="_blank" class="sci-hub-mini" title="${t('findFree')}">📚</a></li>`;
+          }).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  // Practical Skills — with tutorial links
+  if (subject.practicalSkills && subject.practicalSkills.length) {
+    side.innerHTML += `
+      <div class="sidebar-card">
+        <h4>🔧 ${t('practicalSkills')}</h4>
+        <ul class="skills-list">
+          ${subject.practicalSkills.map(s => `<li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s + ' medical tutorial')}" target="_blank" class="skill-link">${s}</a></li>`).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  // Online Resources — clickable links
+  if (subject.onlineResources && subject.onlineResources.length) {
+    side.innerHTML += `
+      <div class="sidebar-card">
+        <h4>🌐 ${t('onlineResources')}</h4>
+        <ul class="resources-list">
+          ${subject.onlineResources.map(r => `<li><a href="${r.url || RESOURCE_URLS[r.name] || '#'}" target="_blank" class="res-link"><strong>${r.name}</strong></a><div class="res-desc">${r.description}</div></li>`).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  // Prerequisites — clickable links to subjects
+  if (subject.prerequisites && subject.prerequisites.length) {
+    const prereqLinks = subject.prerequisites.map(pid => {
+      for (let y = 1; y <= getMaxYear(); y++) {
+        const found = getCurriculum()[y].subjects.find(s => s.id === pid);
+        if (found) return { name: found.name, id: found.id, year: y, color: found.color };
+      }
+      return null;
+    }).filter(Boolean);
+    if (prereqLinks.length) {
+      side.innerHTML += `
+        <div class="sidebar-card">
+          <h4>📋 ${t('prerequisites')}</h4>
+          <ul class="prereq-list">
+            ${prereqLinks.map(p => `<li><span class="prereq-dot" style="background:${p.color}"></span><a href="#" class="prereq-link" data-subject-id="${p.id}" data-year="${p.year}">Y${p.year}: ${p.name}</a></li>`).join('')}
+          </ul>
+        </div>
+      `;
+      // Add click handlers for prerequisite links
+      side.querySelectorAll('.prereq-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const year = parseInt(link.dataset.year);
+          const subjectId = link.dataset.subjectId;
+          const sub = getCurriculum()[year].subjects.find(s => s.id === subjectId);
+          if (sub) { currentYear = year; renderYearTabs(); openSubject(sub); }
+        });
+      });
+    }
+  }
+
+  // Related Subjects
+  if (subject.relatedSubjects && subject.relatedSubjects.length) {
+    const related = subject.relatedSubjects.map(rid => {
+      for (let y = 1; y <= getMaxYear(); y++) {
+        const found = CURRICUM[y]?.subjects.find(s => s.id === rid);
+        if (found) return { name: found.name, id: found.id, year: y };
+      }
+      return null;
+    }).filter(Boolean);
+    if (related.length) {
+      side.innerHTML += `
+        <div class="sidebar-card">
+          <h4>🔗 ${t('relatedSubjects')}</h4>
+          <ul class="related-list">
+            ${related.map(r => `<li><a href="#" class="related-link" data-subject-id="${r.id || ''}" data-year="${r.year}">${t('yearTab')} ${r.year}: ${r.name}</a></li>`).join('')}
+          </ul>
+        </div>
+      `;
+      side.querySelectorAll('.related-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const year = parseInt(link.dataset.year);
+          const subjectId = link.dataset.subjectId;
+          if (subjectId) {
+            const sub = getCurriculum()[year]?.subjects.find(s => s.id === subjectId);
+            if (sub) { currentYear = year; renderYearTabs(); openSubject(sub); }
+          }
+        });
+      });
+    }
+  }
+
+  // Subject-specific Library section (full width, below educational guide)
+  const res = getSubjectResources(subject.id);
+  if (res) {
+    let libHTML = '<div class="detail-section subject-library"><h3><span class="section-icon">📚</span> Library — Resources for This Subject</h3>';
+
+    // Books with Sci-Hub
+    if (res.books && res.books.length) {
+      libHTML += `<div class="lib-subsection"><h4>📚 ${t('textbooks')}</h4><div class="lib-book-cards">`;
+      for (const b of res.books) {
+        libHTML += `
+          <div class="lib-book-card">
+            <div class="lib-book-title">${b.title}</div>
+            <div class="lib-book-author">${b.author}, ${b.year}</div>
+            <div class="lib-book-desc">${b.description || ''}</div>
+            <div class="lib-book-links">
+              ${b.sciHub ? `<a href="${b.sciHub}" target="_blank" class="link-btn sci-hub">📚 ${t('sciHubFree')}</a>` : ''}
+              ${b.free ? `<span class="tag-free">${b.free}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }
+      libHTML += '</div></div>';
+    }
+
+    // Free courses
+    if (res.freeCourses && res.freeCourses.length) {
+      libHTML += `<div class="lib-subsection"><h4>🎓 ${t('freeCourses')}</h4><div class="lib-resource-cards">`;
+      for (const c of res.freeCourses) {
+        libHTML += `
+          <a href="${c.url}" target="_blank" class="lib-resource-card">
+            <div class="lib-res-name">${c.name}</div>
+            <div class="lib-res-platform">${c.platform} • ${c.level || ''}</div>
+            <div class="lib-res-desc">${c.description || ''}</div>
+          </a>
+        `;
+      }
+      libHTML += '</div></div>';
+    }
+
+    // YouTube
+    if (res.youtube && res.youtube.length) {
+      libHTML += `<div class="lib-subsection"><h4>▶️ ${t('youtubeChannels')}</h4><div class="lib-resource-cards">`;
+      for (const y of res.youtube) {
+        libHTML += `
+          <a href="${y.url}" target="_blank" class="lib-resource-card">
+            <div class="lib-res-name">${y.name}</div>
+            <div class="lib-res-desc">${y.description || ''}</div>
+          </a>
+        `;
+      }
+      libHTML += '</div></div>';
+    }
+
+    // Websites
+    if (res.websites && res.websites.length) {
+      libHTML += `<div class="lib-subsection"><h4>🌐 ${t('websitesTools')}</h4><div class="lib-resource-cards">`;
+      for (const w of res.websites) {
+        libHTML += `
+          <a href="${w.url}" target="_blank" class="lib-resource-card">
+            <div class="lib-res-name">${w.name}</div>
+            <div class="lib-res-desc">${w.description || ''}</div>
+          </a>
+        `;
+      }
+      libHTML += '</div></div>';
+    }
+
+    // Apps
+    if (res.apps && res.apps.length) {
+      libHTML += '<div class="lib-subsection"><h4>📱 Apps</h4><div class="lib-resource-cards">';
+      for (const a of res.apps) {
+        libHTML += `
+          <div class="lib-resource-card">
+            <div class="lib-res-name">${a.name}</div>
+            <div class="lib-res-meta">${a.platform} • ${a.price || ''}</div>
+            <div class="lib-res-desc">${a.description || ''}</div>
+          </div>
+        `;
+      }
+      libHTML += '</div></div>';
+    }
+
+    libHTML += '</div>';
+    main.innerHTML += libHTML;
+  }
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── Progress Tracking ──────────────────────────────────────────────────────
+
+function loadProgress() {
+  try {
+    return JSON.parse(localStorage.getItem('medicina-progress') || '{}');
+  } catch { return {}; }
+}
+
+function saveProgress() {
+  localStorage.setItem('medicina-progress', JSON.stringify(progress));
+}
+
+function isSubjectComplete(subjectId) {
+  return !!progress[subjectId];
+}
+
+function toggleSubjectProgress(subjectId) {
+  if (progress[subjectId]) {
+    delete progress[subjectId];
+  } else {
+    progress[subjectId] = { completedAt: new Date().toISOString() };
+  }
+  saveProgress();
 }
 
 // ─── View Management ────────────────────────────────────────────────────────
 
 function showView(view) {
   currentView = view;
-  $yearOverview.classList.toggle('active', view === 'overview');
-  $subjectDetail.classList.toggle('active', view === 'detail');
-  document.getElementById('brain-viewer').classList.remove('active');
+  $('#landing-page').classList.remove('active');
+  $('#app').classList.add('active');
+  document.body.classList.remove('landing-mode');
+  $('#year-overview').classList.toggle('active', view === 'overview');
+  $('#subject-detail').classList.toggle('active', view === 'detail');
+  const lib = $('#library-view');
+  if (lib) lib.classList.toggle('active', view === 'library');
+  if (view === 'library') renderLibrary();
 }
 
 // ─── Navigation ─────────────────────────────────────────────────────────────
 
+function openLibrary() {
+  showView('library');
+  if (currentFaculty) window.location.hash = currentFaculty.id + '/library';
+  window.scrollTo({ top: 0 });
+}
+
 function setupNavigation() {
-  $detailBack.addEventListener('click', () => showView('overview'));
-  $brainBack.addEventListener('click', () => showView('overview'));
+  const logoLink = $('#logo-link');
+  if (logoLink) logoLink.addEventListener('click', (e) => { e.preventDefault(); goHome(); });
+  $('#detail-back').addEventListener('click', () => navigateToYear(currentYear));
+  const libBtn = $('#nav-library');
+  if (libBtn) libBtn.addEventListener('click', openLibrary);
+  const libBack = $('#lib-back');
+  if (libBack) libBack.addEventListener('click', () => navigateToYear(currentYear));
+}
+
+// ─── Library View ──────────────────────────────────────────────────────────
+
+let libraryTab = 'platforms';
+let librarySearch = '';
+let libFilters = { years: [], types: [], freeOnly: false, subjects: [] };
+
+function renderLibrary() {
+  const el = $('#library-content');
+  if (!el) return;
+
+  // Get all subject names for filter
+  const allSubjects = [];
+  for (let y = 1; y <= getMaxYear(); y++) {
+    for (const s of getCurriculum()[y].subjects) allSubjects.push({ id: s.id, name: s.name, year: y, color: s.color });
+  }
+
+  el.innerHTML = `
+    <div class="lib-tabs">
+      <button class="lib-tab ${libraryTab === 'platforms' ? 'active' : ''}" data-tab="platforms">🌐 ${t('platforms')}</button>
+      <button class="lib-tab ${libraryTab === 'courses' ? 'active' : ''}" data-tab="courses">🎓 ${t('courses')}</button>
+      <button class="lib-tab ${libraryTab === 'books' ? 'active' : ''}" data-tab="books">📚 ${t('books')}</button>
+      <button class="lib-tab ${libraryTab === 'youtube' ? 'active' : ''}" data-tab="youtube">▶️ ${t('youtube')}</button>
+      <button class="lib-tab ${libraryTab === 'websites' ? 'active' : ''}" data-tab="websites">🌐 ${t('websites')}</button>
+      <button class="lib-tab ${libraryTab === 'learn' ? 'active' : ''}" data-tab="learn">📋 ${t('whatToStudy')}</button>
+      <button class="lib-tab ${libraryTab === 'study' ? 'active' : ''}" data-tab="study">📖 ${t('studyMethodology')}</button>
+    </div>
+
+    <div class="lib-controls">
+      <div class="lib-search-row">
+        <input type="text" id="lib-search" placeholder="Search resources, books, platforms…" value="${librarySearch}" autocomplete="off" />
+        <a href="https://sci-hub.su" target="_blank" class="sci-hub-btn" title="Open Sci-Hub">📚 Sci-Hub</a>
+      </div>
+
+      <div class="lib-filters">
+        <div class="filter-group">
+          <span class="filter-label">Year:</span>
+          ${[1,2,3,4,5,6].map(y => `<label class="filter-chip ${libFilters.years.includes(y) ? 'active' : ''}" data-filter-type="year" data-value="${y}">Y${y}</label>`).join('')}
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Type:</span>
+          ${['Courses','YouTube','Books','Websites','Apps'].map(t => `<label class="filter-chip ${libFilters.types.includes(t) ? 'active' : ''}" data-filter-type="type" data-value="${t}">${t}</label>`).join('')}
+        </div>
+        <div class="filter-group">
+          <label class="filter-chip ${libFilters.freeOnly ? 'active' : ''}" data-filter-type="free">🆓 Free Only</label>
+        </div>
+        <div class="filter-group filter-subjects">
+          <span class="filter-label">Subject:</span>
+          <select id="lib-subject-filter" class="filter-select">
+            <option value="">${t('allSubjects')}</option>
+            ${allSubjects.map(s => `<option value="${s.id}" ${libFilters.subjects.includes(s.id) ? 'selected' : ''}>Y${s.year} — ${s.name}</option>`).join('')}
+          </select>
+        </div>
+        ${(libFilters.years.length || libFilters.types.length || libFilters.freeOnly || libFilters.subjects.length) ? `<button class="filter-clear" id="lib-clear-filters">✕ ${t('clearFilters')}</button>` : ''}
+      </div>
+    </div>
+
+    <div id="lib-body"></div>
+  `;
+
+  // Tab handlers
+  el.querySelectorAll('.lib-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      libraryTab = tab.dataset.tab;
+      renderLibrary();
+    });
+  });
+
+  // Search handler
+  const searchEl = $('#lib-search');
+  if (searchEl) {
+    searchEl.addEventListener('input', (e) => {
+      librarySearch = e.target.value;
+      renderLibraryBody();
+    });
+  }
+
+  // Filter chip handlers
+  el.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const type = chip.dataset.filterType;
+      const val = chip.dataset.value;
+      if (type === 'year') {
+        const y = parseInt(val);
+        const idx = libFilters.years.indexOf(y);
+        if (idx >= 0) libFilters.years.splice(idx, 1); else libFilters.years.push(y);
+      } else if (type === 'type') {
+        const idx = libFilters.types.indexOf(val);
+        if (idx >= 0) libFilters.types.splice(idx, 1); else libFilters.types.push(val);
+      } else if (type === 'free') {
+        libFilters.freeOnly = !libFilters.freeOnly;
+      }
+      renderLibrary();
+    });
+  });
+
+  // Subject filter
+  const subjFilter = el.querySelector('#lib-subject-filter');
+  if (subjFilter) {
+    subjFilter.addEventListener('change', () => {
+      libFilters.subjects = subjFilter.value ? [subjFilter.value] : [];
+      renderLibraryBody();
+    });
+  }
+
+  // Clear filters
+  const clearBtn = el.querySelector('#lib-clear-filters');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      libFilters = { years: [], types: [], freeOnly: false, subjects: [] };
+      renderLibrary();
+    });
+  }
+
+  renderLibraryBody();
+}
+
+function appliesFilters(item) {
+  const q = librarySearch.toLowerCase();
+  if (q && !(item.searchText || '').toLowerCase().includes(q)) return false;
+  if (libFilters.years.length && !libFilters.years.includes(item.year)) return false;
+  if (libFilters.freeOnly && item.free === false) return false;
+  if (libFilters.subjects.length && !libFilters.subjects.includes(item.subjectId)) return false;
+  return true;
+}
+
+function renderLibraryBody() {
+  const body = $('#lib-body');
+  if (!body) return;
+  const q = librarySearch.toLowerCase();
+
+  // ── PLATFORMS ──
+  if (libraryTab === 'platforms') {
+    let items = LEARNING_PLATFORMS.map(p => ({ ...p, searchText: p.name + ' ' + p.description }));
+    items = items.filter(p => {
+      if (q && !p.searchText.toLowerCase().includes(q)) return false;
+      if (libFilters.freeOnly && !p.free) return false;
+      return true;
+    });
+    body.innerHTML = `<div class="lib-grid">${items.map(p => `
+      <a href="${p.url}" target="_blank" class="lib-card platform-card">
+        <div class="lib-card-name">${p.name}</div>
+        <div class="lib-card-desc">${p.description}</div>
+        <div class="lib-card-meta">${p.free ? '<span class="tag-free">Free</span>' : '<span class="tag-paid">Paid</span>'}</div>
+      </a>`).join('')}</div>`;
+  }
+
+  // ── COURSES ──
+  else if (libraryTab === 'courses') {
+    let items = [];
+    for (let y = 1; y <= getMaxYear(); y++) {
+      for (const sub of getCurriculum()[y].subjects) {
+        const res = getSubjectResources(sub.id);
+        if (res && res.freeCourses) {
+          for (const c of res.freeCourses) {
+            items.push({ ...c, subject: sub.name, subjectId: sub.id, year: y, color: sub.color, searchText: c.name + ' ' + c.description + ' ' + c.platform + ' ' + sub.name });
+          }
+        }
+      }
+    }
+    items = items.filter(appliesFilters);
+    body.innerHTML = `<div class="lib-grid">${items.map(c => `
+      <a href="${c.url}" target="_blank" class="lib-card">
+        <div class="lib-card-name">${c.name}</div>
+        <div class="lib-card-meta">${c.platform} • ${c.level || ''} • Y${c.year}</div>
+        <div class="lib-card-desc">${c.description || ''}</div>
+        <div class="lib-card-footer"><span class="subject-pill" style="--pill-color:${c.color}">${c.subject}</span></div>
+      </a>`).join('')}</div>`;
+  }
+
+  // ── BOOKS ──
+  else if (libraryTab === 'books') {
+    let items = [];
+    for (let y = 1; y <= getMaxYear(); y++) {
+      for (const sub of getCurriculum()[y].subjects) {
+        const res = getSubjectResources(sub.id);
+        if (res && res.books) {
+          for (const b of res.books) {
+            items.push({ ...b, subject: sub.name, subjectId: sub.id, year: y, color: sub.color, searchText: b.title + ' ' + b.author + ' ' + b.description + ' ' + sub.name });
+          }
+        }
+      }
+    }
+    items = items.filter(appliesFilters);
+    body.innerHTML = `<div class="lib-table-wrap"><table class="lib-table"><thead><tr><th>Book</th><th>Author</th><th>Edition</th><th>Subject</th><th>Access</th></tr></thead><tbody>${items.map(b => `
+      <tr>
+        <td><strong>${b.title}</strong><div class="lib-table-desc">${b.description || ''}</div></td>
+        <td>${b.author}</td>
+        <td>${b.year}</td>
+        <td><span class="subject-pill" style="--pill-color:${b.color}">${b.subject} (Y${b.year})</span></td>
+        <td>${b.sciHub ? `<a href="${b.sciHub}" target="_blank" class="link-btn sci-hub">Sci-Hub</a>` : ''} ${b.free ? `<span class="tag-free">${b.free}</span>` : ''}</td>
+      </tr>`).join('')}</tbody></table></div>`;
+  }
+
+  // ── YOUTUBE ──
+  else if (libraryTab === 'youtube') {
+    let items = [];
+    for (let y = 1; y <= getMaxYear(); y++) {
+      for (const sub of getCurriculum()[y].subjects) {
+        const res = getSubjectResources(sub.id);
+        if (res && res.youtube) {
+          for (const ch of res.youtube) {
+            items.push({ ...ch, subject: sub.name, subjectId: sub.id, year: y, color: sub.color, searchText: ch.name + ' ' + ch.description + ' ' + sub.name });
+          }
+        }
+      }
+    }
+    items = items.filter(appliesFilters);
+    // Deduplicate by URL
+    const seen = new Set();
+    items = items.filter(i => { if (seen.has(i.url)) return false; seen.add(i.url); return true; });
+    body.innerHTML = `<div class="lib-grid">${items.map(ch => `
+      <a href="${ch.url}" target="_blank" class="lib-card">
+        <div class="lib-card-name">▶️ ${ch.name}</div>
+        <div class="lib-card-desc">${ch.description || ''}</div>
+        <div class="lib-card-footer"><span class="subject-pill" style="--pill-color:${ch.color}">${ch.subject} (Y${ch.year})</span></div>
+      </a>`).join('')}</div>`;
+  }
+
+  // ── WEBSITES ──
+  else if (libraryTab === 'websites') {
+    let items = [];
+    for (let y = 1; y <= getMaxYear(); y++) {
+      for (const sub of getCurriculum()[y].subjects) {
+        const res = getSubjectResources(sub.id);
+        if (res && res.websites) {
+          for (const w of res.websites) {
+            items.push({ ...w, subject: sub.name, subjectId: sub.id, year: y, color: sub.color, searchText: w.name + ' ' + w.description + ' ' + sub.name });
+          }
+        }
+      }
+    }
+    items = items.filter(appliesFilters);
+    const seen = new Set();
+    items = items.filter(i => { if (seen.has(i.url)) return false; seen.add(i.url); return true; });
+    body.innerHTML = `<div class="lib-grid">${items.map(w => `
+      <a href="${w.url}" target="_blank" class="lib-card">
+        <div class="lib-card-name">🌐 ${w.name}</div>
+        <div class="lib-card-desc">${w.description || ''}</div>
+        <div class="lib-card-footer"><span class="subject-pill" style="--pill-color:${w.color}">${w.subject} (Y${w.year})</span></div>
+      </a>`).join('')}</div>`;
+  }
+
+  // ── LEARN (What to Study) ──
+  else if (libraryTab === 'learn') {
+    let items = [];
+    for (let y = 1; y <= getMaxYear(); y++) {
+      for (const sub of getCurriculum()[y].subjects) {
+        const guide = getEduGuide(sub.id);
+        if (guide) items.push({ ...guide, subject: sub.name, subjectId: sub.id, year: y, color: sub.color, searchText: sub.name + ' ' + (guide.overview || '') + ' ' + (guide.keyConcepts || []).join(' ') });
+      }
+    }
+    items = items.filter(appliesFilters);
+    body.innerHTML = `<div class="edu-guides-list">${items.map(g => `
+      <div class="edu-guide-card">
+        <div class="edu-guide-header" style="border-left: 3px solid ${g.color || 'var(--accent)'}">
+          <div class="edu-guide-title">${g.subject} <span class="edu-guide-year">Year ${g.year}</span></div>
+        </div>
+        <div class="edu-guide-overview">${g.overview}</div>
+        ${g.priorities ? `<div class="edu-guide-priorities"><strong>🎯 Priorities:</strong> ${g.priorities.map(p => `<span class="edu-priority-tag ${p.level === 'Critical' ? 'level-critical' : p.level === 'High' ? 'level-high' : 'level-medium'}">${p.topic}</span>`).join(' ')}</div>` : ''}
+        ${g.keyConcepts ? `<div class="edu-guide-concepts"><strong>🔑 Key:</strong> ${g.keyConcepts.slice(0,3).join(' • ')}</div>` : ''}
+      </div>`).join('')}</div>`;
+  }
+
+  // ── STUDY METHODOLOGY ──
+  else if (libraryTab === 'study') {
+    const sm = STUDY_METHODOLOGY;
+    body.innerHTML = `<div class="study-methodology">
+      <div class="sm-intro">${sm.description}</div>
+      <div class="sm-techniques">${sm.techniques.map(t => `
+        <div class="sm-card"><h4>${t.name}</h4><p>${t.description}</p>
+          <div class="sm-howto"><strong>How:</strong> ${t.howTo}</div>
+          <div class="sm-best"><strong>Best for:</strong> ${t.bestFor}</div>
+        </div>`).join('')}</div>
+      <div class="sm-schedule"><h3>📋 Daily Schedule</h3><div class="schedule-grid">
+        <div class="schedule-col"><h4>${t('weekDay')}</h4>${sm.dailySchedule.weekday.map(s => `<div class="schedule-item">${s}</div>`).join('')}</div>
+        <div class="schedule-col"><h4>${t('weekEnd')}</h4>${sm.dailySchedule.weekend.map(s => `<div class="schedule-item">${s}</div>`).join('')}</div>
+      </div></div>
+      <div class="sm-exam"><h3>📝 ${t('examStrategiesLabel')}</h3><ul class="tips-list">${sm.examStrategies.map(s => `<li>${s}</li>`).join('')}</ul></div>
+    </div>`;
+  }
 }
 
 // ─── Search ─────────────────────────────────────────────────────────────────
 
 function setupSearch() {
-  $searchInput.addEventListener('input', onSearch);
-  $searchInput.addEventListener('focus', onSearch);
+  const input = $('#global-search');
+  const results = $('#search-results');
 
-  // Close search on click outside
-  document.addEventListener('click', (e) => {
-    if (!$searchInput.contains(e.target) && !$searchResults.contains(e.target)) {
-      $searchResults.classList.remove('visible');
+  input.addEventListener('input', () => {
+    const q = input.value.trim();
+    if (q.length < 2) { results.classList.remove('visible'); return; }
+
+    const matches = searchData(q);
+    if (!matches.length) {
+      results.innerHTML = `<div class="search-result-item"><div class="sr-name" style="color:var(--text-muted)">${t('noResults')}</div></div>`;
+    } else {
+      results.innerHTML = matches.slice(0, 12).map(m => {
+        if (m.type === 'subject') {
+          return `<div class="search-result-item" data-type="subject" data-year="${m.year}" data-id="${m.data.id}">
+            <div class="sr-name">${highlight(m.data.name, q)}</div>
+            <div class="sr-year">${t('yearTab')} ${m.year} • ${m.data.credits} ECTS</div>
+          </div>`;
+        } else if (m.type === 'disease') {
+          return `<div class="search-result-item" data-type="disease" data-name="${m.data.name}">
+            <div class="sr-name">🏥 ${highlight(m.data.name, q)}</div>
+            <div class="sr-year">${t('diseaseIndex')}</div>
+          </div>`;
+        } else if (m.type === 'glossary') {
+          return `<div class="search-result-item" data-type="glossary" data-term="${m.data.term}">
+            <div class="sr-name">📖 ${highlight(m.data.term, q)}</div>
+            <div class="sr-year">${m.data.definition.substring(0, 60)}…</div>
+          </div>`;
+        }
+      }).join('');
+
+      results.querySelectorAll('.search-result-item[data-type="subject"]').forEach(el => {
+        el.addEventListener('click', () => {
+          const year = parseInt(el.dataset.year);
+          const subject = getCurriculum()[year].subjects.find(s => s.id === el.dataset.id);
+          if (subject) { currentYear = year; renderYearTabs(); openSubject(subject); }
+          results.classList.remove('visible'); input.value = '';
+        });
+      });
     }
+    results.classList.add('visible');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!input.contains(e.target) && !results.contains(e.target)) results.classList.remove('visible');
   });
 }
 
-function onSearch() {
-  const query = $searchInput.value.trim().toLowerCase();
-  if (query.length < 2) {
-    $searchResults.classList.remove('visible');
-    return;
-  }
-
-  const results = [];
-  for (let y = 1; y <= 6; y++) {
-    const data = CURRICULUM[y];
-    for (const subject of data.subjects) {
-      const searchText = [
-        subject.name,
-        subject.nameLatin,
-        subject.description,
-        ...subject.topics,
-        ...subject.keyTextbooks
-      ].join(' ').toLowerCase();
-
-      if (searchText.includes(query)) {
-        results.push({ subject, year: y });
-      }
-    }
-  }
-
-  if (results.length === 0) {
-    $searchResults.innerHTML = '<div class="search-result-item"><div class="sr-name" style="color:var(--text-muted)">No results found</div></div>';
-  } else {
-    $searchResults.innerHTML = results.slice(0, 10).map(r => `
-      <div class="search-result-item" data-year="${r.year}" data-subject-id="${r.subject.id}">
-        <div class="sr-name">${highlightMatch(r.subject.name, query)}</div>
-        <div class="sr-year">Year ${r.year} • ${r.subject.credits} ECTS • ${r.subject.nameLatin}</div>
-      </div>
-    `).join('');
-
-    // Attach click handlers
-    $searchResults.querySelectorAll('.search-result-item[data-subject-id]').forEach(el => {
-      el.addEventListener('click', () => {
-        const year = parseInt(el.dataset.year);
-        const subjectId = el.dataset.subjectId;
-        const subject = CURRICULUM[year].subjects.find(s => s.id === subjectId);
-        if (subject) {
-          currentYear = year;
-          renderYearTabs();
-          openSubject(subject);
-          $searchResults.classList.remove('visible');
-          $searchInput.value = '';
-        }
-      });
-    });
-  }
-
-  $searchResults.classList.add('visible');
-}
-
-function highlightMatch(text, query) {
-  const idx = text.toLowerCase().indexOf(query);
+function highlight(text, q) {
+  const idx = text.toLowerCase().indexOf(q.toLowerCase());
   if (idx === -1) return text;
-  return text.slice(0, idx) + '<mark style="background:var(--accent-dim);color:var(--text-primary);padding:0 2px;border-radius:2px;">' + text.slice(idx, idx + query.length) + '</mark>' + text.slice(idx + query.length);
+  return text.slice(0, idx) + '<mark>' + text.slice(idx, idx + q.length) + '</mark>' + text.slice(idx + q.length);
 }
 
-// ─── Keyboard Shortcuts ─────────────────────────────────────────────────────
+// ─── Keyboard ───────────────────────────────────────────────────────────────
 
 document.addEventListener('keydown', (e) => {
-  // Number keys 1-6 to switch years
-  if (e.key >= '1' && e.key <= '6' && !e.ctrlKey && !e.metaKey && document.activeElement.tagName !== 'INPUT') {
+  if (e.key >= '1' && e.key <= '6' && !e.ctrlKey && !e.metaKey && document.activeElement.tagName !== 'INPUT' && currentView !== 'landing') {
     switchYear(parseInt(e.key));
   }
-
-  // Escape to go back
   if (e.key === 'Escape') {
-    if (currentView === 'detail') {
-      showView('overview');
-    } else {
-      $searchResults.classList.remove('visible');
-      $searchInput.blur();
-    }
+    if (currentView === 'detail') showView('overview');
+    else if (currentView !== 'landing') { $('#search-results').classList.remove('visible'); $('#global-search').blur(); }
   }
-
-  // / to focus search
-  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
-    e.preventDefault();
-    $searchInput.focus();
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && currentView !== 'landing') {
+    e.preventDefault(); $('#global-search').focus();
   }
 });
 
