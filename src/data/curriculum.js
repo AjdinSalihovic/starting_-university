@@ -29,6 +29,12 @@ import { PHARMACY_EDUCATIONAL_GUIDE } from './pharmacy-education.js';
 import { DENTISTRY_CURRICULUM } from './dentistry-curriculum.js';
 import { DENTISTRY_SUBJECT_RESOURCES } from './dentistry-resources.js';
 import { DENTISTRY_EDUCATION as DENTISTRY_EDUCATIONAL_GUIDE } from './dentistry-education.js';
+import { FOOD_TECH_CURRICULUM } from './food-tech-curriculum.js';
+import { FOOD_TECH_SUBJECT_RESOURCES } from './food-tech-resources.js';
+import { FOOD_TECH_EDUCATION as FOOD_TECH_EDUCATIONAL_GUIDE } from './food-tech-education.js';
+import { SPORTS_SCIENCE_CURRICULUM } from './sports-science-curriculum.js';
+import { SPORTS_SCIENCE_SUBJECT_RESOURCES } from './sports-science-resources.js';
+import { SPORTS_SCIENCE_EDUCATION as SPORTS_SCIENCE_EDUCATIONAL_GUIDE } from './sports-science-education.js';
 
 // Unified curriculum object (backwards compatible)
 export const CURRICULUM = {
@@ -41,7 +47,7 @@ export const CURRICULUM = {
 };
 
 // Reference data exports
-export { DISEASE_INDEX, GLOSSARY, STUDY_METHODOLOGY, ONLINE_RESOURCES, SUBJECT_RESOURCES, LEARNING_PLATFORMS, QUICK_LINKS, EDUCATIONAL_GUIDE, getEducationalGuide, IT_CURRICULUM, IT_SUBJECT_RESOURCES, IT_EDUCATIONAL_GUIDE, LAW_CURRICULUM, LAW_SUBJECT_RESOURCES, LAW_EDUCATIONAL_GUIDE, BIOENG_CURRICULUM, BIOENG_SUBJECT_RESOURCES, BIOENG_EDUCATIONAL_GUIDE, EE_CURRICULUM, EE_SUBJECT_RESOURCES, EE_EDUCATIONAL_GUIDE, PHARMACY_CURRICULUM, PHARMACY_SUBJECT_RESOURCES, PHARMACY_EDUCATIONAL_GUIDE, DENTISTRY_CURRICULUM, DENTISTRY_SUBJECT_RESOURCES, DENTISTRY_EDUCATIONAL_GUIDE };
+export { DISEASE_INDEX, GLOSSARY, STUDY_METHODOLOGY, ONLINE_RESOURCES, SUBJECT_RESOURCES, LEARNING_PLATFORMS, QUICK_LINKS, EDUCATIONAL_GUIDE, getEducationalGuide, IT_CURRICULUM, IT_SUBJECT_RESOURCES, IT_EDUCATIONAL_GUIDE, LAW_CURRICULUM, LAW_SUBJECT_RESOURCES, LAW_EDUCATIONAL_GUIDE, BIOENG_CURRICULUM, BIOENG_SUBJECT_RESOURCES, BIOENG_EDUCATIONAL_GUIDE, EE_CURRICULUM, EE_SUBJECT_RESOURCES, EE_EDUCATIONAL_GUIDE, PHARMACY_CURRICULUM, PHARMACY_SUBJECT_RESOURCES, PHARMACY_EDUCATIONAL_GUIDE, DENTISTRY_CURRICULUM, DENTISTRY_SUBJECT_RESOURCES, DENTISTRY_EDUCATIONAL_GUIDE, FOOD_TECH_CURRICULUM, FOOD_TECH_SUBJECT_RESOURCES, FOOD_TECH_EDUCATIONAL_GUIDE, SPORTS_SCIENCE_CURRICULUM, SPORTS_SCIENCE_SUBJECT_RESOURCES, SPORTS_SCIENCE_EDUCATIONAL_GUIDE };
 
 // Helper: get all subjects across all years
 export function getAllSubjects() {
@@ -175,4 +181,24 @@ export function getDentistryEducationalGuide(subjectId) {
 
 export function getDentistrySubjectResources(subjectId) {
   return DENTISTRY_SUBJECT_RESOURCES[subjectId] || null;
+}
+
+// ─── Food Technology Faculty Helpers ────────────────────────────────────────
+
+export function getFoodTechEducationalGuide(subjectId) {
+  return FOOD_TECH_EDUCATIONAL_GUIDE[subjectId] || null;
+}
+
+export function getFoodTechSubjectResources(subjectId) {
+  return FOOD_TECH_SUBJECT_RESOURCES[subjectId] || null;
+}
+
+// ─── Sports Science Faculty Helpers ─────────────────────────────────────────
+
+export function getSportsScienceEducationalGuide(subjectId) {
+  return SPORTS_SCIENCE_EDUCATIONAL_GUIDE[subjectId] || null;
+}
+
+export function getSportsScienceSubjectResources(subjectId) {
+  return SPORTS_SCIENCE_SUBJECT_RESOURCES[subjectId] || null;
 }
