@@ -2,14 +2,21 @@
 // Starting University — Multi-Faculty Curriculum Platform
 // ═══════════════════════════════════════════════════════════════════════════════
 
-import { CURRICULUM, DISEASE_INDEX, GLOSSARY, STUDY_METHODOLOGY, ONLINE_RESOURCES, SUBJECT_RESOURCES, LEARNING_PLATFORMS, QUICK_LINKS, EDUCATIONAL_GUIDE, getEducationalGuide, searchData, IT_CURRICULUM, IT_SUBJECT_RESOURCES, IT_EDUCATIONAL_GUIDE, getITEducationalGuide, getITSubjectResources } from './data/curriculum.js';
+import { CURRICULUM, DISEASE_INDEX, GLOSSARY, STUDY_METHODOLOGY, ONLINE_RESOURCES, SUBJECT_RESOURCES, LEARNING_PLATFORMS, QUICK_LINKS, EDUCATIONAL_GUIDE, getEducationalGuide, searchData, IT_CURRICULUM, IT_SUBJECT_RESOURCES, IT_EDUCATIONAL_GUIDE, getITEducationalGuide, getITSubjectResources, LAW_CURRICULUM, LAW_SUBJECT_RESOURCES, LAW_EDUCATIONAL_GUIDE, getLawEducationalGuide, getLawSubjectResources, BIOENG_CURRICULUM, BIOENG_SUBJECT_RESOURCES, BIOENG_EDUCATIONAL_GUIDE, getBioengEducationalGuide, getBioengSubjectResources } from './data/curriculum.js';
 import { RESOURCE_URLS, BOOK_URLS } from './data/resources.js';
 import { t, getLang, setLang, toggleLang } from './data/translations.js';
 
 // ─── Faculty Registry ───────────────────────────────────────────────────────
 
+const FACULTY_GROUPS = [
+  { id: 'medical', name: 'Medical & Health Sciences', icon: '🏥', color: '#d06080' },
+  { id: 'engineering', name: 'Engineering & Technology', icon: '⚙️', color: '#4a90d9' },
+  { id: 'law-social', name: 'Law, Business & Social Sciences', icon: '⚖️', color: '#e8a840' },
+  { id: 'sciences-design', name: 'Sciences & Biotechnology', icon: '🧬', color: '#8a6cc8' },
+];
+
 const FACULTIES = [
-  // ═══ READY ═══════════════════════════════════════════════════════════
+  // ═══ Medical & Health Sciences ═══════════════════════════════════════════
   {
     id: 'medicina',
     name: 'Medicine',
@@ -21,196 +28,9 @@ const FACULTIES = [
     ects: 360,
     subjectCount: 43,
     color: '#d06080',
+    group: 'medical',
     curriculum: CURRICULUM,
     ready: true,
-  },
-  {
-    id: 'it',
-    name: 'Information Technology',
-    icon: '💻',
-    university: 'International Burch University',
-    country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Engineering — 4-year Bachelor of Software Engineering (240 ECTS). Programming, algorithms, AI/ML, cloud computing, and full-stack development.',
-    years: 4,
-    ects: 240,
-    subjectCount: 32,
-    color: '#40b0a0',
-    curriculum: IT_CURRICULUM,
-    subjectResources: IT_SUBJECT_RESOURCES,
-    educationalGuide: IT_EDUCATIONAL_GUIDE,
-    getEduGuide: getITEducationalGuide,
-    getResources: getITSubjectResources,
-    ready: true,
-  },
-
-  // ═══ COMING SOON ═════════════════════════════════════════════════════
-  {
-    id: 'law',
-    name: 'Law',
-    icon: '⚖️',
-    university: 'University of Tuzla',
-    country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Law — 4-year undergraduate program (240 ECTS) in legal sciences. Constitutional, civil, criminal, and international law.',
-    years: 4,
-    ects: 240,
-    subjectCount: 32,
-    color: '#4a90d9',
-    curriculum: null,
-    ready: false,
-  },
-  {
-    id: 'economics',
-    name: 'Economics',
-    icon: '📊',
-    university: 'International Burch University',
-    country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Economics and Social Sciences — 4-year program (240 ECTS). Business administration, economics, finance, and international relations.',
-    years: 4,
-    ects: 240,
-    subjectCount: 30,
-    color: '#d08040',
-    curriculum: null,
-    ready: false,
-  },
-  {
-    id: 'electrical-engineering',
-    name: 'Electrical Engineering',
-    icon: '⚡',
-    university: 'University of Tuzla',
-    country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Electrical Engineering — 4-year undergraduate program (240 ECTS) in electrical, electronics, and computer engineering.',
-    years: 4,
-    ects: 240,
-    subjectCount: 31,
-    color: '#e8a840',
-    curriculum: null,
-    ready: false,
-  },
-  {
-    id: 'mechanical-engineering',
-    name: 'Mechanical Engineering',
-    icon: '⚙️',
-    university: 'University of Tuzla',
-    country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Mechanical Engineering — 4-year undergraduate program (240 ECTS) in mechanical design, manufacturing, thermodynamics, and robotics.',
-    years: 4,
-    ects: 240,
-    subjectCount: 30,
-    color: '#d08040',
-    curriculum: null,
-    ready: false,
-  },
-  {
-    id: 'architecture',
-    name: 'Architecture & Civil Engineering',
-    icon: '🏗️',
-    university: 'University of Tuzla',
-    country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Architecture and Civil Engineering — 4-year program (240 ECTS) in architecture, structural engineering, and urban planning.',
-    years: 4,
-    ects: 240,
-    subjectCount: 30,
-    color: '#d08040',
-    curriculum: null,
-    ready: false,
-  },
-  {
-    id: 'philosophy',
-    name: 'Philosophy',
-    icon: '📚',
-    university: 'University of Tuzla',
-    country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Philosophy — 4-year programs in philosophy, psychology, sociology, history, and pedagogy.',
-    years: 4,
-    ects: 240,
-    subjectCount: 28,
-    color: '#8a6cc8',
-    curriculum: null,
-    ready: false,
-  },
-  {
-    id: 'food-technology',
-    name: 'Food Technology',
-    icon: '🧬',
-    university: 'University of Tuzla',
-    country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Food Technology — 4-year program (240 ECTS) in food science, nutrition, food safety, and biotechnology.',
-    years: 4,
-    ects: 240,
-    subjectCount: 28,
-    color: '#4caf7c',
-    curriculum: null,
-    ready: false,
-  },
-  {
-    id: 'sports-science',
-    name: 'Sports Science',
-    icon: '🏃',
-    university: 'University of Tuzla',
-    country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Sports and Physical Education — 4-year program (240 ECTS) in sports science, kinesitherapy, and physical education.',
-    years: 4,
-    ects: 240,
-    subjectCount: 26,
-    color: '#d06080',
-    curriculum: null,
-    ready: false,
-  },
-  {
-    id: 'mining',
-    name: 'Mining Engineering',
-    icon: '⛏️',
-    university: 'University of Tuzla',
-    country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Mining, Geology and Civil Engineering — 4-year program (240 ECTS) in mining engineering, geology, and petroleum engineering.',
-    years: 4,
-    ects: 240,
-    subjectCount: 28,
-    color: '#d08040',
-    curriculum: null,
-    ready: false,
-  },
-  {
-    id: 'graphic-design',
-    name: 'Graphic Design',
-    icon: '🎨',
-    university: 'International Burch University',
-    country: 'Bosnia & Herzegovina',
-    description: 'Department of Graphic Design — 4-year program (240 ECTS) in visual communication, UI/UX design, branding, and multimedia.',
-    years: 4,
-    ects: 240,
-    subjectCount: 28,
-    color: '#d06080',
-    curriculum: null,
-    ready: false,
-  },
-  {
-    id: 'education',
-    name: 'Education & Humanities',
-    icon: '🎓',
-    university: 'International Burch University',
-    country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Education and Humanities — 4-year programs (240 ECTS) in English language, literature, translation studies, and pedagogy.',
-    years: 4,
-    ects: 240,
-    subjectCount: 26,
-    color: '#8a6cc8',
-    curriculum: null,
-    ready: false,
-  },
-  {
-    id: 'natural-sciences',
-    name: 'Natural Sciences',
-    icon: '🔬',
-    university: 'International Burch University',
-    country: 'Bosnia & Herzegovina',
-    description: 'Faculty of Engineering and Natural Sciences — 4-year programs (240 ECTS) in molecular biology, environmental science, and industrial engineering.',
-    years: 4,
-    ects: 240,
-    subjectCount: 28,
-    color: '#40b0a0',
-    curriculum: null,
-    ready: false,
   },
   {
     id: 'dentistry',
@@ -223,6 +43,7 @@ const FACULTIES = [
     ects: 300,
     subjectCount: 38,
     color: '#e8d840',
+    group: 'medical',
     curriculum: null,
     ready: false,
   },
@@ -237,8 +58,207 @@ const FACULTIES = [
     ects: 300,
     subjectCount: 36,
     color: '#4caf7c',
+    group: 'medical',
     curriculum: null,
     ready: false,
+  },
+  {
+    id: 'food-technology',
+    name: 'Food Technology',
+    icon: '🧬',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Food Technology — 4-year program (240 ECTS) in food science, nutrition, food safety, and biotechnology.',
+    years: 4,
+    ects: 240,
+    subjectCount: 28,
+    color: '#4caf7c',
+    group: 'medical',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'sports-science',
+    name: 'Sports Science',
+    icon: '🏃',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Sports and Physical Education — 4-year program (240 ECTS) in sports science, kinesitherapy, and physical education.',
+    years: 4,
+    ects: 240,
+    subjectCount: 26,
+    color: '#d06080',
+    group: 'medical',
+    curriculum: null,
+    ready: false,
+  },
+
+  // ═══ Engineering & Technology ═══════════════════════════════════════════
+  {
+    id: 'it',
+    name: 'Information Technology',
+    icon: '💻',
+    university: 'International Burch University',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Engineering — 4-year Bachelor of Software Engineering (240 ECTS). Programming, algorithms, AI/ML, cloud computing, and full-stack development.',
+    years: 4,
+    ects: 240,
+    subjectCount: 32,
+    color: '#40b0a0',
+    group: 'engineering',
+    curriculum: IT_CURRICULUM,
+    subjectResources: IT_SUBJECT_RESOURCES,
+    educationalGuide: IT_EDUCATIONAL_GUIDE,
+    getEduGuide: getITEducationalGuide,
+    getResources: getITSubjectResources,
+    ready: true,
+  },
+  {
+    id: 'electrical-engineering',
+    name: 'Electrical Engineering',
+    icon: '⚡',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Electrical Engineering — 4-year undergraduate program (240 ECTS) in electrical, electronics, and computer engineering.',
+    years: 4,
+    ects: 240,
+    subjectCount: 31,
+    color: '#e8a840',
+    group: 'engineering',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'mechanical-engineering',
+    name: 'Mechanical Engineering',
+    icon: '⚙️',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Mechanical Engineering — 4-year undergraduate program (240 ECTS) in mechanical design, manufacturing, thermodynamics, and robotics.',
+    years: 4,
+    ects: 240,
+    subjectCount: 30,
+    color: '#d08040',
+    group: 'engineering',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'architecture',
+    name: 'Architecture & Civil Engineering',
+    icon: '🏗️',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Architecture and Civil Engineering — 4-year program (240 ECTS) in architecture, structural engineering, and urban planning.',
+    years: 4,
+    ects: 240,
+    subjectCount: 30,
+    color: '#d08040',
+    group: 'engineering',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'mining',
+    name: 'Mining Engineering',
+    icon: '⛏️',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Mining, Geology and Civil Engineering — 4-year program (240 ECTS) in mining engineering, geology, and petroleum engineering.',
+    years: 4,
+    ects: 240,
+    subjectCount: 28,
+    color: '#d08040',
+    group: 'engineering',
+    curriculum: null,
+    ready: false,
+  },
+
+  // ═══ Law, Business & Social Sciences ═════════════════════════════════════
+  {
+    id: 'law',
+    name: 'Law',
+    icon: '⚖️',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Law — 4-year undergraduate program (240 ECTS) in legal sciences. Constitutional, civil, criminal, and international law.',
+    years: 4,
+    ects: 240,
+    subjectCount: 28,
+    color: '#4a90d9',
+    group: 'law-social',
+    curriculum: LAW_CURRICULUM,
+    subjectResources: LAW_SUBJECT_RESOURCES,
+    educationalGuide: LAW_EDUCATIONAL_GUIDE,
+    getEduGuide: getLawEducationalGuide,
+    getResources: getLawSubjectResources,
+    ready: true,
+  },
+  {
+    id: 'economics',
+    name: 'Economics',
+    icon: '📊',
+    university: 'International Burch University',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Economics and Social Sciences — 4-year program (240 ECTS). Business administration, economics, finance, and international relations.',
+    years: 4,
+    ects: 240,
+    subjectCount: 30,
+    color: '#d08040',
+    group: 'law-social',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'philosophy',
+    name: 'Philosophy',
+    icon: '📚',
+    university: 'University of Tuzla',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Philosophy — 4-year programs in philosophy, psychology, sociology, history, and pedagogy.',
+    years: 4,
+    ects: 240,
+    subjectCount: 28,
+    color: '#8a6cc8',
+    group: 'law-social',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'education',
+    name: 'Education & Humanities',
+    icon: '🎓',
+    university: 'International Burch University',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Education and Humanities — 4-year programs (240 ECTS) in English language, literature, translation studies, and pedagogy.',
+    years: 4,
+    ects: 240,
+    subjectCount: 26,
+    color: '#8a6cc8',
+    group: 'law-social',
+    curriculum: null,
+    ready: false,
+  },
+
+  // ═══ Sciences, Education & Design ════════════════════════════════════════
+  {
+    id: 'genetics-bioengineering',
+    name: 'Genetics and Bioengineering',
+    icon: '🧬',
+    university: 'International Burch University',
+    country: 'Bosnia & Herzegovina',
+    description: 'Faculty of Engineering and Natural Sciences — 4-year Bachelor program (240 ECTS) in genetics, molecular biology, biotechnology, and bioengineering.',
+    years: 4,
+    ects: 240,
+    subjectCount: 27,
+    color: '#40b0a0',
+    group: 'sciences-design',
+    curriculum: BIOENG_CURRICULUM,
+    subjectResources: BIOENG_SUBJECT_RESOURCES,
+    educationalGuide: BIOENG_EDUCATIONAL_GUIDE,
+    getEduGuide: getBioengEducationalGuide,
+    getResources: getBioengSubjectResources,
+    ready: true,
   },
   {
     id: 'forestry',
@@ -251,6 +271,22 @@ const FACULTIES = [
     ects: 240,
     subjectCount: 26,
     color: '#4caf7c',
+    group: 'sciences-design',
+    curriculum: null,
+    ready: false,
+  },
+  {
+    id: 'graphic-design',
+    name: 'Graphic Design',
+    icon: '🎨',
+    university: 'International Burch University',
+    country: 'Bosnia & Herzegovina',
+    description: 'Department of Graphic Design — 4-year program (240 ECTS) in visual communication, UI/UX design, branding, and multimedia.',
+    years: 4,
+    ects: 240,
+    subjectCount: 28,
+    color: '#d06080',
+    group: 'sciences-design',
     curriculum: null,
     ready: false,
   },
@@ -349,42 +385,66 @@ function renderFaculties() {
   if (!grid) return;
   grid.innerHTML = '';
 
-  for (const faculty of FACULTIES) {
-    const card = document.createElement('div');
-    card.className = 'faculty-card' + (faculty.ready ? '' : ' coming-soon');
-    card.style.setProperty('--fac-color', faculty.color);
+  for (const group of FACULTY_GROUPS) {
+    const groupFaculties = FACULTIES.filter(f => f.group === group.id);
+    if (!groupFaculties.length) continue;
 
-    if (faculty.ready) {
-      card.innerHTML = `
-        <div class="faculty-icon">${faculty.icon}</div>
-        <div class="faculty-name">${faculty.name}</div>
-        <div class="faculty-university">Inspired by ${faculty.university}</div>
-        <div class="faculty-country">${faculty.country}</div>
-        <div class="faculty-desc">${faculty.description}</div>
-        <div class="faculty-stats">
-          <span>${faculty.years} Years</span>
-          <span>${faculty.ects} ECTS</span>
-          <span>${faculty.subjectCount} Subjects</span>
-        </div>
-        <div class="faculty-cta">Explore Curriculum →</div>
-      `;
-      card.addEventListener('click', () => enterFaculty(faculty.id));
-    } else {
-      card.innerHTML = `
-        <div class="faculty-icon">${faculty.icon}</div>
-        <div class="faculty-name">${faculty.name}</div>
-        <div class="faculty-university">Inspired by ${faculty.university}</div>
-        <div class="faculty-country">${faculty.country}</div>
-        <div class="faculty-desc">${faculty.description}</div>
-        <div class="faculty-stats">
-          <span>${faculty.years} Years</span>
-          <span>${faculty.ects} ECTS</span>
-        </div>
-        <div class="faculty-coming-soon">Coming Soon</div>
-      `;
+    const readyCount = groupFaculties.filter(f => f.ready).length;
+
+    // Group section
+    const section = document.createElement('div');
+    section.className = 'faculty-group';
+
+    section.innerHTML = `
+      <div class="faculty-group-header" style="--group-color: ${group.color}">
+        <span class="faculty-group-icon">${group.icon}</span>
+        <h2 class="faculty-group-title">${group.name}</h2>
+        <span class="faculty-group-count">${readyCount}/${groupFaculties.length} Available</span>
+      </div>
+      <div class="faculty-group-grid"></div>
+    `;
+
+    const groupGrid = section.querySelector('.faculty-group-grid');
+
+    for (const faculty of groupFaculties) {
+      const card = document.createElement('div');
+      card.className = 'faculty-card' + (faculty.ready ? '' : ' coming-soon');
+      card.style.setProperty('--fac-color', faculty.color);
+
+      if (faculty.ready) {
+        card.innerHTML = `
+          <div class="faculty-icon">${faculty.icon}</div>
+          <div class="faculty-name">${faculty.name}</div>
+          <div class="faculty-university">Inspired by ${faculty.university}</div>
+          <div class="faculty-country">${faculty.country}</div>
+          <div class="faculty-desc">${faculty.description}</div>
+          <div class="faculty-stats">
+            <span>${faculty.years} Years</span>
+            <span>${faculty.ects} ECTS</span>
+            <span>${faculty.subjectCount} Subjects</span>
+          </div>
+          <div class="faculty-cta">Explore Curriculum →</div>
+        `;
+        card.addEventListener('click', () => enterFaculty(faculty.id));
+      } else {
+        card.innerHTML = `
+          <div class="faculty-icon">${faculty.icon}</div>
+          <div class="faculty-name">${faculty.name}</div>
+          <div class="faculty-university">Inspired by ${faculty.university}</div>
+          <div class="faculty-country">${faculty.country}</div>
+          <div class="faculty-desc">${faculty.description}</div>
+          <div class="faculty-stats">
+            <span>${faculty.years} Years</span>
+            <span>${faculty.ects} ECTS</span>
+          </div>
+          <div class="faculty-coming-soon">Coming Soon</div>
+        `;
+      }
+
+      groupGrid.appendChild(card);
     }
 
-    grid.appendChild(card);
+    grid.appendChild(section);
   }
 }
 
@@ -459,7 +519,7 @@ function handleRoute() {
   const faculty = FACULTIES.find(f => f.id === parts[0]);
   if (faculty && faculty.ready) {
     currentFaculty = faculty;
-    currentYear = 1;
+    currentYear = 1; // default — overridden below if year/subject in URL
     $('#landing-page').classList.remove('active');
     $('#app').classList.add('active');
     document.body.classList.remove('landing-mode');
