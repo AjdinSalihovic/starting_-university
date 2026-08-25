@@ -112,7 +112,8 @@ export const EE_SUBJECT_RESOURCES = {
     ],
     websites: [
       { name: "MIT OCW Math", url: "https://ocw.mit.edu/courses/mathematics/", description: "Complete MIT mathematics course library" },
-      { name: "Wolfram Alpha", url: "https://www.wolframalpha.com/", description: "Symbolic math computation and visualization" }
+      { name: "Wolfram Alpha", url: "https://www.wolframalpha.com/", description: "Symbolic math computation and visualization" },
+      { name: "MIT Radar Course", url: "https://www.ll.mit.edu/outreach/radar-introduction-radar-systems-online-course", description: "MIT Introduction to Radar Systems — free online course" }
     ]
   },
   "digital-systems": {
@@ -322,7 +323,9 @@ export const EE_SUBJECT_RESOURCES = {
     ],
     websites: [
       { name: "MATLAB Communications", url: "https://www.mathworks.com/products/communications.html", description: "Communications Toolbox documentation" },
-      { name: "GNU Radio", url: "https://www.gnuradio.org/", description: "Open-source software-defined radio" }
+      { name: "GNU Radio", url: "https://www.gnuradio.org/", description: "Open-source software-defined radio" },
+      { name: "5G MOOC", url: "https://courses.mooc.fi/org/uh-cs/courses/5g-mooc", description: "Free 5G technology course from University of Helsinki" },
+      { name: "Stanford IoT Certificate", url: "https://online.stanford.edu/programs/internet-things-graduate-certificate", description: "Stanford IoT graduate program" }
     ]
   },
   "power-electronics": {
@@ -433,7 +436,9 @@ export const EE_SUBJECT_RESOURCES = {
     ],
     websites: [
       { name: "ROS.org", url: "https://www.ros.org/", description: "Robot Operating System — tutorials and documentation" },
-      { name: "Arduino Robotics", url: "https://www.arduino.cc/en/Guide", description: "Arduino getting started guides" }
+      { name: "Arduino Robotics", url: "https://www.arduino.cc/en/Guide", description: "Arduino getting started guides" },
+      { name: "AWS DeepRacer", url: "https://student.deepracer.com/home", description: "Reinforcement learning through autonomous racing" },
+      { name: "MATLAB Academy", url: "https://matlabacademy.mathworks.com/?page=1&sort=featured", description: "Free MATLAB and Simulink onramp courses" }
     ]
   },
   "thesis-ee": {

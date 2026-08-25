@@ -7,9 +7,18 @@ const SCIHUB = 'https://sci-hub.su';
 export const EDUCATION_SUBJECT_RESOURCES = {
   "intro-education": {
     books: [{ title: "Pedagogy of the Oppressed", author: "Freire", sciHubUrl: `${SCIHUB}/10.11125/022003` }],
-    courses: [{ name: "Introduction to Education", platform: "Coursera", url: "https://www.coursera.org/learn/education", free: true }],
+    courses: [
+      { name: "Introduction to Education", platform: "Coursera", url: "https://www.coursera.org/learn/education", free: true },
+      { name: "Khan Academy for Educators", platform: "Khan Academy", url: "https://www.khanacademy.org/khan-for-educators", free: true, description: "Resources for educators using Khan Academy in classrooms." },
+      { name: "Hillsdale Online Courses", platform: "Hillsdale College", url: "https://online.hillsdale.edu/", free: true, description: "Free courses on education, history, and the Constitution." },
+      { name: "Stanford Free Courses", platform: "Stanford", url: "https://online.stanford.edu/free-courses", free: true, description: "Free Stanford courses on education, humanities, and more." }
+    ],
     youtube: [{ channel: "Edutopia", video: "Education", url: "https://www.youtube.com/@edutopia", description: "Education resources" }],
-    websites: [{ name: "Edutopia", url: "https://www.edutopia.org/", description: "Educational resources" }]
+    websites: [
+      { name: "Edutopia", url: "https://www.edutopia.org/", description: "Educational resources" },
+      { name: "Khan Academy", url: "https://www.khanacademy.org", description: "Free courses on every subject — essential for educators." },
+      { name: "OpenCourseWare (MIT)", url: "https://ocw.mit.edu/courses/humanities-arts-and-social-sciences/", description: "Free MIT humanities and social sciences courses." }
+    ]
   },
   "english-language-1": {
     books: [{ title: "Advanced Grammar in Use", author: "Hewings", sciHubUrl: `${SCIHUB}/10.11125/022003` }],

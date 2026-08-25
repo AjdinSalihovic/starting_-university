@@ -9,13 +9,23 @@ export const ECONOMICS_SUBJECT_RESOURCES = {
     books: [{ title: "Principles of Economics", author: "Mankiw", edition: "9th", sciHubUrl: `${SCIHUB}/10.11125/022003` }],
     courses: [{ name: "Khan Academy Economics", platform: "Khan Academy", url: "https://www.khanacademy.org/economics-finance-domain", free: true }],
     youtube: [{ channel: "Marginal Revolution University", video: "Microeconomics", url: "https://www.youtube.com/@MarginalRevolution", description: "Economics videos" }],
-    websites: [{ name: "Investopedia", url: "https://www.investopedia.com/", description: "Financial education" }]
+    websites: [
+      { name: "Investopedia", url: "https://www.investopedia.com/", description: "Financial education" },
+      { name: "EconLowdown", url: "https://econlowdown.instructure.com/courses/21", description: "Free economics courses from the St. Louis Fed." },
+      { name: "Quantic MBA", url: "https://app.quantic.edu/dashboard", description: "Free interactive MBA-style business courses." },
+      { name: "Battery MBA", url: "https://www.battery.mba/enroll", description: "Free online MBA-style business course." },
+      { name: "FRED Data", url: "https://fred.stlouisfed.org/", description: "Federal Reserve Economic Data — thousands of economic time series." }
+    ]
   },
   "macro-econ-1": {
     books: [{ title: "Macroeconomics", author: "Blanchard", edition: "8th", sciHubUrl: `${SCIHUB}/10.11125/022003` }],
     courses: [{ name: "Khan Academy Macro", platform: "Khan Academy", url: "https://www.khanacademy.org/economics-finance-domain/macroeconomics", free: true }],
     youtube: [{ channel: "MRU", video: "Macroeconomics", url: "https://www.youtube.com/@MarginalRevolution", description: "Macro videos" }],
-    websites: [{ name: "IMF Data", url: "https://data.imf.org/", description: "Global economic data" }]
+    websites: [
+      { name: "IMF Data", url: "https://data.imf.org/", description: "Global economic data" },
+      { name: "World Bank Data", url: "https://data.worldbank.org/", description: "Global development data and indicators." },
+      { name: "Trading Economics", url: "https://tradingeconomics.com/", description: "Economic indicators for 200+ countries." }
+    ]
   },
   "business-math": {
     books: [{ title: "Mathematics for Economics", author: "Chiang", sciHubUrl: `${SCIHUB}/10.11125/022003` }],
@@ -61,7 +71,10 @@ export const ECONOMICS_SUBJECT_RESOURCES = {
   },
   "accounting": {
     books: [{ title: "Accounting Principles", author: "Weygandt", sciHubUrl: `${SCIHUB}/10.11125/022003` }],
-    courses: [{ name: "AccountingCoach", platform: "AccountingCoach", url: "https://www.accountingcoach.com/", free: true }],
+    courses: [
+      { name: "AccountingCoach", platform: "AccountingCoach", url: "https://www.accountingcoach.com/", free: true },
+      { name: "HubSpot Academy", platform: "HubSpot", url: "https://academy.hubspot.com/certification-overview", free: true, description: "Free business and marketing certifications." }
+    ],
     youtube: [{ channel: "The Organic Chemistry Tutor", video: "Accounting", url: "https://www.youtube.com/playlist?list=PL0o_zxa4K1BVoTlaXWFcFZ7fU3RvmFMMG", description: "Accounting tutorials" }],
     websites: [{ name: "AccountingCoach", url: "https://www.accountingcoach.com/", description: "Free accounting lessons" }]
   },
@@ -105,7 +118,11 @@ export const ECONOMICS_SUBJECT_RESOURCES = {
     books: [{ title: "Depends on elective", author: "Various", sciHubUrl: `${SCIHUB}/10.11125/022003` }],
     courses: [{ name: "Coursera Economics", platform: "Coursera", url: "https://www.coursera.org/browse/social-sciences/economics", free: true }],
     youtube: [{ channel: "MRU", video: "Economics", url: "https://www.youtube.com/@MarginalRevolution", description: "Economics videos" }],
-    websites: [{ name: "NBER", url: "https://www.nber.org/", description: "Economic research" }]
+    websites: [
+      { name: "NBER", url: "https://www.nber.org/", description: "National Bureau of Economic Research — working papers." },
+      { name: "VOXEU", url: "https://voxeu.org/", description: "CEPR economic policy research portal." },
+      { name: "Finance Path (365 Financial Analyst)", url: "https://learn.365financialanalyst.com/my-learning-path/", description: "Free financial analysis learning path." }
+    ]
   },
   "elective-econ-2": {
     books: [{ title: "Depends on elective", author: "Various", sciHubUrl: `${SCIHUB}/10.11125/022003` }],

@@ -51,7 +51,11 @@ export const GRAPHIC_DESIGN_SUBJECT_RESOURCES = {
     books: [{ title: "Photography", author: "London, Stone", sciHubUrl: `${SCIHUB}/10.11125/022003` }],
     courses: [{ name: "Photography Basics", platform: "Coursera", url: "https://www.coursera.org/learn/camera-control", free: true }],
     youtube: [{ channel: "Peter McKinnon", video: "Photography", url: "https://www.youtube.com/@petermckinnon", description: "Photography tutorials" }],
-    websites: [{ name: "Pexels", url: "https://www.pexels.com/", description: "Free stock photos" }]
+    websites: [
+      { name: "Pexels", url: "https://www.pexels.com/", description: "Free stock photos" },
+      { name: "Unsplash", url: "https://unsplash.com", description: "Free high-resolution photos for projects." },
+      { name: "Canva Design School", url: "https://www.canva.com/designschool/", description: "Free design tutorials from Canva." }
+    ]
   },
   "branding": {
     books: [{ title: "Logo Design Love", author: "Airey", sciHubUrl: `${SCIHUB}/10.11125/022003` }],
@@ -73,15 +77,25 @@ export const GRAPHIC_DESIGN_SUBJECT_RESOURCES = {
   },
   "ui-ux-design": {
     books: [{ title: "The Design of Everyday Things", author: "Norman", sciHubUrl: `${SCIHUB}/10.11125/022003` }],
-    courses: [{ name: "Google UX Design", platform: "Coursera", url: "https://www.coursera.org/professional-certificates/google-ux-design", free: true }],
+    courses: [
+      { name: "Google UX Design", platform: "Coursera", url: "https://www.coursera.org/professional-certificates/google-ux-design", free: true },
+      { name: "freeCodeCamp Responsive Web Design", platform: "freeCodeCamp", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/", free: true, description: "Free HTML/CSS certification — great for web designers." }
+    ],
     youtube: [{ channel: "DesignCourse", video: "UI/UX", url: "https://www.youtube.com/@DesignCourse", description: "UI/UX tutorials" }],
     websites: [{ name: "Figma", url: "https://www.figma.com/", description: "Design tool" }]
   },
   "motion-design": {
     books: [{ title: "The Animator's Survival Kit", author: "Williams", sciHubUrl: `${SCIHUB}/10.11125/022003` }],
-    courses: [{ name: "School of Motion", platform: "School of Motion", url: "https://www.schoolofmotion.com/", free: true }],
+    courses: [
+      { name: "School of Motion", platform: "School of Motion", url: "https://www.schoolofmotion.com/", free: true },
+      { name: "Motion Design School", platform: "Motion Design School", url: "https://motiondesign.school", free: false, description: "After Effects and motion design courses." }
+    ],
     youtube: [{ channel: "School of Motion", video: "Motion Design", url: "https://www.youtube.com/@schoolofmotion", description: "Motion design" }],
-    websites: [{ name: "School of Motion", url: "https://www.schoolofmotion.com/", description: "Motion design education" }]
+    websites: [
+      { name: "School of Motion", url: "https://www.schoolofmotion.com/", description: "Motion design education" },
+      { name: "Skillshare", url: "https://www.skillshare.com/home", description: "Creative courses including design, illustration, and motion." },
+      { name: "Adobe Creative Cloud Tutorials", url: "https://helpx.adobe.com/creative-cloud/tutorials.html", description: "Free Adobe software tutorials and learning paths." }
+    ]
   },
   "editorial-design": {
     books: [{ title: "Editorial Design", author: "Woolman, Beaston", sciHubUrl: `${SCIHUB}/10.11125/022003` }],

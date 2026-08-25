@@ -391,6 +391,7 @@ export const SUBJECT_RESOURCES = {
       { name: "TeachMeAnatomy", url: "https://teachmeanatomy.info", description: "Free anatomy articles organized by region." },
       { name: "Anatomy atlases", url: "http://www.anatomyatlases.org", description: "Free digital anatomy atlases." },
       { name: "BioDigital Human", url: "https://www.biodigital.com", description: "3D human anatomy in the browser." },
+      { name: "ABC Doctors", url: "https://www.abc-doctors.com/", description: "Medical education resources and clinical information." },
     ],
     apps: [
       { name: "Complete Anatomy", platform: "iOS/Android", price: "Paid (student discount)", description: "The gold standard 3D anatomy app." },

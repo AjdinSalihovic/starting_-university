@@ -19,7 +19,13 @@ export const IT_SUBJECT_RESOURCES = {
     websites: [
       { name: "Python.org", url: "https://docs.python.org/3/tutorial/", description: "Official Python tutorial." },
       { name: "HackerRank", url: "https://www.hackerrank.com/domains/python", description: "Practice Python challenges." },
-      { name: "Real Python", url: "https://realpython.com", description: "In-depth Python tutorials." }
+      { name: "Real Python", url: "https://realpython.com", description: "In-depth Python tutorials." },
+      { name: "SoloLearn", url: "https://www.sololearn.com", description: "Free mobile-friendly coding courses with certificates." },
+      { name: "Codecademy", url: "https://www.codecademy.com", description: "Interactive coding courses with free tier." },
+      { name: "CodinGame", url: "https://www.codingame.com", description: "Learn coding through games and challenges." },
+      { name: "Mimo", url: "https://mimo.org", description: "Learn to code with interactive mobile lessons." },
+      { name: "Grasshopper", url: "https://grasshopper.app", description: "Google's free JavaScript course for beginners." },
+      { name: "TopCoder Learn", url: "https://www.topcoder.com/community/learn", description: "Competitive programming and algorithm practice." }
     ],
     books: [
       { title: "Python Crash Course", author: "Eric Matthes", year: "3rd Ed", description: "Hands-on intro to Python with projects.", sciHub: `${SCIHUB}/python+crash+course+matthes`, free: "" },
@@ -181,7 +187,8 @@ export const IT_SUBJECT_RESOURCES = {
     ],
     websites: [
       { name: "Refactoring.Guru", url: "https://refactoring.guru", description: "Design patterns reference." },
-      { name: "SourceMaking", url: "https://sourcemaking.com", description: "Design patterns catalog." }
+      { name: "SourceMaking", url: "https://sourcemaking.com", description: "Design patterns catalog." },
+      { name: "Educative", url: "https://www.educative.io", description: "Interactive OOP and design patterns courses with text-based learning." }
     ],
     books: [
       { title: "Head First Design Patterns", author: "Freeman & Robson", year: "2nd Ed", description: "Visual guide to design patterns.", sciHub: `${SCIHUB}/head+first+design+patterns` },
@@ -219,9 +226,13 @@ export const IT_SUBJECT_RESOURCES = {
       { name: "freeCodeCamp SQL", url: "https://www.youtube.com/@freecodecamp", description: "Full SQL course for beginners." }
     ],
     websites: [
-      { name: "SQLZoo", url: "https://sqlzoo.net", description: "Interactive SQL practice." },
+      { name: "SQLZoo", url: "https://sqlzoo.net/wiki/SQL_Tutorial", description: "Interactive SQL tutorial." },
       { name: "DB Fiddle", url: "https://www.db-fiddle.com", description: "Online SQL sandbox." },
-      { name: "PostgreSQL Tutorial", url: "https://www.postgresqltutorial.com", description: "PostgreSQL step-by-step." }
+      { name: "PostgreSQL Tutorial", url: "https://www.postgresqltutorial.com", description: "PostgreSQL step-by-step." },
+      { name: "MongoDB University", url: "https://university.mongodb.com/courses/catalog", description: "Free MongoDB courses and certifications." },
+      { name: "DataCamp SQL", url: "https://campus.datacamp.com/courses/introduction-to-sql", description: "Interactive SQL course on DataCamp." },
+      { name: "dbt Learn", url: "https://www.getdbt.com/learn", description: "Free dbt certification program for data transformation." },
+      { name: "Snowflake Essentials", url: "https://www.snowflake.com/snowflake-essentials-training/", description: "Free Snowflake data cloud training." }
     ],
     books: [
       { title: "Database System Concepts", author: "Silberschatz et al.", year: "7th Ed", description: "Standard database textbook.", sciHub: `${SCIHUB}/silberschatz+database+concepts` }
@@ -273,7 +284,9 @@ export const IT_SUBJECT_RESOURCES = {
     ],
     websites: [
       { name: "Cisco Packet Tracer", url: "https://www.netacad.com/courses/packet-tracer", description: "Free network simulation tool." },
-      { name: "Wireshark", url: "https://www.wireshark.org", description: "Network protocol analyzer." }
+      { name: "Wireshark", url: "https://www.wireshark.org", description: "Network protocol analyzer." },
+      { name: "SkillsForElse (Cisco)", url: "https://skillsforall.com", description: "Free Cisco networking courses including CCNA prep." },
+      { name: "5G MOOC", url: "https://courses.mooc.fi/org/uh-cs/courses/5g-mooc", description: "Free 5G technology course from University of Helsinki." }
     ],
     books: [
       { title: "Computer Networking: A Top-Down Approach", author: "Kurose & Ross", year: "8th Ed", description: "Standard networking textbook.", sciHub: `${SCIHUB}/kurose+ross+computer+networking` }
@@ -322,7 +335,17 @@ export const IT_SUBJECT_RESOURCES = {
     ],
     websites: [
       { name: "Kaggle", url: "https://www.kaggle.com", description: "Datasets, competitions, and free courses." },
-      { name: "TensorFlow Playground", url: "https://playground.tensorflow.org", description: "Visual neural network experiments." }
+      { name: "TensorFlow Playground", url: "https://playground.tensorflow.org", description: "Visual neural network experiments." },
+      { name: "Elements of AI", url: "https://www.elementsofai.com", description: "Free AI course from University of Helsinki. No math required." },
+      { name: "Building AI (Elements of AI)", url: "https://buildingai.elementsofai.com", description: "Hands-on AI building course from Elements of AI." },
+      { name: "TensorFlow Certificate", url: "https://www.tensorflow.org/certificate", description: "Google's official TensorFlow developer certification." },
+      { name: "OpenCV University", url: "https://opencv.org/university/free-courses/", description: "Free computer vision courses." },
+      { name: "MATLAB Academy — Deep Learning", url: "https://matlabacademy.mathworks.com/details/deeplearning", description: "MathWorks deep learning onramp." },
+      { name: "Math for ML", url: "https://mathforml.com", description: "Math foundations for machine learning." },
+      { name: "IAMAI Academy", url: "https://iamai.academy/courses", description: "AI Academy courses on applied AI." },
+      { name: "AWS DeepRacer", url: "https://student.deepracer.com", description: "Reinforcement learning through autonomous racing." },
+      { name: "Cognitive Class (IBM)", url: "https://cognitiveclass.ai", description: "Free IBM AI and data science courses." },
+      { name: "Class Central — AI", url: "https://www.classcentral.com/subject/ai", description: "Curated directory of the best AI courses." }
     ],
     books: [
       { title: "Hands-On Machine Learning", author: "Aurélien Géron", year: "3rd Ed", description: "Best practical ML book.", sciHub: `${SCIHUB}/geron+hands+on+machine+learning` },
@@ -342,7 +365,14 @@ export const IT_SUBJECT_RESOURCES = {
     websites: [
       { name: "TryHackMe", url: "https://tryhackme.com", description: "Learn cybersecurity through guided labs." },
       { name: "Hack The Box", url: "https://www.hackthebox.com", description: "Penetration testing practice." },
-      { name: "OWASP", url: "https://owasp.org", description: "Web application security project." }
+      { name: "OWASP", url: "https://owasp.org", description: "Web application security project." },
+      { name: "ISC2 Certified in Cybersecurity", url: "https://www.isc2.org/landing/1mcc", description: "Free ISC2 entry-level cybersecurity certification." },
+      { name: "Immersive Labs", url: "https://www.immersivelabs.com", description: "Hands-on cyber skills platform with real-world scenarios." },
+      { name: "OPSWAT Academy", url: "https://get-started.opswatacademy.com", description: "Free critical infrastructure protection courses." },
+      { name: "PICUS Security Academy", url: "https://academy.picussecurity.com/course/cyber-threat-intelligence", description: "Free cyber threat intelligence course." },
+      { name: "Cybersecurity Base (MOOC.fi)", url: "https://cybersecuritybase.mooc.fi", description: "Free cybersecurity course from University of Helsinki." },
+      { name: "FEMA Training", url: "https://training.fema.gov/is/crslist.aspx?lang=en", description: "Free emergency management and cybersecurity courses." },
+      { name: "Cisco Networking Academy", url: "https://skillsforall.com", description: "Free Cisco cybersecurity and networking courses." }
     ],
     books: [
       { title: "The Web Application Hacker's Handbook", author: "Stuttard & Pinto", year: "2nd Ed", description: "Web security bible.", sciHub: `${SCIHUB}/web+application+hacker` },
@@ -380,7 +410,15 @@ export const IT_SUBJECT_RESOURCES = {
     ],
     websites: [
       { name: "AWS Free Tier", url: "https://aws.amazon.com/free/", description: "12 months free tier for hands-on practice." },
-      { name: "KodeKloud", url: "https://kodekloud.com", description: "Hands-on labs for DevOps tools." }
+      { name: "KodeKloud", url: "https://kodekloud.com", description: "Hands-on labs for DevOps tools." },
+      { name: "Google Cloud Skills Boost", url: "https://www.cloudskillsboost.google", description: "Google Cloud learning paths and hands-on labs." },
+      { name: "AWS Training & Certification", url: "https://aws.amazon.com/certification/certified-cloud-practitioner/", description: "AWS cloud practitioner certification path." },
+      { name: "IBM SkillsBuild", url: "https://skillsbuild.org", description: "Free IBM technology skills platform for students." },
+      { name: "IBM Badges", url: "https://developer.ibm.com/badges/", description: "Earn IBM digital badges for completing courses." },
+      { name: "Oracle Learning Explorer", url: "https://education.oracle.com/learning-explorer", description: "Free Oracle learning explorer programs." },
+      { name: "Cloudera Certification", url: "https://www.cloudera.com/about/training/certification/ccp-data-engineer.html", description: "Cloudera Certified Data Engineer." },
+      { name: "Salesforce Trailhead", url: "https://trailhead.salesforce.com/home", description: "Free Salesforce learning platform with badges." },
+      { name: "Snowflake Training", url: "https://www.snowflake.com/snowflake-essentials-training/", description: "Free Snowflake data cloud training." }
     ],
     books: [
       { title: "Kubernetes in Action", author: "Marko Lukša", year: "2nd Ed", description: "Comprehensive Kubernetes guide.", sciHub: `${SCIHUB}/kubernetes+action+luksa` }
@@ -398,7 +436,13 @@ export const IT_SUBJECT_RESOURCES = {
     ],
     websites: [
       { name: "Kaggle", url: "https://www.kaggle.com", description: "Datasets and competitions." },
-      { name: "Python Graph Gallery", url: "https://www.python-graph-gallery.com", description: "Visualization examples." }
+      { name: "Python Graph Gallery", url: "https://www.python-graph-gallery.com", description: "Visualization examples." },
+      { name: "Towards Data Science", url: "https://towardsdatascience.com", description: "Data science articles and tutorials on Medium." },
+      { name: "DataQuest", url: "https://www.dataquest.io/path/introduction-to-data-analysis-with-excel/", description: "Free data analysis with Excel course." },
+      { name: "Google Analytics Academy", url: "https://analytics.google.com/analytics/academy/", description: "Free Google Analytics courses." },
+      { name: "Teradata University", url: "https://learning-academics.teradata.com", description: "Free data analytics courses from Teradata." },
+      { name: "DataExpert", url: "https://learn.dataexpert.io/programs", description: "Data engineering and analytics programs." },
+      { name: "My Great Learning", url: "https://www.mygreatlearning.com/academy/learn-for-free/courses/data-visualization-with-power-bi", description: "Free Power BI and data visualization course." }
     ],
     books: [
       { title: "Python for Data Analysis", author: "Wes McKinney", year: "3rd Ed", description: "The pandas book by its creator.", sciHub: `${SCIHUB}/mckinney+python+data+analysis` }
@@ -415,7 +459,10 @@ export const IT_SUBJECT_RESOURCES = {
     ],
     websites: [
       { name: "RandomNerdTutorials", url: "https://randomnerdtutorials.com", description: "Best Arduino/RPi project tutorials." },
-      { name: "Arduino Docs", url: "https://docs.arduino.cc", description: "Official Arduino documentation." }
+      { name: "Arduino Docs", url: "https://docs.arduino.cc", description: "Official Arduino documentation." },
+      { name: "Stanford IoT Certificate", url: "https://online.stanford.edu/programs/internet-things-graduate-certificate", description: "Stanford's IoT graduate certificate program." },
+      { name: "Intro to IoT (MOOC.fi)", url: "https://courses.mooc.fi/org/uh-cs/courses/introduction-to-the-internet-of-things-mooc-2024--2025", description: "Free IoT course from University of Helsinki." },
+      { name: "5G MOOC", url: "https://courses.mooc.fi/org/uh-cs/courses/5g-mooc", description: "Free 5G technology course from University of Helsinki." }
     ],
     books: [
       { title: "Internet of Things: A Hands-On Practical Guide", author: "Liang", year: "1st Ed", description: "Practical IoT development.", sciHub: `${SCIHUB}/liang+internet+things` }
@@ -427,7 +474,10 @@ export const IT_SUBJECT_RESOURCES = {
     youtube: [],
     websites: [
       { name: "GitHub Student Developer Pack", url: "https://education.github.com/pack", description: "Free tools for students." },
-      { name: "Vercel", url: "https://vercel.com", description: "Free web deployment." }
+      { name: "Vercel", url: "https://vercel.com", description: "Free web deployment." },
+      { name: "LinkedIn Learning — GenAI Path", url: "https://www.linkedin.com/learning/paths/career-essentials-in-generative-ai-by-microsoft-and-linkedin", description: "Free Career Essentials in Generative AI by Microsoft and LinkedIn." },
+      { name: "Saylor Academy", url: "https://learn.saylor.org", description: "Free university-level courses with transferable credit." },
+      { name: "Forage Virtual Internships", url: "https://www.theforage.com/course-catalog/data", description: "Free virtual internship programs from top companies." }
     ],
     books: [
       { title: "The Lean Startup", author: "Eric Ries", year: "1st Ed", description: "Build-Measure-Learn methodology.", sciHub: `${SCIHUB}/lean+startup+ries` }
@@ -439,7 +489,12 @@ export const IT_SUBJECT_RESOURCES = {
     youtube: [],
     websites: [
       { name: "LinkedIn", url: "https://linkedin.com", description: "Professional networking." },
-      { name: "Glassdoor", url: "https://glassdoor.com", description: "Company reviews and salaries." }
+      { name: "Glassdoor", url: "https://glassdoor.com", description: "Company reviews and salaries." },
+      { name: "HackerRank Certifications", url: "https://www.hackerrank.com/domains/data-structures", description: "Earn certifications in data structures and algorithms." },
+      { name: "BitDegree", url: "https://www.bitdegree.org/", description: "Free and paid online tech courses." },
+      { name: "Programiranje.ba", url: "https://programiranje.ba/", description: "Bosnian programming community and tutorials." },
+      { name: "The Campster (BiH)", url: "https://www.thecampster.com/ba/ponuda-tecajeva/programiranje", description: "Programming courses available in BiH." },
+      { name: "Bit Alliance (BiH)", url: "https://bit-alliance.ba/members/", description: "Bosnian tech alliance — companies and opportunities." }
     ],
     books: [],
     apps: []
@@ -465,7 +520,11 @@ export const IT_SUBJECT_RESOURCES = {
       { name: "CGP Grey", url: "https://www.youtube.com/@CGPGrey", description: "Thought-provoking automation videos." }
     ],
     websites: [
-      { name: "AI Now Institute", url: "https://ainowinstitute.org", description: "AI social implications research." }
+      { name: "AI Now Institute", url: "https://ainowinstitute.org", description: "AI social implications research." },
+      { name: "AI in Society (MOOC.fi)", url: "https://courses.mooc.fi/org/uh-cs/courses/ai-in-society", description: "Free course on AI's impact on society from University of Helsinki." },
+      { name: "Ethics of AI (MOOC.fi)", url: "https://ethics-of-ai.mooc.fi", description: "Free AI ethics course from University of Helsinki." },
+      { name: "Computing and Society", url: "https://courses.mooc.fi/org/uh-cs/courses/computing-and-society-an-introduction", description: "Free course on computing's societal impact." },
+      { name: "AI Governance (Securiti)", url: "https://education.securiti.ai/certifications/ai-governance/", description: "Free AI governance certification." }
     ],
     books: [
       { title: "Weapons of Math Destruction", author: "Cathy O'Neil", year: "1st Ed", description: "Algorithms and bias.", sciHub: `${SCIHUB}/weapons+math+destruction+oneil` },
@@ -475,7 +534,8 @@ export const IT_SUBJECT_RESOURCES = {
   },
   "devops-practices": {
     freeCourses: [
-      { name: "Introduction to DevOps", platform: "LinuxFoundation/edX", level: "Intermediate", url: "https://www.edx.org/learn/devops", description: "Linux Foundation DevOps course." }
+      { name: "Introduction to DevOps", platform: "LinuxFoundation/edX", level: "Intermediate", url: "https://www.edx.org/learn/devops", description: "Linux Foundation DevOps course." },
+      { name: "OpenClassrooms — Agile at Scale", platform: "OpenClassrooms", level: "Intermediate", url: "https://openclassrooms.com/en/courses/7434371-adopt-agile-at-scale", description: "Free course on adopting Agile at scale." }
     ],
     youtube: [
       { name: "TechWorld with Nana", url: "https://www.youtube.com/@TechWorldwithNana", description: "Docker, K8s, and CI/CD." },
@@ -483,7 +543,10 @@ export const IT_SUBJECT_RESOURCES = {
     ],
     websites: [
       { name: "GitHub Actions Docs", url: "https://docs.github.com/en/actions", description: "CI/CD with GitHub Actions." },
-      { name: "Kubernetes Docs", url: "https://kubernetes.io/docs", description: "Official K8s documentation." }
+      { name: "Kubernetes Docs", url: "https://kubernetes.io/docs", description: "Official K8s documentation." },
+      { name: "Astronomer Academy", url: "https://academy.astronomer.io/page/learning-paths", description: "Free Apache Airflow and data engineering courses." },
+      { name: "Celonis Academy", url: "https://academy.celonis.com/pages/microlearning", description: "Free process mining and automation microlearning." },
+      { name: "DevOpsCube", url: "https://devopscube.com/pluralsight-free-subscription/", description: "DevOps tutorials and free Pluralsight access info." }
     ],
     books: [
       { title: "The Phoenix Project", author: "Gene Kim", year: "1st Ed", description: "DevOps novel — tells the story.", sciHub: `${SCIHUB}/phoenix+project+gene+kim` },
@@ -501,7 +564,9 @@ export const IT_SUBJECT_RESOURCES = {
     websites: [
       { name: "Next.js Docs", url: "https://nextjs.org/docs", description: "Official Next.js documentation." },
       { name: "Vercel", url: "https://vercel.com", description: "Deploy Next.js apps for free." },
-      { name: "Railway.app", url: "https://railway.app", description: "Easy backend hosting." }
+      { name: "Railway.app", url: "https://railway.app", description: "Easy backend hosting." },
+      { name: "Webflow University", url: "https://university.webflow.com", description: "Free web design and development courses." },
+      { name: "Notion", url: "https://www.notion.so", description: "All-in-one workspace for project management and documentation." }
     ],
     books: [
       { title: "Node.js Design Patterns", author: "Mario Casciaro", year: "3rd Ed", description: "Advanced Node.js patterns.", sciHub: `${SCIHUB}/nodejs+design+patterns+casciaro` }
@@ -515,7 +580,9 @@ export const IT_SUBJECT_RESOURCES = {
     youtube: [],
     websites: [
       { name: "ChooseALicense", url: "https://choosealicense.com", description: "License comparison tool." },
-      { name: "EFF", url: "https://www.eff.org", description: "Electronic Frontier Foundation." }
+      { name: "EFF", url: "https://www.eff.org", description: "Electronic Frontier Foundation." },
+      { name: "The Open Source Way", url: "https://www.theopensourceway.org/the_open_source_way_guidebook-2.0.html", description: "Open source community guidebook." },
+      { name: "Sci-Hub", url: "https://sci-hub.se/", description: "Free access to academic papers (legal status varies by country)." }
     ],
     books: [
       { title: "Free as in Freedom", author: "Richard Stallman", year: "2nd Ed", description: "Free online. Stallman's biography.", sciHub: "", free: "https://shop.fsf.org/books/free-as-in-freedom-richard-stallman-crusade-for-free-software" }
@@ -543,9 +610,12 @@ export const IT_SUBJECT_RESOURCES = {
     freeCourses: [],
     youtube: [],
     websites: [
-      { name: "Google Scholar", url: "https://scholar.google.com", description: "Academic paper search." },
+      { name: "Google Scholar", url: "https://scholar.google.com/citations?view_op=new_profile&hl=en", description: "Academic paper search and citations." },
       { name: "Overleaf", url: "https://www.overleaf.com", description: "Free LaTeX editor." },
-      { name: "Connected Papers", url: "https://www.connectedpapers.com", description: "Paper visualization." }
+      { name: "Connected Papers", url: "https://www.connectedpapers.com", description: "Paper visualization." },
+      { name: "Nature Scientific Data", url: "https://www.nature.com/sdata/", description: "Scientific Data journal — data descriptors and methods." },
+      { name: "Stanford Free Courses", url: "https://online.stanford.edu/free-courses", description: "Free Stanford online courses across disciplines." },
+      { name: "Towards Data Science", url: "https://towardsdatascience.com", description: "Data science research articles and tutorials." }
     ],
     books: [
       { title: "How to Read a Paper", author: "S. Keshav", year: "3rd Ed", description: "Free. Efficient paper reading.", sciHub: "", free: "https://blues.cs.berkeley.edu/wp-content/uploads/2017/10/paper.pdf" }

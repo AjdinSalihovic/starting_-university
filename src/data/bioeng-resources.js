@@ -25,7 +25,9 @@ export const BIOENG_SUBJECT_RESOURCES = {
     websites: [
       { name: "Learn.Genetics (Utah)", url: "https://learn.genetics.utah.edu/", description: "Interactive genetics and cell biology learning modules" },
       { name: "Biology LibreTexts", url: "https://bio.libretexts.org/", description: "Open-access biology textbook and resource library" },
-      { name: "Cell Image Library", url: "https://www.cellimagelibrary.org/", description: "High-quality microscopy images of cells and organelles" }
+      { name: "Cell Image Library", url: "https://www.cellimagelibrary.org/", description: "High-quality microscopy images of cells and organelles" },
+      { name: "OpenWHO", url: "https://openwho.org/courses", description: "Free WHO health courses including biology and public health." },
+      { name: "Elements of AI", url: "https://www.elementsofai.com", description: "Free AI course from University of Helsinki — applicable to bioinformatics." }
     ],
     apps: [
       { name: "Cell & Molecular Biology", platform: "Android/iOS", price: "Free", description: "Interactive cell biology diagrams and quizzes" }
@@ -51,6 +53,7 @@ export const BIOENG_SUBJECT_RESOURCES = {
     websites: [
       { name: "ChemLibreTexts", url: "https://chem.libretexts.org/", description: "Comprehensive open-access chemistry textbook library" },
       { name: "WebElements", url: "https://www.webelements.com/", description: "Interactive periodic table with detailed element information" },
+      { name: "Khan Academy Chemistry", url: "https://www.khanacademy.org/science/chemistry", description: "Free interactive chemistry course with practice." },
       { name: "PhET Simulations", url: "https://phet.colorado.edu/", description: "Interactive chemistry simulations for hands-on learning" }
     ],
     apps: [
