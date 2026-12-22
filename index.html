@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,11 +8,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sen:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles.css" />
+  <script>
+    try {
+      if (localStorage.getItem('starting-university-theme') === 'dark') {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
   <!-- Header -->
   <header id="main-header">
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">🌙</button>
     <div class="header-left">
       <a href="#/" class="logo" id="logo-link">
         <img src="/logo2.png" alt="Starting University" class="logo-img" />

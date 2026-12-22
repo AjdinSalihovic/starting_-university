@@ -2089,7 +2089,37 @@ function openLibrary() {
   window.scrollTo({ top: 0 });
 }
 
+// ─── Theme ──────────────────────────────────────────────────────────────────
+
+const THEME_KEY = 'starting-university-theme';
+
+function applyTheme(theme) {
+  const isLight = theme !== 'dark';
+  if (isLight) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+  const btn = $('#theme-toggle');
+  if (btn) {
+    btn.textContent = isLight ? '🌙' : '☀️';
+    const label = isLight ? 'Switch to dark theme' : 'Switch to light theme';
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+  }
+}
+
+function toggleTheme() {
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const next = isLight ? 'dark' : 'light';
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  applyTheme(next);
+}
+
 function setupNavigation() {
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  const themeBtn = $('#theme-toggle');
+  if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
   const logoLink = $('#logo-link');
   if (logoLink) logoLink.addEventListener('click', (e) => { e.preventDefault(); goHome(); });
   $('#detail-back').addEventListener('click', () => navigateToYear(currentYear));
