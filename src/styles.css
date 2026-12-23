@@ -2151,8 +2151,18 @@ body.landing-mode #app { display: none; }
 @media (max-width: 768px) {
   .faculties-grid { grid-template-columns: 1fr; }
   .faculty-group-grid { grid-template-columns: 1fr; }
-  .faculty-group-header { flex-wrap: wrap; }
-  .faculty-group-toggle { margin-left: auto; order: 10; }
+  .faculty-group-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "icon title toggle"
+      "count count count";
+    align-items: start;
+  }
+  .faculty-group-icon { grid-area: icon; }
+  .faculty-group-title { grid-area: title; }
+  .faculty-group-toggle { grid-area: toggle; margin-left: 0; }
+  .faculty-group-count { grid-area: count; justify-self: start; margin-left: 0; }
   .landing-title { font-size: 2.2rem; }
   .landing-logo { display: none; }
   .landing-hero { padding: 20px 0 36px; }
