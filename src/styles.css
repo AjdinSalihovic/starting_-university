@@ -459,9 +459,7 @@ body.landing-mode #main-header {
 }
 
 /* ─── Faculty Groups ───────────────────────────────────────────────────── */
-.faculty-group {
-  margin-bottom: 32px;
-}
+
 
 .faculty-group-header {
   display: flex;

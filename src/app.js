@@ -5,6 +5,7 @@
 import { CURRICULUM, DISEASE_INDEX, GLOSSARY, STUDY_METHODOLOGY, ONLINE_RESOURCES, SUBJECT_RESOURCES, LEARNING_PLATFORMS, QUICK_LINKS, EDUCATIONAL_GUIDE, getEducationalGuide, searchData, IT_CURRICULUM, IT_SUBJECT_RESOURCES, IT_EDUCATIONAL_GUIDE, getITEducationalGuide, getITSubjectResources, LAW_CURRICULUM, LAW_SUBJECT_RESOURCES, LAW_EDUCATIONAL_GUIDE, getLawEducationalGuide, getLawSubjectResources, BIOENG_CURRICULUM, BIOENG_SUBJECT_RESOURCES, BIOENG_EDUCATIONAL_GUIDE, getBioengEducationalGuide, getBioengSubjectResources, EE_CURRICULUM, EE_SUBJECT_RESOURCES, EE_EDUCATIONAL_GUIDE, getEEEducationalGuide, getEESubjectResources, PHARMACY_CURRICULUM, PHARMACY_SUBJECT_RESOURCES, PHARMACY_EDUCATIONAL_GUIDE, getPharmacyEducationalGuide, getPharmacySubjectResources, DENTISTRY_CURRICULUM, DENTISTRY_SUBJECT_RESOURCES, DENTISTRY_EDUCATIONAL_GUIDE, getDentistryEducationalGuide, getDentistrySubjectResources, FOOD_TECH_CURRICULUM, FOOD_TECH_SUBJECT_RESOURCES, FOOD_TECH_EDUCATIONAL_GUIDE, getFoodTechEducationalGuide, getFoodTechSubjectResources, SPORTS_SCIENCE_CURRICULUM, SPORTS_SCIENCE_SUBJECT_RESOURCES, SPORTS_SCIENCE_EDUCATIONAL_GUIDE, getSportsScienceEducationalGuide, getSportsScienceSubjectResources, MECH_CURRICULUM, MECH_SUBJECT_RESOURCES, MECH_EDUCATIONAL_GUIDE, getMechEducationalGuide, getMechSubjectResources, ARCH_CURRICULUM, ARCH_SUBJECT_RESOURCES, ARCH_EDUCATIONAL_GUIDE, getArchEducationalGuide, getArchSubjectResources, MINING_CURRICULUM, MINING_SUBJECT_RESOURCES, MINING_EDUCATIONAL_GUIDE, getMiningEducationalGuide, getMiningSubjectResources, ECONOMICS_CURRICULUM, ECONOMICS_SUBJECT_RESOURCES, ECONOMICS_EDUCATIONAL_GUIDE, getEconomicsEducationalGuide, getEconomicsSubjectResources, PHILOSOPHY_CURRICULUM, PHILOSOPHY_SUBJECT_RESOURCES, PHILOSOPHY_EDUCATIONAL_GUIDE, getPhilosophyEducationalGuide, getPhilosophySubjectResources, EDUCATION_CURRICULUM, EDUCATION_SUBJECT_RESOURCES, EDUCATION_EDUCATIONAL_GUIDE, getEducationEducationalGuide, getEducationSubjectResources, FORESTRY_CURRICULUM, FORESTRY_SUBJECT_RESOURCES, FORESTRY_EDUCATIONAL_GUIDE, getForestryEducationalGuide, getForestrySubjectResources, GRAPHIC_DESIGN_CURRICULUM, GRAPHIC_DESIGN_SUBJECT_RESOURCES, GRAPHIC_DESIGN_EDUCATIONAL_GUIDE, getGraphicDesignEducationalGuide, getGraphicDesignSubjectResources, MSc_CS_CURRICULUM, MSc_SE_CURRICULUM, MSc_AI_CURRICULUM, MSc_IS_CURRICULUM, MSc_EEE_CURRICULUM, MSc_MECH_CURRICULUM, MSc_ARCH_CURRICULUM, MSc_INDUSTRIAL_CURRICULUM, MSc_AUTOMATION_ROBOTICS_CURRICULUM, MSc_TELECOM_CURRICULUM, MSc_BIOENG_CURRICULUM, MSc_COMP_BIO_CURRICULUM, MSc_ENERGY_CURRICULUM, LLM_INTL_LAW_CURRICULUM, MSc_LAW_PRIVATE_CURRICULUM, MSc_LAW_PUBLIC_CURRICULUM, MBA_CURRICULUM, MSc_INTL_BUSINESS_CURRICULUM, MSc_ECONOMICS_CURRICULUM, MSc_FINANCE_BANKING_CURRICULUM, MA_POLSCI_IR_CURRICULUM, MA_DIPLOMACY_CURRICULUM, MA_CONFLICT_RECONCILIATION_CURRICULUM, MA_ENGLISH_CURRICULUM, MSc_CLINICAL_PSYCH_CURRICULUM, MFA_VISUAL_ARTS_CURRICULUM, MSc_HEALTH_STUDIES_CURRICULUM, PHD_CS_CURRICULUM, PHD_EEE_CURRICULUM, PHD_MECH_CURRICULUM, PHD_INDUSTRIAL_CURRICULUM, PHD_CIVIL_CURRICULUM, PHD_BIOENG_CURRICULUM, PHD_MANAGEMENT_CURRICULUM, PHD_ECONOMICS_CURRICULUM, PHD_LAW_CURRICULUM, PHD_POLSCI_CURRICULUM, PHD_ENGLISH_CURRICULUM, PHD_PSYCHOLOGY_CURRICULUM, PHD_IS_CURRICULUM, PHD_MEDICAL_SCIENCES_CURRICULUM, PHD_FILM_CURRICULUM, PHD_GLOBAL_STUDIES_CURRICULUM, PHD_EDUCATION_CURRICULUM, MASTER_EDUCATIONAL_GUIDE, MASTER_SUBJECT_RESOURCES, getMasterEducationalGuide, getMasterSubjectResources, PHD_EDUCATIONAL_GUIDE, PHD_SUBJECT_RESOURCES, getPhdEducationalGuide, getPhdSubjectResources } from './data/curriculum.js';
 import { RESOURCE_URLS, BOOK_URLS } from './data/resources.js';
 import { t, getLang, setLang, toggleLang } from './data/translations.js';
+import { EXTRA_FACULTIES } from './data/extra-faculties.js';
 
 // ─── Faculty Registry ───────────────────────────────────────────────────────
 
@@ -23,7 +24,7 @@ const FACULTIES = [
     id: 'medicina',
     name: 'Medicine',
     icon: '⚕️',
-    university: 'University of Tuzla',
+    university: 'University of Sarajevo • University of Tuzla',
     country: 'Bosnia & Herzegovina',
     description: 'Faculty of Medicine — 6-year integrated master program covering preclinical and clinical medical sciences.',
     years: 6,
@@ -57,7 +58,7 @@ const FACULTIES = [
     id: 'pharmacy',
     name: 'Pharmacy',
     icon: '💊',
-    university: 'University of Sarajevo',
+    university: 'University of Sarajevo • University of Tuzla',
     country: 'Bosnia & Herzegovina',
     description: 'Faculty of Pharmacy — 5-year integrated master program (300 ECTS) in pharmaceutical sciences, drug development, and clinical pharmacy.',
     years: 5,
@@ -95,7 +96,7 @@ const FACULTIES = [
     id: 'sports-science',
     name: 'Sports Science',
     icon: '🏃',
-    university: 'University of Tuzla',
+    university: 'University of Sarajevo • University of Tuzla',
     country: 'Bosnia & Herzegovina',
     description: 'Faculty of Sports and Physical Education — 4-year program (240 ECTS) in sports science, kinesitherapy, and physical education.',
     years: 4,
@@ -1184,6 +1185,7 @@ const FACULTIES = [
     getResources: getPhdSubjectResources,
     ready: true,
   },
+  ...EXTRA_FACULTIES,
 ];
 
 // ─── State ──────────────────────────────────────────────────────────────────
