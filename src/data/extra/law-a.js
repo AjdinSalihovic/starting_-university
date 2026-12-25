@@ -44,8 +44,10 @@ export default [
     description: 'Faculty of Humanities and Social Sciences — 4-year programme (240 ECTS) in psychology, human development, research methods and applied practice.',
     prefix: 'psych',
     books: [
+      ['Introduction to Psychology', 'University of Minnesota Libraries', 2015, 'https://drive.google.com/file/d/1YQLAIgt-rQOCaybPhezgJmp-BFTlLdUp/view?usp=sharing', 'CC BY-NC-SA 4.0 — free to share with credit, not for sale'],
       ['Psychology', 'Myers and DeWall', 2021],
       ['Research Methods in Psychology', 'Morling', 2020],
+      ['Trauma and Stress in Children, Individuals, and Families', 'Laird, Guiney and Downs', 2023, 'https://drive.google.com/file/d/1hX7guy2-zs28dsqRoagbLy4uKCGEL4hg/view?usp=sharing', 'CC BY 4.0 — free to share with credit'],
       ['Social Psychology', 'Aronson and Aronson', 2018],
       ['Abnormal Psychology', 'Comer and Comer', 2021]
     ],

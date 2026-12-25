@@ -93,7 +93,9 @@ function buildResources(sub, def, seq) {
       const t = Array.isArray(b) ? b[0] : b;
       const a = Array.isArray(b) ? b[1] : 'Various authors';
       const yr = Array.isArray(b) ? (b[2] || 2021) : 2021;
-      books.push({ title: t, author: a, year: yr, description: `Core reference for ${sub.name}.`, sciHub: SCIHUB });
+      const url = Array.isArray(b) ? (b[3] || '') : '';
+      const licence = Array.isArray(b) ? (b[4] || '') : '';
+      books.push({ title: t, author: a, year: yr, url, licence, description: `Core reference for ${sub.name}.`, sciHub: SCIHUB });
     }
   }
   const websites = (def.websites || []).map(w => ({ name: w[0], url: w[1], description: w[2] }));

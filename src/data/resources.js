@@ -171,192 +171,192 @@ export const RESOURCE_URLS = {
 // ─── Book PDF URL Lookup ───────────────────────────────────────────────────
 // Maps textbook names to free PDF/download sources. Falls back to Sci-Hub.
 
-const LGENESIS = 'https://libgen.is/search.php?req=';
+const LGENESIS = 'https://libgen.com.de/search.php?mode=general&q=';
 const OPENSTAX = 'https://openstax.org/subjects';
 const NCBI_BOOKS = 'https://www.ncbi.nlm.nih.gov/books';
 
 export const BOOK_URLS = {
   // Anatomy
-  "Gray's Anatomy for Students (Drake, Gray)": "https://libgen.is/search.php?req=Gray%27s+Anatomy+for+Students+Drake",
-  "Gray's Anatomy (42nd Ed.)": "https://libgen.is/search.php?req=Gray%27s+Anatomy+42nd",
-  "Moore's Clinically Oriented Anatomy": "https://libgen.is/search.php?req=Moore%27s+Clinically+Oriented+Anatomy",
-  "Sobotta Atlas of Human Anatomy": "https://libgen.is/search.php?req=Sobotta+Atlas+Human+Anatomy",
-  "Netter's Atlas of Human Anatomy": "https://libgen.is/search.php?req=Netter%27s+Atlas+Human+Anatomy",
-  "Snell's Clinical Neuroanatomy": "https://libgen.is/search.php?req=Snell%27s+Clinical+Neuroanatomy",
-  "Rhoton's Cranial Anatomy": "https://libgen.is/search.php?req=Rhoton+Cranial+Anatomy",
+  "Gray's Anatomy for Students (Drake, Gray)": "https://libgen.com.de/search.php?mode=general&q=Gray%27s+Anatomy+for+Students+Drake",
+  "Gray's Anatomy (42nd Ed.)": "https://libgen.com.de/search.php?mode=general&q=Gray%27s+Anatomy+42nd",
+  "Moore's Clinically Oriented Anatomy": "https://libgen.com.de/search.php?mode=general&q=Moore%27s+Clinically+Oriented+Anatomy",
+  "Sobotta Atlas of Human Anatomy": "https://libgen.com.de/search.php?mode=general&q=Sobotta+Atlas+Human+Anatomy",
+  "Netter's Atlas of Human Anatomy": "https://libgen.com.de/search.php?mode=general&q=Netter%27s+Atlas+Human+Anatomy",
+  "Snell's Clinical Neuroanatomy": "https://libgen.com.de/search.php?mode=general&q=Snell%27s+Clinical+Neuroanatomy",
+  "Rhoton's Cranial Anatomy": "https://libgen.com.de/search.php?mode=general&q=Rhoton+Cranial+Anatomy",
 
   // Histology
-  "Ross & Pawlina — Histology: A Text and Atlas": "https://libgen.is/search.php?req=Ross+Pawlina+Histology+Text+Atlas",
-  "Junqueira's Basic Histology (L变迁)": "https://libgen.is/search.php?req=Junqueira+Basic+Histology",
-  "Wheater's Functional Histology": "https://libgen.is/search.php?req=Wheater+Functional+Histology",
+  "Ross & Pawlina — Histology: A Text and Atlas": "https://libgen.com.de/search.php?mode=general&q=Ross+Pawlina+Histology+Text+Atlas",
+  "Junqueira's Basic Histology (L变迁)": "https://libgen.com.de/search.php?mode=general&q=Junqueira+Basic+Histology",
+  "Wheater's Functional Histology": "https://libgen.com.de/search.php?mode=general&q=Wheater+Functional+Histology",
 
   // Chemistry / Biochemistry
-  "Lehninger Principles of Biochemistry": "https://libgen.is/search.php?req=Lehninger+Principles+Biochemistry",
-  "Lehninger Principles of Biochemistry (introductory chapters)": "https://libgen.is/search.php?req=Lehninger+Principles+Biochemistry",
-  "Stryer Biochemistry": "https://libgen.is/search.php?req=Stryer+Biochemistry",
-  "Marks' Basic Medical Biochemistry": "https://libgen.is/search.php?req=Marks+Basic+Medical+Biochemistry",
-  "Chang's Chemistry (medical applications chapters)": "https://libgen.is/search.php?req=Chang+Chemistry",
+  "Lehninger Principles of Biochemistry": "https://libgen.com.de/search.php?mode=general&q=Lehninger+Principles+Biochemistry",
+  "Lehninger Principles of Biochemistry (introductory chapters)": "https://libgen.com.de/search.php?mode=general&q=Lehninger+Principles+Biochemistry",
+  "Stryer Biochemistry": "https://libgen.com.de/search.php?mode=general&q=Stryer+Biochemistry",
+  "Marks' Basic Medical Biochemistry": "https://libgen.com.de/search.php?mode=general&q=Marks+Basic+Medical+Biochemistry",
+  "Chang's Chemistry (medical applications chapters)": "https://libgen.com.de/search.php?mode=general&q=Chang+Chemistry",
 
   // Physics
-  "Bushberg — The Essential Physics of Medical Imaging": "https://libgen.is/search.php?req=Bushberg+Essential+Physics+Medical+Imaging",
+  "Bushberg — The Essential Physics of Medical Imaging": "https://libgen.com.de/search.php?mode=general&q=Bushberg+Essential+Physics+Medical+Imaging",
 
   // Biology / Genetics
-  "Emery's Elements of Medical Genetics": "https://libgen.is/search.php?req=Emery+Elements+Medical+Genetics",
-  "Klug & Cummings — Concepts of Genetics": "https://libgen.is/search.php?req=Klug+Cummings+Concepts+Genetics",
-  "Thompson & Thompson Genetics in Medicine": "https://libgen.is/search.php?req=Thompson+Genetics+Medicine",
-  "Molecular Biology of the Cell (Alberts)": "https://libgen.is/search.php?req=Alberts+Molecular+Biology+Cell",
-  "Lodish Molecular Cell Biology": "https://libgen.is/search.php?req=Lodish+Molecular+Cell+Biology",
+  "Emery's Elements of Medical Genetics": "https://libgen.com.de/search.php?mode=general&q=Emery+Elements+Medical+Genetics",
+  "Klug & Cummings — Concepts of Genetics": "https://libgen.com.de/search.php?mode=general&q=Klug+Cummings+Concepts+Genetics",
+  "Thompson & Thompson Genetics in Medicine": "https://libgen.com.de/search.php?mode=general&q=Thompson+Genetics+Medicine",
+  "Molecular Biology of the Cell (Alberts)": "https://libgen.com.de/search.php?mode=general&q=Alberts+Molecular+Biology+Cell",
+  "Lodish Molecular Cell Biology": "https://libgen.com.de/search.php?mode=general&q=Lodish+Molecular+Cell+Biology",
 
   // Physiology
-  "Guyton and Hall — Textbook of Medical Physiology": "https://libgen.is/search.php?req=Guyton+Hall+Medical+Physiology",
-  "Ganong's Review of Medical Physiology": "https://libgen.is/search.php?req=Ganong+Review+Medical+Physiology",
-  "Boron & Boulpaep — Medical Physiology": "https://libgen.is/search.php?req=Boron+Boulpaep+Medical+Physiology",
-  "Vander's Renal Physiology (acid-base chapters)": "https://libgen.is/search.php?req=Vander+Renal+Physiology",
+  "Guyton and Hall — Textbook of Medical Physiology": "https://libgen.com.de/search.php?mode=general&q=Guyton+Hall+Medical+Physiology",
+  "Ganong's Review of Medical Physiology": "https://libgen.com.de/search.php?mode=general&q=Ganong+Review+Medical+Physiology",
+  "Boron & Boulpaep — Medical Physiology": "https://libgen.com.de/search.php?mode=general&q=Boron+Boulpaep+Medical+Physiology",
+  "Vander's Renal Physiology (acid-base chapters)": "https://libgen.com.de/search.php?mode=general&q=Vander+Renal+Physiology",
 
   // Microbiology
-  "Jawetz Medical Microbiology": "https://libgen.is/search.php?req=Jawetz+Medical+Microbiology",
-  "Murray's Medical Microbiology": "https://libgen.is/search.php?req=Murray+Medical+Microbiology",
-  "Mandell, Douglas, and Bennett's": "https://libgen.is/search.php?req=Mandell+Douglas+Bennett+Principles+Practice+Infectious",
+  "Jawetz Medical Microbiology": "https://libgen.com.de/search.php?mode=general&q=Jawetz+Medical+Microbiology",
+  "Murray's Medical Microbiology": "https://libgen.com.de/search.php?mode=general&q=Murray+Medical+Microbiology",
+  "Mandell, Douglas, and Bennett's": "https://libgen.com.de/search.php?mode=general&q=Mandell+Douglas+Bennett+Principles+Practice+Infectious",
 
   // Immunology
   "Janeway's Immunobiology": "https://www.ncbi.nlm.nih.gov/books/NBK10757/",
-  "Abbas Cellular and Molecular Immunology": "https://libgen.is/search.php?req=Abbas+Cellular+Molecular+Immunology",
-  "Roitt's Essential Immunology": "https://libgen.is/search.php?req=Roitt+Essential+Immunology",
+  "Abbas Cellular and Molecular Immunology": "https://libgen.com.de/search.php?mode=general&q=Abbas+Cellular+Molecular+Immunology",
+  "Roitt's Essential Immunology": "https://libgen.com.de/search.php?mode=general&q=Roitt+Essential+Immunology",
 
   // Embryology
-  "Langman's Medical Embryology": "https://libgen.is/search.php?req=Langman+Medical+Embryology",
+  "Langman's Medical Embryology": "https://libgen.com.de/search.php?mode=general&q=Langman+Medical+Embryology",
 
   // Psychology / Sociology
-  "Introduction to Medical Psychology (Straub)": "https://libgen.is/search.php?req=Straub+Medical+Psychology",
-  "Psychology and Medicine (Sobel)": "https://libgen.is/search.php?req=Sobel+Psychology+Medicine",
-  "Medical Sociology (Cockerham)": "https://libgen.is/search.php?req=Cockerham+Medical+Sociology",
+  "Introduction to Medical Psychology (Straub)": "https://libgen.com.de/search.php?mode=general&q=Straub+Medical+Psychology",
+  "Psychology and Medicine (Sobel)": "https://libgen.com.de/search.php?mode=general&q=Sobel+Psychology+Medicine",
+  "Medical Sociology (Cockerham)": "https://libgen.com.de/search.php?mode=general&q=Cockerham+Medical+Sociology",
 
   // Medical Terminology / Latin
-  "Medical Terminology for Health Professions": "https://libgen.is/search.php?req=Medical+Terminology+Health+Professions",
-  "Medical Latin (Oxford)": "https://libgen.is/search.php?req=Oxford+Medical+Latin",
-  "Dorland's Illustrated Medical Dictionary": "https://libgen.is/search.php?req=Dorland+Illustrated+Medical+Dictionary",
+  "Medical Terminology for Health Professions": "https://libgen.com.de/search.php?mode=general&q=Medical+Terminology+Health+Professions",
+  "Medical Latin (Oxford)": "https://libgen.com.de/search.php?mode=general&q=Oxford+Medical+Latin",
+  "Dorland's Illustrated Medical Dictionary": "https://libgen.com.de/search.php?mode=general&q=Dorland+Illustrated+Medical+Dictionary",
 
   // Pathology
-  "Robbins & Cotran — Pathologic Basis of Disease": "https://libgen.is/search.php?req=Robbins+Cotran+Pathologic+Basis+Disease",
-  "Robbins Basic Pathology": "https://libgen.is/search.php?req=Robbins+Basic+Pathology",
-  "Robbins Basic Pathology (micro sections)": "https://libgen.is/search.php?req=Robbins+Basic+Pathology",
-  "Kumar — Basic Pathology": "https://libgen.is/search.php?req=Kumar+Basic+Pathology",
+  "Robbins & Cotran — Pathologic Basis of Disease": "https://libgen.com.de/search.php?mode=general&q=Robbins+Cotran+Pathologic+Basis+Disease",
+  "Robbins Basic Pathology": "https://libgen.com.de/search.php?mode=general&q=Robbins+Basic+Pathology",
+  "Robbins Basic Pathology (micro sections)": "https://libgen.com.de/search.php?mode=general&q=Robbins+Basic+Pathology",
+  "Kumar — Basic Pathology": "https://libgen.com.de/search.php?mode=general&q=Kumar+Basic+Pathology",
 
   // Pathophysiology
-  "Costanzo — Pathophysiology": "https://libgen.is/search.php?req=Costanzo+Pathophysiology",
-  "Porth — Pathophysiology": "https://libgen.is/search.php?req=Porth+Pathophysiology",
+  "Costanzo — Pathophysiology": "https://libgen.com.de/search.php?mode=general&q=Costanzo+Pathophysiology",
+  "Porth — Pathophysiology": "https://libgen.com.de/search.php?mode=general&q=Porth+Pathophysiology",
 
   // Pharmacology
-  "Rang & Dale's Pharmacology": "https://libgen.is/search.php?req=Rang+Dale+Pharmacology",
-  "Katzung — Basic & Clinical Pharmacology": "https://libgen.is/search.php?req=Katzung+Basic+Clinical+Pharmacology",
-  "Goodman & Gilman's": "https://libgen.is/search.php?req=Goodman+Gilman+Pharmacological+Basis",
+  "Rang & Dale's Pharmacology": "https://libgen.com.de/search.php?mode=general&q=Rang+Dale+Pharmacology",
+  "Katzung — Basic & Clinical Pharmacology": "https://libgen.com.de/search.php?mode=general&q=Katzung+Basic+Clinical+Pharmacology",
+  "Goodman & Gilman's": "https://libgen.com.de/search.php?mode=general&q=Goodman+Gilman+Pharmacological+Basis",
 
   // Internal Medicine
-  "Harrison's Principles of Internal Medicine": "https://libgen.is/search.php?req=Harrisons+Principles+Internal+Medicine",
-  "Harrison's (ID chapters)": "https://libgen.is/search.php?req=Harrisons+Principles+Internal+Medicine",
-  "Davidson's Principles and Practice of Medicine": "https://libgen.is/search.php?req=Davidsons+Principles+Practice+Medicine",
-  "Oxford Handbook of Clinical Medicine": "https://libgen.is/search.php?req=Oxford+Handbook+Clinical+Medicine",
-  "MKSAP (Internal Medicine)": "https://libgen.is/search.php?req=MKSAP+Internal+Medicine",
-  "MacLeod's Clinical Examination": "https://libgen.is/search.php?req=MacLeod+Clinical+Examination",
-  "MacLeod's Clinical Examination (introduction)": "https://libgen.is/search.php?req=MacLeod+Clinical+Examination",
-  "Bates' Guide to Physical Examination": "https://libgen.is/search.php?req=Bates+Guide+Physical+Examination",
-  "Bates' Guide (primary care chapters)": "https://libgen.is/search.php?req=Bates+Guide+Physical+Examination",
-  "Bates' Guide to Physical Examination (communication chapters)": "https://libgen.is/search.php?req=Bates+Guide+Physical+Examination",
-  "DeGowin's Diagnostic Examination": "https://libgen.is/search.php?req=DeGowin+Diagnostic+Examination",
-  "Oxford Textbook of Medicine": "https://libgen.is/search.php?req=Oxford+Textbook+Medicine",
+  "Harrison's Principles of Internal Medicine": "https://libgen.com.de/search.php?mode=general&q=Harrisons+Principles+Internal+Medicine",
+  "Harrison's (ID chapters)": "https://libgen.com.de/search.php?mode=general&q=Harrisons+Principles+Internal+Medicine",
+  "Davidson's Principles and Practice of Medicine": "https://libgen.com.de/search.php?mode=general&q=Davidsons+Principles+Practice+Medicine",
+  "Oxford Handbook of Clinical Medicine": "https://libgen.com.de/search.php?mode=general&q=Oxford+Handbook+Clinical+Medicine",
+  "MKSAP (Internal Medicine)": "https://libgen.com.de/search.php?mode=general&q=MKSAP+Internal+Medicine",
+  "MacLeod's Clinical Examination": "https://libgen.com.de/search.php?mode=general&q=MacLeod+Clinical+Examination",
+  "MacLeod's Clinical Examination (introduction)": "https://libgen.com.de/search.php?mode=general&q=MacLeod+Clinical+Examination",
+  "Bates' Guide to Physical Examination": "https://libgen.com.de/search.php?mode=general&q=Bates+Guide+Physical+Examination",
+  "Bates' Guide (primary care chapters)": "https://libgen.com.de/search.php?mode=general&q=Bates+Guide+Physical+Examination",
+  "Bates' Guide to Physical Examination (communication chapters)": "https://libgen.com.de/search.php?mode=general&q=Bates+Guide+Physical+Examination",
+  "DeGowin's Diagnostic Examination": "https://libgen.com.de/search.php?mode=general&q=DeGowin+Diagnostic+Examination",
+  "Oxford Textbook of Medicine": "https://libgen.com.de/search.php?mode=general&q=Oxford+Textbook+Medicine",
 
   // Surgery
-  "Bailey & Love's Short Practice of Surgery": "https://libgen.is/search.php?req=Bailey+Love+Short+Practice+Surgery",
-  "Sabiston Textbook of Surgery": "https://libgen.is/search.php?req=Sabiston+Textbook+Surgery",
-  "Schwartz's Principles of Surgery": "https://libgen.is/search.php?req=Schwartz+Principles+Surgery",
-  "ATLS Manual": "https://libgen.is/search.php?req=ATLS+Advanced+Trauma+Life+Support",
-  "Oxford Handbook of Clinical Surgery": "https://libgen.is/search.php?req=Oxford+Handbook+Clinical+Surgery",
-  "Orthopaedics (Bohler)": "https://libgen.is/search.php?req=Bohler+Orthopaedics",
+  "Bailey & Love's Short Practice of Surgery": "https://libgen.com.de/search.php?mode=general&q=Bailey+Love+Short+Practice+Surgery",
+  "Sabiston Textbook of Surgery": "https://libgen.com.de/search.php?mode=general&q=Sabiston+Textbook+Surgery",
+  "Schwartz's Principles of Surgery": "https://libgen.com.de/search.php?mode=general&q=Schwartz+Principles+Surgery",
+  "ATLS Manual": "https://libgen.com.de/search.php?mode=general&q=ATLS+Advanced+Trauma+Life+Support",
+  "Oxford Handbook of Clinical Surgery": "https://libgen.com.de/search.php?mode=general&q=Oxford+Handbook+Clinical+Surgery",
+  "Orthopaedics (Bohler)": "https://libgen.com.de/search.php?mode=general&q=Bohler+Orthopaedics",
 
   // Neurology
-  "Bradley's Neurology in Clinical Practice": "https://libgen.is/search.php?req=Bradley+Neurology+Clinical+Practice",
-  "Oxford Textbook of Neurology": "https://libgen.is/search.php?req=Oxford+Textbook+Neurology",
-  "DeJong's The Neurologic Examination": "https://libgen.is/search.php?req=DeJong+Neurologic+Examination",
-  "Rosenberg's Molecular and Genetic Basis of Neurological and Behavioral Disease": "https://libgen.is/search.php?req=Rosenberg+Molecular+Genetic+Neurological",
-  "Neurological Surgery (Youmans)": "https://libgen.is/search.php?req=Youmans+Neurological+Surgery",
+  "Bradley's Neurology in Clinical Practice": "https://libgen.com.de/search.php?mode=general&q=Bradley+Neurology+Clinical+Practice",
+  "Oxford Textbook of Neurology": "https://libgen.com.de/search.php?mode=general&q=Oxford+Textbook+Neurology",
+  "DeJong's The Neurologic Examination": "https://libgen.com.de/search.php?mode=general&q=DeJong+Neurologic+Examination",
+  "Rosenberg's Molecular and Genetic Basis of Neurological and Behavioral Disease": "https://libgen.com.de/search.php?mode=general&q=Rosenberg+Molecular+Genetic+Neurological",
+  "Neurological Surgery (Youmans)": "https://libgen.com.de/search.php?mode=general&q=Youmans+Neurological+Surgery",
 
   // Pediatrics
-  "Nelson Textbook of Pediatrics": "https://libgen.is/search.php?req=Nelson+Textbook+Pediatrics",
-  "Kliegman Nelson": "https://libgen.is/search.php?req=Nelson+Textbook+Pediatrics",
+  "Nelson Textbook of Pediatrics": "https://libgen.com.de/search.php?mode=general&q=Nelson+Textbook+Pediatrics",
+  "Kliegman Nelson": "https://libgen.com.de/search.php?mode=general&q=Nelson+Textbook+Pediatrics",
   "HealthyChildren.org (AAP)": "https://www.healthychildren.org",
 
   // OB/GYN
-  "Williams Obstetrics": "https://libgen.is/search.php?req=Williams+Obstetrics",
-  "Berek & Novak's Gynecology": "https://libgen.is/search.php?req=Berek+Novak+Gynecology",
-  "Oxford Handbook of Obstetrics and Gynaecology": "https://libgen.is/search.php?req=Oxford+Handbook+Obstetrics+Gynaecology",
+  "Williams Obstetrics": "https://libgen.com.de/search.php?mode=general&q=Williams+Obstetrics",
+  "Berek & Novak's Gynecology": "https://libgen.com.de/search.php?mode=general&q=Berek+Novak+Gynecology",
+  "Oxford Handbook of Obstetrics and Gynaecology": "https://libgen.com.de/search.php?mode=general&q=Oxford+Handbook+Obstetrics+Gynaecology",
 
   // Psychiatry
-  "Kaplan & Sadock's Synopsis of Psychiatry": "https://libgen.is/search.php?req=Kaplan+Sadock+Synopsis+Psychiatry",
-  "Oxford Handbook of Psychiatry": "https://libgen.is/search.php?req=Oxford+Handbook+Psychiatry",
-  "Kaufman's Clinical Neurology for Psychiatrists": "https://libgen.is/search.php?req=Kaufman+Clinical+Neurology+Psychiatrists",
+  "Kaplan & Sadock's Synopsis of Psychiatry": "https://libgen.com.de/search.php?mode=general&q=Kaplan+Sadock+Synopsis+Psychiatry",
+  "Oxford Handbook of Psychiatry": "https://libgen.com.de/search.php?mode=general&q=Oxford+Handbook+Psychiatry",
+  "Kaufman's Clinical Neurology for Psychiatrists": "https://libgen.com.de/search.php?mode=general&q=Kaufman+Clinical+Neurology+Psychiatrists",
 
   // Ophthalmology
-  "Kanski's Clinical Ophthalmology": "https://libgen.is/search.php?req=Kanski+Clinical+Ophthalmology",
-  "Oxford Handbook of Ophthalmology": "https://libgen.is/search.php?req=Oxford+Handbook+Ophthalmology",
+  "Kanski's Clinical Ophthalmology": "https://libgen.com.de/search.php?mode=general&q=Kanski+Clinical+Ophthalmology",
+  "Oxford Handbook of Ophthalmology": "https://libgen.com.de/search.php?mode=general&q=Oxford+Handbook+Ophthalmology",
 
   // Dermatology
-  "Fitzpatrick's Dermatology": "https://libgen.is/search.php?req=Fitzpatrick+Dermatology",
-  "Rook's Textbook of Dermatology": "https://libgen.is/search.php?req=Rook+Textbook+Dermatology",
+  "Fitzpatrick's Dermatology": "https://libgen.com.de/search.php?mode=general&q=Fitzpatrick+Dermatology",
+  "Rook's Textbook of Dermatology": "https://libgen.com.de/search.php?mode=general&q=Rook+Textbook+Dermatology",
 
   // Radiology
-  "Fundamentals of Diagnostic Radiology (Brant)": "https://libgen.is/search.php?req=Brant+Fundamentals+Diagnostic+Radiology",
-  "Defined: Learning Radiology (Herring)": "https://libgen.is/search.php?req=Herring+Learning+Radiology",
-  "Grainger & Allison's Diagnostic Radiology": "https://libgen.is/search.php?req=Grainger+Allison+Diagnostic+Radiology",
-  "Hall & Giaccia — Radiobiology for the Radiologist": "https://libgen.is/search.php?req=Hall+Giaccia+Radiobiology+Radiologist",
+  "Fundamentals of Diagnostic Radiology (Brant)": "https://libgen.com.de/search.php?mode=general&q=Brant+Fundamentals+Diagnostic+Radiology",
+  "Defined: Learning Radiology (Herring)": "https://libgen.com.de/search.php?mode=general&q=Herring+Learning+Radiology",
+  "Grainger & Allison's Diagnostic Radiology": "https://libgen.com.de/search.php?mode=general&q=Grainger+Allison+Diagnostic+Radiology",
+  "Hall & Giaccia — Radiobiology for the Radiologist": "https://libgen.com.de/search.php?mode=general&q=Hall+Giaccia+Radiobiology+Radiologist",
 
   // Emergency Medicine
-  "Tintinalli's Emergency Medicine": "https://libgen.is/search.php?req=Tintinalli+Emergency+Medicine",
-  "Rosen's Emergency Medicine": "https://libgen.is/search.php?req=Rosen+Emergency+Medicine",
+  "Tintinalli's Emergency Medicine": "https://libgen.com.de/search.php?mode=general&q=Tintinalli+Emergency+Medicine",
+  "Rosen's Emergency Medicine": "https://libgen.com.de/search.php?mode=general&q=Rosen+Emergency+Medicine",
 
   // Infectious Diseases
-  "Oxford Handbook of Infectious Diseases": "https://libgen.is/search.php?req=Oxford+Handbook+Infectious+Diseases",
+  "Oxford Handbook of Infectious Diseases": "https://libgen.com.de/search.php?mode=general&q=Oxford+Handbook+Infectious+Diseases",
 
   // ENT
-  "Scott-Brown's Otorhinolaryngology": "https://libgen.is/search.php?req=Scott-Brown+Otorhinolaryngology",
-  "Oxford Handbook of ENT": "https://libgen.is/search.php?req=Oxford+Handbook+ENT",
+  "Scott-Brown's Otorhinolaryngology": "https://libgen.com.de/search.php?mode=general&q=Scott-Brown+Otorhinolaryngology",
+  "Oxford Handbook of ENT": "https://libgen.com.de/search.php?mode=general&q=Oxford+Handbook+ENT",
 
   // Oncology
-  "DeVita, Hellman, and Rosenberg's Cancer": "https://libgen.is/search.php?req=DeVita+Hellman+Rosenberg+Cancer",
-  "Oxford Handbook of Oncology": "https://libgen.is/search.php?req=Oxford+Handbook+Oncology",
+  "DeVita, Hellman, and Rosenberg's Cancer": "https://libgen.com.de/search.php?mode=general&q=DeVita+Hellman+Rosenberg+Cancer",
+  "Oxford Handbook of Oncology": "https://libgen.com.de/search.php?mode=general&q=Oxford+Handbook+Oncology",
 
   // Forensic Medicine
-  "DiMaio & DiMaio — Forensic Pathology": "https://libgen.is/search.php?req=DiMaio+Forensic+Pathology",
-  "Knight's Forensic Medicine": "https://libgen.is/search.php?req=Knight+Forensic+Medicine",
-  "Oxford Handbook of Forensic Medicine": "https://libgen.is/search.php?req=Oxford+Handbook+Forensic+Medicine",
+  "DiMaio & DiMaio — Forensic Pathology": "https://libgen.com.de/search.php?mode=general&q=DiMaio+Forensic+Pathology",
+  "Knight's Forensic Medicine": "https://libgen.com.de/search.php?mode=general&q=Knight+Forensic+Medicine",
+  "Oxford Handbook of Forensic Medicine": "https://libgen.com.de/search.php?mode=general&q=Oxford+Handbook+Forensic+Medicine",
 
   // Public Health
-  "Last — Maxcy-Rosenau-Last Public Health": "https://libgen.is/search.php?req=Maxcy+Rosenau+Public+Health",
-  "Oxford Textbook of Public Health": "https://libgen.is/search.php?req=Oxford+Textbook+Public+Health",
-  "Gordis Epidemiology": "https://libgen.is/search.php?req=Gordis+Epidemiology",
-  "Gordis — Epidemiology": "https://libgen.is/search.php?req=Gordis+Epidemiology",
-  "Rosner — Fundamentals of Biostatistics": "https://libgen.is/search.php?req=Rosner+Fundamentals+Biostatistics",
-  "Evidence-Based Medicine (Sackett)": "https://libgen.is/search.php?req=Sackett+Evidence+Based+Medicine",
-  "How to Read a Paper (Greenhalgh)": "https://libgen.is/search.php?req=Greenhalgh+How+Read+Paper",
+  "Last — Maxcy-Rosenau-Last Public Health": "https://libgen.com.de/search.php?mode=general&q=Maxcy+Rosenau+Public+Health",
+  "Oxford Textbook of Public Health": "https://libgen.com.de/search.php?mode=general&q=Oxford+Textbook+Public+Health",
+  "Gordis Epidemiology": "https://libgen.com.de/search.php?mode=general&q=Gordis+Epidemiology",
+  "Gordis — Epidemiology": "https://libgen.com.de/search.php?mode=general&q=Gordis+Epidemiology",
+  "Rosner — Fundamentals of Biostatistics": "https://libgen.com.de/search.php?mode=general&q=Rosner+Fundamentals+Biostatistics",
+  "Evidence-Based Medicine (Sackett)": "https://libgen.com.de/search.php?mode=general&q=Sackett+Evidence+Based+Medicine",
+  "How to Read a Paper (Greenhalgh)": "https://libgen.com.de/search.php?mode=general&q=Greenhalgh+How+Read+Paper",
 
   // Ethics
-  "Beauchamp & Childress — Principles of Biomedical Ethics": "https://libgen.is/search.php?req=Beauchamp+Childress+Principles+Biomedical+Ethics",
-  "Medical Ethics (Beauchamp & Childress)": "https://libgen.is/search.php?req=Beauchamp+Childress+Principles+Biomedical+Ethics",
-  "Medical Ethics (Macer)": "https://libgen.is/search.php?req=Macer+Medical+Ethics",
-  "The Social Medicine Reader": "https://libgen.is/search.php?req=Social+Medicine+Reader",
+  "Beauchamp & Childress — Principles of Biomedical Ethics": "https://libgen.com.de/search.php?mode=general&q=Beauchamp+Childress+Principles+Biomedical+Ethics",
+  "Medical Ethics (Beauchamp & Childress)": "https://libgen.com.de/search.php?mode=general&q=Beauchamp+Childress+Principles+Biomedical+Ethics",
+  "Medical Ethics (Macer)": "https://libgen.com.de/search.php?mode=general&q=Macer+Medical+Ethics",
+  "The Social Medicine Reader": "https://libgen.com.de/search.php?mode=general&q=Social+Medicine+Reader",
 
   // Family Medicine
-  "Textbook of Family Medicine (McWhinney)": "https://libgen.is/search.php?req=McWhinney+Textbook+Family+Medicine",
-  "Oxford Handbook of General Practice": "https://libgen.is/search.php?req=Oxford+Handbook+General+Practice",
+  "Textbook of Family Medicine (McWhinney)": "https://libgen.com.de/search.php?mode=general&q=McWhinney+Textbook+Family+Medicine",
+  "Oxford Handbook of General Practice": "https://libgen.com.de/search.php?mode=general&q=Oxford+Handbook+General+Practice",
 
   // Research Methods
-  "The Elements of Research in Medicine": "https://libgen.is/search.php?req=Elements+Research+Medicine",
-  "Research Methods in Medicine": "https://libgen.is/search.php?req=Research+Methods+Medicine",
+  "The Elements of Research in Medicine": "https://libgen.com.de/search.php?mode=general&q=Elements+Research+Medicine",
+  "Research Methods in Medicine": "https://libgen.com.de/search.php?mode=general&q=Research+Methods+Medicine",
 
   // Guides
-  "The Junior Doctor's Survival Guide": "https://libgen.is/search.php?req=Junior+Doctor+Survival+Guide",
-  "The Medical Interview (Silverman)": "https://libgen.is/search.php?req=Silverman+Medical+Interview",
-  "Oxford Handbook Collection": "https://libgen.is/search.php?req=Oxford+Handbook+Clinical+Medicine",
-  "Oxford Handbook for the Foundation Programme": "https://libgen.is/search.php?req=Oxford+Handbook+Foundation+Programme",
+  "The Junior Doctor's Survival Guide": "https://libgen.com.de/search.php?mode=general&q=Junior+Doctor+Survival+Guide",
+  "The Medical Interview (Silverman)": "https://libgen.com.de/search.php?mode=general&q=Silverman+Medical+Interview",
+  "Oxford Handbook Collection": "https://libgen.com.de/search.php?mode=general&q=Oxford+Handbook+Clinical+Medicine",
+  "Oxford Handbook for the Foundation Programme": "https://libgen.com.de/search.php?mode=general&q=Oxford+Handbook+Foundation+Programme",
 
   // Past exams
   "Past exam papers (available from faculty)": "#",
@@ -1034,10 +1034,10 @@ export const LEARNING_PLATFORMS = [
     free: true,
     subjects: "All",
   },
-  {
+    {
     name: "Library Genesis (Libgen)",
-    url: "https://libgen.rs",
-    description: "Free access to textbooks, papers, and academic books. Use as backup when Sci-Hub doesn't have what you need.",
+    url: "https://libgen.com.de/",
+    description: "Search and access textbooks, papers, and academic books. Useful when you need a specific book quickly.",
     free: true,
     subjects: "All",
   },
@@ -1103,6 +1103,7 @@ export const LEARNING_PLATFORMS = [
 
 export const QUICK_LINKS = [
   { name: "Sci-Hub", url: "https://sci-hub.su", icon: "📚", description: "Free access to any academic book or paper" },
+  { name: "Libgen", url: "https://libgen.com.de/", icon: "📘", description: "Search and find books and textbooks" },
   { name: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov", icon: "🔬", description: "Search biomedical literature" },
   { name: "Google Scholar", url: "https://scholar.google.com", icon: "🎓", description: "Search academic papers" },
   { name: "NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books", icon: "📖", description: "Free online textbooks" },

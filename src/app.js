@@ -3,7 +3,7 @@
 // ═══════════════════════════════════════════════════════════════════════════════
 
 import { CURRICULUM, DISEASE_INDEX, GLOSSARY, STUDY_METHODOLOGY, ONLINE_RESOURCES, SUBJECT_RESOURCES, LEARNING_PLATFORMS, QUICK_LINKS, EDUCATIONAL_GUIDE, getEducationalGuide, searchData, IT_CURRICULUM, IT_SUBJECT_RESOURCES, IT_EDUCATIONAL_GUIDE, getITEducationalGuide, getITSubjectResources, LAW_CURRICULUM, LAW_SUBJECT_RESOURCES, LAW_EDUCATIONAL_GUIDE, getLawEducationalGuide, getLawSubjectResources, BIOENG_CURRICULUM, BIOENG_SUBJECT_RESOURCES, BIOENG_EDUCATIONAL_GUIDE, getBioengEducationalGuide, getBioengSubjectResources, EE_CURRICULUM, EE_SUBJECT_RESOURCES, EE_EDUCATIONAL_GUIDE, getEEEducationalGuide, getEESubjectResources, PHARMACY_CURRICULUM, PHARMACY_SUBJECT_RESOURCES, PHARMACY_EDUCATIONAL_GUIDE, getPharmacyEducationalGuide, getPharmacySubjectResources, DENTISTRY_CURRICULUM, DENTISTRY_SUBJECT_RESOURCES, DENTISTRY_EDUCATIONAL_GUIDE, getDentistryEducationalGuide, getDentistrySubjectResources, FOOD_TECH_CURRICULUM, FOOD_TECH_SUBJECT_RESOURCES, FOOD_TECH_EDUCATIONAL_GUIDE, getFoodTechEducationalGuide, getFoodTechSubjectResources, SPORTS_SCIENCE_CURRICULUM, SPORTS_SCIENCE_SUBJECT_RESOURCES, SPORTS_SCIENCE_EDUCATIONAL_GUIDE, getSportsScienceEducationalGuide, getSportsScienceSubjectResources, MECH_CURRICULUM, MECH_SUBJECT_RESOURCES, MECH_EDUCATIONAL_GUIDE, getMechEducationalGuide, getMechSubjectResources, ARCH_CURRICULUM, ARCH_SUBJECT_RESOURCES, ARCH_EDUCATIONAL_GUIDE, getArchEducationalGuide, getArchSubjectResources, MINING_CURRICULUM, MINING_SUBJECT_RESOURCES, MINING_EDUCATIONAL_GUIDE, getMiningEducationalGuide, getMiningSubjectResources, ECONOMICS_CURRICULUM, ECONOMICS_SUBJECT_RESOURCES, ECONOMICS_EDUCATIONAL_GUIDE, getEconomicsEducationalGuide, getEconomicsSubjectResources, PHILOSOPHY_CURRICULUM, PHILOSOPHY_SUBJECT_RESOURCES, PHILOSOPHY_EDUCATIONAL_GUIDE, getPhilosophyEducationalGuide, getPhilosophySubjectResources, EDUCATION_CURRICULUM, EDUCATION_SUBJECT_RESOURCES, EDUCATION_EDUCATIONAL_GUIDE, getEducationEducationalGuide, getEducationSubjectResources, FORESTRY_CURRICULUM, FORESTRY_SUBJECT_RESOURCES, FORESTRY_EDUCATIONAL_GUIDE, getForestryEducationalGuide, getForestrySubjectResources, GRAPHIC_DESIGN_CURRICULUM, GRAPHIC_DESIGN_SUBJECT_RESOURCES, GRAPHIC_DESIGN_EDUCATIONAL_GUIDE, getGraphicDesignEducationalGuide, getGraphicDesignSubjectResources, MSc_CS_CURRICULUM, MSc_SE_CURRICULUM, MSc_AI_CURRICULUM, MSc_IS_CURRICULUM, MSc_EEE_CURRICULUM, MSc_MECH_CURRICULUM, MSc_ARCH_CURRICULUM, MSc_INDUSTRIAL_CURRICULUM, MSc_AUTOMATION_ROBOTICS_CURRICULUM, MSc_TELECOM_CURRICULUM, MSc_BIOENG_CURRICULUM, MSc_COMP_BIO_CURRICULUM, MSc_ENERGY_CURRICULUM, LLM_INTL_LAW_CURRICULUM, MSc_LAW_PRIVATE_CURRICULUM, MSc_LAW_PUBLIC_CURRICULUM, MBA_CURRICULUM, MSc_INTL_BUSINESS_CURRICULUM, MSc_ECONOMICS_CURRICULUM, MSc_FINANCE_BANKING_CURRICULUM, MA_POLSCI_IR_CURRICULUM, MA_DIPLOMACY_CURRICULUM, MA_CONFLICT_RECONCILIATION_CURRICULUM, MA_ENGLISH_CURRICULUM, MSc_CLINICAL_PSYCH_CURRICULUM, MFA_VISUAL_ARTS_CURRICULUM, MSc_HEALTH_STUDIES_CURRICULUM, PHD_CS_CURRICULUM, PHD_EEE_CURRICULUM, PHD_MECH_CURRICULUM, PHD_INDUSTRIAL_CURRICULUM, PHD_CIVIL_CURRICULUM, PHD_BIOENG_CURRICULUM, PHD_MANAGEMENT_CURRICULUM, PHD_ECONOMICS_CURRICULUM, PHD_LAW_CURRICULUM, PHD_POLSCI_CURRICULUM, PHD_ENGLISH_CURRICULUM, PHD_PSYCHOLOGY_CURRICULUM, PHD_IS_CURRICULUM, PHD_MEDICAL_SCIENCES_CURRICULUM, PHD_FILM_CURRICULUM, PHD_GLOBAL_STUDIES_CURRICULUM, PHD_EDUCATION_CURRICULUM, MASTER_EDUCATIONAL_GUIDE, MASTER_SUBJECT_RESOURCES, getMasterEducationalGuide, getMasterSubjectResources, PHD_EDUCATIONAL_GUIDE, PHD_SUBJECT_RESOURCES, getPhdEducationalGuide, getPhdSubjectResources } from './data/curriculum.js';
-import { RESOURCE_URLS, BOOK_URLS } from './data/resources.js';
+import { RESOURCE_URLS } from './data/resources.js';
 import { t, getLang, setLang, toggleLang } from './data/translations.js';
 import { EXTRA_FACULTIES } from './data/extra-faculties.js';
 
@@ -1849,19 +1849,17 @@ function openSubject(subject, fromRoute = false) {
     </div>
   `;
 
-  // Textbooks — with Sci-Hub links
+  // Textbooks — links open a book search (Google Books) and Open Library
   if (subject.keyTextbooks && subject.keyTextbooks.length) {
-    const res = getSubjectResources(subject.id);
-    const sciHubBooks = res && res.books ? res.books : [];
     side.innerHTML += `
       <div class="sidebar-card">
         <h4>📚 ${t('keyTextbooks')}</h4>
         <ul class="textbook-list">
           ${subject.keyTextbooks.map(tb => {
-            const matchedBook = sciHubBooks.find(b => tb.toLowerCase().includes(b.title.toLowerCase().split(' ')[0]));
-            const finalUrl = BOOK_URLS[tb] || (matchedBook ? matchedBook.sciHub : `https://sci-hub.su/${encodeURIComponent(tb)}`);
-            const sciHubUrl = `https://sci-hub.su/${encodeURIComponent(tb)}`;
-            return `<li><a href="${finalUrl}" target="_blank" class="textbook-link">${tb}</a> <a href="${sciHubUrl}" target="_blank" class="sci-hub-mini" title="${t('findFree')}">📚</a></li>`;
+            const googleUrl = bookSearchUrl(tb, '', 'google');
+            const olUrl = bookSearchUrl(tb, '', 'openlibrary');
+            const libgenUrl = bookSearchUrl(tb, '', 'libgen');
+            return `<li><a href="${googleUrl}" target="_blank" rel="noopener" class="textbook-link">${tb}</a> <a href="${olUrl}" target="_blank" rel="noopener" class="sci-hub-mini" title="Search on Open Library">🏛</a> <a href="${libgenUrl}" target="_blank" rel="noopener" class="sci-hub-mini" title="Search on Libgen">📘</a></li>`;
           }).join('')}
         </ul>
       </div>
@@ -1927,7 +1925,7 @@ function openSubject(subject, fromRoute = false) {
   if (subject.relatedSubjects && subject.relatedSubjects.length) {
     const related = subject.relatedSubjects.map(rid => {
       for (let y = 1; y <= getMaxYear(); y++) {
-        const found = CURRICUM[y]?.subjects.find(s => s.id === rid);
+        const found = getCurriculum()[y]?.subjects.find(s => s.id === rid);
         if (found) return { name: found.name, id: found.id, year: y };
       }
       return null;
@@ -1970,8 +1968,7 @@ function openSubject(subject, fromRoute = false) {
             <div class="lib-book-author">${b.author}, ${b.year}</div>
             <div class="lib-book-desc">${b.description || ''}</div>
             <div class="lib-book-links">
-              ${b.sciHub ? `<a href="${b.sciHub}" target="_blank" class="link-btn sci-hub">📚 ${t('sciHubFree')}</a>` : ''}
-              ${b.free ? `<span class="tag-free">${b.free}</span>` : ''}
+              ${bookLinksHTML(b)}
             </div>
           </div>
         `;
@@ -1980,9 +1977,10 @@ function openSubject(subject, fromRoute = false) {
     }
 
     // Free courses
-    if (res.freeCourses && res.freeCourses.length) {
+    const courses = res.freeCourses || res.courses || [];
+    if (courses.length) {
       libHTML += `<div class="lib-subsection"><h4>🎓 ${t('freeCourses')}</h4><div class="lib-resource-cards">`;
-      for (const c of res.freeCourses) {
+      for (const c of courses) {
         libHTML += `
           <a href="${c.url}" target="_blank" class="lib-resource-card">
             <div class="lib-res-name">${c.name}</div>
@@ -2000,7 +1998,7 @@ function openSubject(subject, fromRoute = false) {
       for (const y of res.youtube) {
         libHTML += `
           <a href="${y.url}" target="_blank" class="lib-resource-card">
-            <div class="lib-res-name">${y.name}</div>
+            <div class="lib-res-name">${y.name || y.channel || 'Channel'}</div>
             <div class="lib-res-desc">${y.description || ''}</div>
           </a>
         `;
@@ -2014,7 +2012,7 @@ function openSubject(subject, fromRoute = false) {
       for (const w of res.websites) {
         libHTML += `
           <a href="${w.url}" target="_blank" class="lib-resource-card">
-            <div class="lib-res-name">${w.name}</div>
+            <div class="lib-res-name">${w.name || w.title || 'Website'}</div>
             <div class="lib-res-desc">${w.description || ''}</div>
           </a>
         `;
@@ -2128,23 +2126,88 @@ function setupNavigation() {
   const libBtn = $('#nav-library');
   if (libBtn) libBtn.addEventListener('click', openLibrary);
   const libBack = $('#lib-back');
-  if (libBack) libBack.addEventListener('click', () => navigateToYear(currentYear));
+  if (libBack) libBack.addEventListener('click', () => { if (currentFaculty) navigateToYear(currentYear); else goHome(); });
 }
 
 // ─── Library View ──────────────────────────────────────────────────────────
 
 let libraryTab = 'platforms';
 let librarySearch = '';
-let libFilters = { years: [], types: [], freeOnly: false, subjects: [] };
+let libFilters = { years: [], freeOnly: false, subject: '' };
+let libFacultyId = null;
+let libChooserSearch = '';
+
+const LIB_DEFAULT_FILTERS = () => ({ years: [], freeOnly: false, subject: '' });
+
+const escHtml = (s) => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Books are not on Sci-Hub (that service only covers papers), so link to book search engines.
+function bookSearchUrl(title, author, source) {
+  const q = encodeURIComponent(`${title || ''} ${author || ''}`.trim()).replace(/%20/g, '+');
+  if (source === 'openlibrary') return `https://openlibrary.org/search?q=${q}`;
+  if (source === 'libgen') return `https://libgen.com.de/search.php?mode=general&q=${q}`;
+  return `https://www.google.com/search?tbm=bks&q=${q}`;
+}
+
+function bookLinksHTML(b) {
+  const pdf = b.url ? ` <a href="${escHtml(b.url)}" target="_blank" rel="noopener" class="link-btn pdf-btn" title="${escHtml(b.licence || 'Open licence PDF')}">📄 Read PDF</a>` : '';
+  const note = b.url && b.licence ? `<div class="lib-book-licence">${escHtml(b.licence)}</div>` : '';
+  return `<a href="${bookSearchUrl(b.title, b.author, 'google')}" target="_blank" rel="noopener" class="link-btn book-google">📖 Google Books</a> <a href="${bookSearchUrl(b.title, b.author, 'openlibrary')}" target="_blank" rel="noopener" class="link-btn book-ol">🏛 Open Library</a> <a href="${bookSearchUrl(b.title, b.author, 'libgen')}" target="_blank" rel="noopener" class="link-btn book-libgen">📘 Libgen</a>${pdf}${note}`;
+}
+
+function getFacultySubjects(faculty) {
+  const list = [];
+  if (!faculty || !faculty.curriculum) return list;
+  const maxY = Math.max(...Object.keys(faculty.curriculum).map(Number));
+  for (let y = 1; y <= maxY; y++) {
+    for (const s of faculty.curriculum[y].subjects) list.push({ id: s.id, name: s.name, year: y, color: s.color });
+  }
+  return list;
+}
+
+function renderLibraryHeader() {
+  const h2 = document.querySelector('.lib-header h2');
+  const p = document.querySelector('.lib-header p');
+  if (h2 && p) {
+    if (currentFaculty) {
+      h2.textContent = `📚 ${currentFaculty.name} — Library`;
+      p.textContent = `Only resources for ${currentFaculty.name}. ${currentFaculty.years} years • ${currentFaculty.subjectCount} subjects • inspired by ${currentFaculty.university}.`;
+    } else {
+      h2.textContent = '📚 Learning Library';
+      p.textContent = 'Each faculty has its own separate library. Choose a faculty to open its library and see resources for its subjects only.';
+    }
+  }
+  const backLabel = document.querySelector('#lib-back span[data-i18n="backTo"]');
+  if (backLabel) backLabel.textContent = currentFaculty ? 'Back to Year' : 'Home';
+}
 
 function renderLibrary() {
   const el = $('#library-content');
   if (!el) return;
 
-  // Get all subject names for filter — use all faculties if on landing page
-  const allSubjects = isLandingPage()
-    ? getAllFacultySubjects().map(s => ({ id: s.id, name: s.name, year: s.year, color: s.facultyColor, faculty: s.facultyName }))
-    : (() => { const a = []; for (let y = 1; y <= getMaxYear(); y++) { for (const s of getCurriculum()[y].subjects) a.push({ id: s.id, name: s.name, year: y, color: s.color }); } return a; })();
+  if (!currentFaculty) {
+    renderLibraryHeader();
+    renderLibraryChooser(el);
+    return;
+  }
+
+  // Separate filter state for each faculty library.
+  if (libFacultyId !== currentFaculty.id) {
+    libFacultyId = currentFaculty.id;
+    librarySearch = '';
+    libFilters = LIB_DEFAULT_FILTERS();
+  }
+
+  renderLibraryHeader();
+  const faculty = currentFaculty;
+  const allSubjects = getFacultySubjects(faculty);
+  const isPlatforms = libraryTab === 'platforms';
+  const isStudy = libraryTab === 'study';
+  const subjectTab = ['courses', 'books', 'youtube', 'websites', 'apps', 'learn'].includes(libraryTab);
+  const activeCount = isPlatforms
+    ? (libFilters.freeOnly ? 1 : 0)
+    : (subjectTab ? libFilters.years.length + (libFilters.subject ? 1 : 0) : 0);
 
   el.innerHTML = `
     <div class="lib-tabs">
@@ -2153,37 +2216,40 @@ function renderLibrary() {
       <button class="lib-tab ${libraryTab === 'books' ? 'active' : ''}" data-tab="books">📚 ${t('books')}</button>
       <button class="lib-tab ${libraryTab === 'youtube' ? 'active' : ''}" data-tab="youtube">▶️ ${t('youtube')}</button>
       <button class="lib-tab ${libraryTab === 'websites' ? 'active' : ''}" data-tab="websites">🌐 ${t('websites')}</button>
+      <button class="lib-tab ${libraryTab === 'apps' ? 'active' : ''}" data-tab="apps">📱 ${t('apps')}</button>
       <button class="lib-tab ${libraryTab === 'learn' ? 'active' : ''}" data-tab="learn">📋 ${t('whatToStudy')}</button>
       <button class="lib-tab ${libraryTab === 'study' ? 'active' : ''}" data-tab="study">📖 ${t('studyMethodology')}</button>
     </div>
 
     <div class="lib-controls">
+      ${isStudy ? '' : `
       <div class="lib-search-row">
-        <input type="text" id="lib-search" placeholder="Search resources, books, platforms…" value="${librarySearch}" autocomplete="off" />
-        <a href="https://sci-hub.su" target="_blank" class="sci-hub-btn" title="Open Sci-Hub">📚 Sci-Hub</a>
-      </div>
+        <input type="text" id="lib-search" placeholder="Search in ${escHtml(faculty.name)} library…" value="${escHtml(librarySearch)}" autocomplete="off" />
+      </div>`}
 
+      ${isStudy ? '' : `
       <div class="lib-filters">
+        <div class="filter-group filter-faculty">
+          <span class="filter-label">Faculty library:</span>
+          <select id="lib-faculty-select" class="filter-select" title="Switch to another faculty library">
+            ${FACULTIES.filter(f => f.ready).map(f => `<option value="${f.id}" ${f.id === faculty.id ? 'selected' : ''}>${f.icon} ${escHtml(f.name)}</option>`).join('')}
+          </select>
+        </div>
+        ${subjectTab ? `
         <div class="filter-group">
           <span class="filter-label">Year:</span>
-          ${[1,2,3,4,5,6].map(y => `<label class="filter-chip ${libFilters.years.includes(y) ? 'active' : ''}" data-filter-type="year" data-value="${y}">Y${y}</label>`).join('')}
-        </div>
-        <div class="filter-group">
-          <span class="filter-label">Type:</span>
-          ${['Courses','YouTube','Books','Websites','Apps'].map(t => `<label class="filter-chip ${libFilters.types.includes(t) ? 'active' : ''}" data-filter-type="type" data-value="${t}">${t}</label>`).join('')}
-        </div>
-        <div class="filter-group">
-          <label class="filter-chip ${libFilters.freeOnly ? 'active' : ''}" data-filter-type="free">🆓 Free Only</label>
+          ${Array.from({ length: faculty.years }, (_, i) => i + 1).map(y => `<span class="filter-chip ${libFilters.years.includes(y) ? 'active' : ''}" data-filter-type="year" data-value="${y}">Y${y}</span>`).join('')}
         </div>
         <div class="filter-group filter-subjects">
           <span class="filter-label">Subject:</span>
           <select id="lib-subject-filter" class="filter-select">
-            <option value="">${t('allSubjects')}</option>
-            ${allSubjects.map(s => `<option value="${s.id}" ${libFilters.subjects.includes(s.id) ? 'selected' : ''}>Y${s.year} — ${s.name}</option>`).join('')}
+            <option value="">${t('allSubjects')} (${allSubjects.length})</option>
+            ${allSubjects.map(s => `<option value="${s.id}" ${libFilters.subject === s.id ? 'selected' : ''}>Y${s.year} — ${escHtml(s.name)}</option>`).join('')}
           </select>
-        </div>
-        ${(libFilters.years.length || libFilters.types.length || libFilters.freeOnly || libFilters.subjects.length) ? `<button class="filter-clear" id="lib-clear-filters">✕ ${t('clearFilters')}</button>` : ''}
-      </div>
+        </div>` : ''}
+        ${isPlatforms ? `<div class="filter-group"><span class="filter-chip ${libFilters.freeOnly ? 'active' : ''}" data-filter-type="free">🆓 Free Only</span></div>` : ''}
+        ${activeCount ? `<button class="filter-clear" id="lib-clear-filters">✕ ${t('clearFilters')}</button>` : ''}
+      </div>`}
     </div>
 
     <div id="lib-body"></div>
@@ -2192,12 +2258,15 @@ function renderLibrary() {
   // Tab handlers
   el.querySelectorAll('.lib-tab').forEach(tab => {
     tab.addEventListener('click', () => {
-      libraryTab = tab.dataset.tab;
+      if (libraryTab !== tab.dataset.tab) {
+        libraryTab = tab.dataset.tab;
+        libFilters = LIB_DEFAULT_FILTERS();
+      }
       renderLibrary();
     });
   });
 
-  // Search handler
+  // Search handler (only updates the list, so typing keeps focus)
   const searchEl = $('#lib-search');
   if (searchEl) {
     searchEl.addEventListener('input', (e) => {
@@ -2212,12 +2281,9 @@ function renderLibrary() {
       const type = chip.dataset.filterType;
       const val = chip.dataset.value;
       if (type === 'year') {
-        const y = parseInt(val);
+        const y = parseInt(val, 10);
         const idx = libFilters.years.indexOf(y);
         if (idx >= 0) libFilters.years.splice(idx, 1); else libFilters.years.push(y);
-      } else if (type === 'type') {
-        const idx = libFilters.types.indexOf(val);
-        if (idx >= 0) libFilters.types.splice(idx, 1); else libFilters.types.push(val);
       } else if (type === 'free') {
         libFilters.freeOnly = !libFilters.freeOnly;
       }
@@ -2229,8 +2295,16 @@ function renderLibrary() {
   const subjFilter = el.querySelector('#lib-subject-filter');
   if (subjFilter) {
     subjFilter.addEventListener('change', () => {
-      libFilters.subjects = subjFilter.value ? [subjFilter.value] : [];
+      libFilters.subject = subjFilter.value || '';
       renderLibraryBody();
+    });
+  }
+
+  // Switch to another faculty's library
+  const facSelect = el.querySelector('#lib-faculty-select');
+  if (facSelect) {
+    facSelect.addEventListener('change', () => {
+      if (facSelect.value) window.location.hash = facSelect.value + '/library';
     });
   }
 
@@ -2238,7 +2312,7 @@ function renderLibrary() {
   const clearBtn = el.querySelector('#lib-clear-filters');
   if (clearBtn) {
     clearBtn.addEventListener('click', () => {
-      libFilters = { years: [], types: [], freeOnly: false, subjects: [] };
+      libFilters = LIB_DEFAULT_FILTERS();
       renderLibrary();
     });
   }
@@ -2246,73 +2320,118 @@ function renderLibrary() {
   renderLibraryBody();
 }
 
+function renderLibraryChooser(el) {
+  el.innerHTML = `
+    <div class="lib-search-row">
+      <input type="text" id="lib-fac-search" placeholder="Search faculties…" value="${escHtml(libChooserSearch)}" autocomplete="off" />
+    </div>
+    <div id="lib-fac-list"></div>
+  `;
+  const listEl = el.querySelector('#lib-fac-list');
+
+  const paint = () => {
+    const q = libChooserSearch.trim().toLowerCase();
+    const match = (f) => !q || `${f.name} ${f.university} ${f.description || ''}`.toLowerCase().includes(q);
+    const html = FACULTY_GROUPS.map(group => {
+      const fs = FACULTIES.filter(f => f.ready && f.group === group.id && match(f));
+      if (!fs.length) return '';
+      return `
+        <div class="faculty-group lib-fac-group">
+          <div class="faculty-group-header lib-fac-header" style="--group-color: ${group.color}">
+            <span class="faculty-group-icon">${group.icon}</span>
+            <h2 class="faculty-group-title">${group.name}</h2>
+            <span class="faculty-group-count">${fs.length} ${fs.length === 1 ? 'faculty' : 'faculties'}</span>
+          </div>
+          <div class="faculty-group-grid">
+            ${fs.map(f => `
+              <div class="faculty-card lib-fac-card" style="--fac-color: ${f.color}" data-faculty-id="${f.id}">
+                <div class="faculty-icon">${f.icon}</div>
+                <div class="faculty-name">${escHtml(f.name)}</div>
+                <div class="faculty-university">${escHtml(f.university)}</div>
+                <div class="faculty-stats">
+                  <span>${f.years} Years</span>
+                  <span>${f.subjectCount} Subjects</span>
+                </div>
+                <div class="faculty-cta">Open Library →</div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }).join('');
+    listEl.innerHTML = html || `<p class="lib-empty">No faculties match your search.</p>`;
+    listEl.querySelectorAll('.lib-fac-card').forEach(card => {
+      card.addEventListener('click', () => {
+        window.location.hash = card.dataset.facultyId + '/library';
+      });
+    });
+  };
+
+  const input = el.querySelector('#lib-fac-search');
+  if (input) {
+    input.addEventListener('input', (e) => {
+      libChooserSearch = e.target.value;
+      paint();
+    });
+  }
+  paint();
+}
+
 function appliesFilters(item) {
-  const q = librarySearch.toLowerCase();
+  const q = librarySearch.trim().toLowerCase();
   if (q && !(item.searchText || '').toLowerCase().includes(q)) return false;
   if (libFilters.years.length && !libFilters.years.includes(item.year)) return false;
-  if (libFilters.freeOnly && item.free === false) return false;
-  if (libFilters.subjects.length && !libFilters.subjects.includes(item.subjectId)) return false;
+  if (libFilters.subject && item.subjectId !== libFilters.subject) return false;
   return true;
+}
+
+function emptyStateHTML() {
+  return '<p class="lib-empty">No resources match your filters. Try another year, subject or search.</p>';
 }
 
 function renderLibraryBody() {
   const body = $('#lib-body');
   if (!body) return;
-  const q = librarySearch.toLowerCase();
 
-  // Helper: iterate over all subjects from all ready faculties (landing) or current faculty only
+  // Every item comes from the current faculty only.
   function forEachSubjectResource(callback) {
-    if (isLandingPage()) {
-      const allRes = getAllFacultyResources();
-      for (const entry of allRes) {
-        const sub = getAllFacultySubjects().find(s => s.id === entry.subjectId);
-        if (!sub) continue;
-        callback(entry.resources, sub.name, sub.id, sub.year, sub.facultyColor, sub.facultyName);
-      }
-    } else {
-      for (let y = 1; y <= getMaxYear(); y++) {
-        for (const sub of getCurriculum()[y].subjects) {
-          const res = getSubjectResources(sub.id);
-          if (res) callback(res, sub.name, sub.id, y, sub.color);
-        }
+    if (!currentFaculty) return;
+    for (let y = 1; y <= getMaxYear(); y++) {
+      for (const sub of getCurriculum()[y].subjects) {
+        const res = getSubjectResources(sub.id);
+        if (res) callback(res, sub.name, sub.id, y, sub.color);
       }
     }
   }
 
   // ── PLATFORMS ──
   if (libraryTab === 'platforms') {
-    let items = LEARNING_PLATFORMS.map(p => ({ ...p, searchText: p.name + ' ' + p.description }));
-    items = items.filter(p => {
-      if (q && !p.searchText.toLowerCase().includes(q)) return false;
-      if (libFilters.freeOnly && !p.free) return false;
-      return true;
-    });
-    body.innerHTML = `<div class="lib-grid">${items.map(p => `
-      <a href="${p.url}" target="_blank" class="lib-card platform-card">
-        <div class="lib-card-name">${p.name}</div>
-        <div class="lib-card-desc">${p.description}</div>
+    const items = LEARNING_PLATFORMS
+      .map(p => ({ ...p, searchText: p.name + ' ' + p.description }))
+      .filter(p => appliesFilters(p) && (!libFilters.freeOnly || p.free));
+    body.innerHTML = items.length ? `<div class="lib-grid">${items.map(p => `
+      <a href="${p.url}" target="_blank" rel="noopener" class="lib-card platform-card">
+        <div class="lib-card-name">${escHtml(p.name)}</div>
+        <div class="lib-card-desc">${escHtml(p.description)}</div>
         <div class="lib-card-meta">${p.free ? '<span class="tag-free">Free</span>' : '<span class="tag-paid">Paid</span>'}</div>
-      </a>`).join('')}</div>`;
+      </a>`).join('')}</div>` : emptyStateHTML();
   }
 
   // ── COURSES ──
   else if (libraryTab === 'courses') {
     let items = [];
-    forEachSubjectResource((res, name, id, year, color, facName) => {
-      if (res.freeCourses) {
-        for (const c of res.freeCourses) {
-          items.push({ ...c, subject: name, subjectId: id, year, color, searchText: c.name + ' ' + c.description + ' ' + c.platform + ' ' + name + (facName ? ' ' + facName : '') });
-        }
+    forEachSubjectResource((res, name, id, year, color) => {
+      const courses = res.freeCourses || res.courses || [];
+      for (const c of courses) {
+        items.push({ ...c, subject: name, subjectId: id, year, color, searchText: `${c.name} ${c.description || ''} ${c.platform || ''} ${name}` });
       }
     });
     items = items.filter(appliesFilters);
-    body.innerHTML = `<div class="lib-grid">${items.map(c => `
-      <a href="${c.url}" target="_blank" class="lib-card">
-        <div class="lib-card-name">${c.name}</div>
-        <div class="lib-card-meta">${c.platform} • ${c.level || ''} • Y${c.year}</div>
-        <div class="lib-card-desc">${c.description || ''}</div>
-        <div class="lib-card-footer"><span class="subject-pill" style="--pill-color:${c.color}">${c.subject}</span></div>
-      </a>`).join('')}</div>`;
+    body.innerHTML = items.length ? `<div class="lib-grid">${items.map(c => `
+      <a href="${c.url}" target="_blank" rel="noopener" class="lib-card">
+        <div class="lib-card-name">${escHtml(c.name)}</div>
+        <div class="lib-card-meta">${escHtml(c.platform || '')}${c.level ? ' • ' + escHtml(c.level) : ''} • Y${c.year}</div>
+        <div class="lib-card-desc">${escHtml(c.description || '')}</div>
+        <div class="lib-card-footer"><span class="subject-pill" style="--pill-color:${c.color}">${escHtml(c.subject)}</span></div>
+      </a>`).join('')}</div>` : emptyStateHTML();
   }
 
   // ── BOOKS ──
@@ -2321,19 +2440,19 @@ function renderLibraryBody() {
     forEachSubjectResource((res, name, id, year, color) => {
       if (res.books) {
         for (const b of res.books) {
-          items.push({ ...b, subject: name, subjectId: id, year, color, searchText: b.title + ' ' + b.author + ' ' + b.description + ' ' + name });
+          items.push({ ...b, edition: b.year || b.edition || '', subject: name, subjectId: id, year, color, searchText: `${b.title} ${b.author || ''} ${b.description || ''} ${name}` });
         }
       }
     });
     items = items.filter(appliesFilters);
-    body.innerHTML = `<div class="lib-table-wrap"><table class="lib-table"><thead><tr><th>Book</th><th>Author</th><th>Edition</th><th>Subject</th><th>Access</th></tr></thead><tbody>${items.map(b => `
+    body.innerHTML = items.length ? `<div class="lib-table-wrap"><table class="lib-table"><thead><tr><th>Book</th><th>Author</th><th>Edition</th><th>Subject</th><th>Find the book</th></tr></thead><tbody>${items.map(b => `
       <tr>
-        <td><strong>${b.title}</strong><div class="lib-table-desc">${b.description || ''}</div></td>
-        <td>${b.author}</td>
-        <td>${b.year}</td>
-        <td><span class="subject-pill" style="--pill-color:${b.color}">${b.subject} (Y${b.year})</span></td>
-        <td>${b.sciHub ? `<a href="${b.sciHub}" target="_blank" class="link-btn sci-hub">Sci-Hub</a>` : ''} ${b.free ? `<span class="tag-free">${b.free}</span>` : ''}</td>
-      </tr>`).join('')}</tbody></table></div>`;
+        <td><strong>${escHtml(b.title)}</strong><div class="lib-table-desc">${escHtml(b.description || '')}</div></td>
+        <td>${escHtml(b.author || '')}</td>
+        <td>${escHtml(b.edition || '')}</td>
+        <td><span class="subject-pill" style="--pill-color:${b.color}">${escHtml(b.subject)} (Y${b.year})</span></td>
+        <td class="lib-book-links-cell">${bookLinksHTML(b)}</td>
+      </tr>`).join('')}</tbody></table></div>` : emptyStateHTML();
   }
 
   // ── YOUTUBE ──
@@ -2342,19 +2461,20 @@ function renderLibraryBody() {
     forEachSubjectResource((res, name, id, year, color) => {
       if (res.youtube) {
         for (const ch of res.youtube) {
-          items.push({ ...ch, subject: name, subjectId: id, year, color, searchText: ch.name + ' ' + ch.description + ' ' + name });
+          const chName = ch.name || ch.channel || 'Channel';
+          items.push({ ...ch, name: chName, subject: name, subjectId: id, year, color, searchText: `${chName} ${ch.video || ''} ${ch.description || ''} ${name}` });
         }
       }
     });
     items = items.filter(appliesFilters);
     const seen = new Set();
     items = items.filter(i => { if (seen.has(i.url)) return false; seen.add(i.url); return true; });
-    body.innerHTML = `<div class="lib-grid">${items.map(ch => `
-      <a href="${ch.url}" target="_blank" class="lib-card">
-        <div class="lib-card-name">▶️ ${ch.name}</div>
-        <div class="lib-card-desc">${ch.description || ''}</div>
-        <div class="lib-card-footer"><span class="subject-pill" style="--pill-color:${ch.color}">${ch.subject} (Y${ch.year})</span></div>
-      </a>`).join('')}</div>`;
+    body.innerHTML = items.length ? `<div class="lib-grid">${items.map(ch => `
+      <a href="${ch.url}" target="_blank" rel="noopener" class="lib-card">
+        <div class="lib-card-name">▶️ ${escHtml(ch.name)}</div>
+        <div class="lib-card-desc">${escHtml(ch.description || '')}</div>
+        <div class="lib-card-footer"><span class="subject-pill" style="--pill-color:${ch.color}">${escHtml(ch.subject)} (Y${ch.year})</span></div>
+      </a>`).join('')}</div>` : emptyStateHTML();
   }
 
   // ── WEBSITES ──
@@ -2363,49 +2483,64 @@ function renderLibraryBody() {
     forEachSubjectResource((res, name, id, year, color) => {
       if (res.websites) {
         for (const w of res.websites) {
-          items.push({ ...w, subject: name, subjectId: id, year, color, searchText: w.name + ' ' + w.description + ' ' + name });
+          const wName = w.name || w.title || 'Website';
+          items.push({ ...w, name: wName, subject: name, subjectId: id, year, color, searchText: `${wName} ${w.description || ''} ${name}` });
         }
       }
     });
     items = items.filter(appliesFilters);
     const seen = new Set();
     items = items.filter(i => { if (seen.has(i.url)) return false; seen.add(i.url); return true; });
-    body.innerHTML = `<div class="lib-grid">${items.map(w => `
-      <a href="${w.url}" target="_blank" class="lib-card">
-        <div class="lib-card-name">🌐 ${w.name}</div>
-        <div class="lib-card-desc">${w.description || ''}</div>
-        <div class="lib-card-footer"><span class="subject-pill" style="--pill-color:${w.color}">${w.subject} (Y${w.year})</span></div>
-      </a>`).join('')}</div>`;
+    body.innerHTML = items.length ? `<div class="lib-grid">${items.map(w => `
+      <a href="${w.url}" target="_blank" rel="noopener" class="lib-card">
+        <div class="lib-card-name">🌐 ${escHtml(w.name)}</div>
+        <div class="lib-card-desc">${escHtml(w.description || '')}</div>
+        <div class="lib-card-footer"><span class="subject-pill" style="--pill-color:${w.color}">${escHtml(w.subject)} (Y${w.year})</span></div>
+      </a>`).join('')}</div>` : emptyStateHTML();
+  }
+
+  // ── APPS ──
+  else if (libraryTab === 'apps') {
+    let items = [];
+    forEachSubjectResource((res, name, id, year, color) => {
+      if (res.apps) {
+        for (const a of res.apps) {
+          items.push({ ...a, subject: name, subjectId: id, year, color, searchText: `${a.name} ${a.platform || ''} ${a.price || ''} ${a.description || ''} ${name}` });
+        }
+      }
+    });
+    items = items.filter(appliesFilters);
+    body.innerHTML = items.length ? `<div class="lib-grid">${items.map(a => {
+      const inner = `
+        <div class="lib-card-name">📱 ${escHtml(a.name)}</div>
+        <div class="lib-card-meta">${escHtml(a.platform || '')}${a.price ? ' • ' + escHtml(a.price) : ''}</div>
+        <div class="lib-card-desc">${escHtml(a.description || '')}</div>
+        <div class="lib-card-footer"><span class="subject-pill" style="--pill-color:${a.color}">${escHtml(a.subject)} (Y${a.year})</span></div>`;
+      return a.url
+        ? `<a href="${a.url}" target="_blank" rel="noopener" class="lib-card">${inner}</a>`
+        : `<div class="lib-card">${inner}</div>`;
+    }).join('')}</div>` : emptyStateHTML();
   }
 
   // ── LEARN (What to Study) ──
   else if (libraryTab === 'learn') {
     let items = [];
-    if (isLandingPage()) {
-      for (const entry of getAllFacultyResources()) {
-        if (entry.guide) {
-          const sub = getAllFacultySubjects().find(s => s.id === entry.subjectId);
-          if (sub) items.push({ ...entry.guide, subject: sub.name, subjectId: sub.id, year: sub.year, color: sub.facultyColor, searchText: sub.name + ' ' + (entry.guide.overview || '') + ' ' + (entry.guide.keyConcepts || []).join(' ') });
-        }
-      }
-    } else {
-      for (let y = 1; y <= getMaxYear(); y++) {
-        for (const sub of getCurriculum()[y].subjects) {
-          const guide = getEduGuide(sub.id);
-          if (guide) items.push({ ...guide, subject: sub.name, subjectId: sub.id, year: y, color: sub.color, searchText: sub.name + ' ' + (guide.overview || '') + ' ' + (guide.keyConcepts || []).join(' ') });
-        }
+    for (let y = 1; y <= getMaxYear(); y++) {
+      for (const sub of getCurriculum()[y].subjects) {
+        const guide = getEduGuide(sub.id);
+        if (guide) items.push({ ...guide, subject: sub.name, subjectId: sub.id, year: y, color: sub.color, searchText: `${sub.name} ${guide.overview || ''} ${(guide.keyConcepts || []).join(' ')}` });
       }
     }
     items = items.filter(appliesFilters);
-    body.innerHTML = `<div class="edu-guides-list">${items.map(g => `
+    body.innerHTML = items.length ? `<div class="edu-guides-list">${items.map(g => `
       <div class="edu-guide-card">
         <div class="edu-guide-header" style="border-left: 3px solid ${g.color || 'var(--accent)'}">
-          <div class="edu-guide-title">${g.subject} <span class="edu-guide-year">Year ${g.year}</span></div>
+          <div class="edu-guide-title">${escHtml(g.subject)} <span class="edu-guide-year">Year ${g.year}</span></div>
         </div>
-        <div class="edu-guide-overview">${g.overview}</div>
-        ${g.priorities ? `<div class="edu-guide-priorities"><strong>🎯 Priorities:</strong> ${g.priorities.map(p => `<span class="edu-priority-tag ${p.level === 'Critical' ? 'level-critical' : p.level === 'High' ? 'level-high' : 'level-medium'}">${p.topic}</span>`).join(' ')}</div>` : ''}
-        ${g.keyConcepts ? `<div class="edu-guide-concepts"><strong>🔑 Key:</strong> ${g.keyConcepts.slice(0,3).join(' • ')}</div>` : ''}
-      </div>`).join('')}</div>`;
+        <div class="edu-guide-overview">${g.overview || ''}</div>
+        ${g.priorities ? `<div class="edu-guide-priorities"><strong>🎯 Priorities:</strong> ${g.priorities.map(p => `<span class="edu-priority-tag ${p.level === 'Critical' ? 'level-critical' : p.level === 'High' ? 'level-high' : 'level-medium'}">${escHtml(p.topic)}</span>`).join(' ')}</div>` : ''}
+        ${g.keyConcepts ? `<div class="edu-guide-concepts"><strong>🔑 Key:</strong> ${g.keyConcepts.slice(0, 3).join(' • ')}</div>` : ''}
+      </div>`).join('')}</div>` : emptyStateHTML();
   }
 
   // ── STUDY METHODOLOGY ──
@@ -2413,10 +2548,10 @@ function renderLibraryBody() {
     const sm = STUDY_METHODOLOGY;
     body.innerHTML = `<div class="study-methodology">
       <div class="sm-intro">${sm.description}</div>
-      <div class="sm-techniques">${sm.techniques.map(t => `
-        <div class="sm-card"><h4>${t.name}</h4><p>${t.description}</p>
-          <div class="sm-howto"><strong>How:</strong> ${t.howTo}</div>
-          <div class="sm-best"><strong>Best for:</strong> ${t.bestFor}</div>
+      <div class="sm-techniques">${sm.techniques.map(tech => `
+        <div class="sm-card"><h4>${tech.name}</h4><p>${tech.description}</p>
+          <div class="sm-howto"><strong>How:</strong> ${tech.howTo}</div>
+          <div class="sm-best"><strong>Best for:</strong> ${tech.bestFor}</div>
         </div>`).join('')}</div>
       <div class="sm-schedule"><h3>📋 Daily Schedule</h3><div class="schedule-grid">
         <div class="schedule-col"><h4>${t('weekDay')}</h4>${sm.dailySchedule.weekday.map(s => `<div class="schedule-item">${s}</div>`).join('')}</div>
